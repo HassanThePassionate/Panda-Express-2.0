@@ -122,15 +122,18 @@ const Index = () => {
   const faqSchema = getFAQSchema([
     {
       question: "How accurate is the nutrition data?",
-      answer: "The nutrition data is based on Panda Express's published information and is generally accurate, but values may vary slightly by location or preparation method.",
+      answer:
+        "The nutrition data is based on Panda Express's published information and is generally accurate, but values may vary slightly by location or preparation method.",
     },
     {
       question: "Can I calculate nutrition for a full meal?",
-      answer: "Yes! You can add multiple items to your meal and see the total calories, protein, carbs, and fat for your complete meal combination.",
+      answer:
+        "Yes! You can add multiple items to your meal and see the total calories, protein, carbs, and fat for your complete meal combination.",
     },
     {
       question: "Does Panda Express use peanut oil?",
-      answer: "Panda Express uses a blend of oils, including some with soybean and canola; it does not list peanut oil as a main ingredient, but cross-contact is possible. Check with your local store if you have allergies.",
+      answer:
+        "Panda Express uses a blend of oils, including some with soybean and canola; it does not list peanut oil as a main ingredient, but cross-contact is possible. Check with your local store if you have allergies.",
     },
   ]);
 
@@ -198,9 +201,9 @@ const Index = () => {
         {/* Complete Calculator Section */}
         <section
           id="calculator"
-          className="py-16 bg-gradient-to-br from-background via-muted/30 to-background scroll-mt-20"
+          className="py-8 md:py-16 bg-gradient-to-br from-background via-muted/30 to-background scroll-mt-20 pb-20 md:pb-16"
         >
-          <div className="container">
+          <div className="container px-3 md:px-4 lg:px-6">
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4 calculator-font">
                 <Calculator className="h-4 w-4" />
@@ -216,17 +219,17 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
               {/* Main Content */}
-              <div className="lg:col-span-2 space-y-6">
+              <div className="lg:col-span-2 space-y-4 md:space-y-6">
                 {/* Filters Card */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-5 space-y-4">
-                  <h3 className="text-xl  font-semibold  text-foreground calculator-font">
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-5 space-y-4">
+                  <h3 className="text-lg md:text-xl font-semibold text-foreground calculator-font">
                     Calculate Calories for Bowls, Plates & All Menu Items
                   </h3>
                   <SearchBar value={search} onChange={setSearch} />
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2 md:gap-3">
                     <AllergenFilter
                       excluded={excludedAllergens}
                       onChange={setExcludedAllergens}
@@ -238,35 +241,37 @@ const Index = () => {
                         setCategory("All");
                         setExcludedAllergens([]);
                       }}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors calculator-font"
+                      className="text-xs md:text-sm text-muted-foreground hover:text-primary transition-colors calculator-font whitespace-nowrap"
                     >
                       Clear filters
                     </button>
                   </div>
 
-                  <h3 className="text-lg font-semibold mb-4 my-6 text-foreground calculator-font">
+                  <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4 mt-4 md:mt-6 text-foreground calculator-font">
                     Filter by Nutrition Values
                   </h3>
                   <CategoryFilter selected={category} onChange={setCategory} />
                 </div>
 
                 {/* Menu Table Card */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-5">
-                  <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-xl font-semibold text-foreground calculator-font">
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-3 md:p-4 lg:p-5 overflow-hidden max-sm:max-w-[450px] max-[460px]:max-w-[400px] max-[400px]:max-w-[280px]">
+                  <div className="flex items-center justify-between mb-3 md:mb-4 px-1">
+                    <h2 className="text-base md:text-lg lg:text-xl font-semibold text-foreground calculator-font">
                       {category === "All" ? "All Dishes" : category}
                     </h2>
-                    <span className="text-sm text-muted-foreground calculator-font">
+                    <span className="text-xs md:text-sm text-muted-foreground calculator-font">
                       {filteredItems.length} items
                     </span>
                   </div>
 
-                  <MenuTable
-                    items={filteredItems}
-                    selectedItems={selectedItems}
-                    onAdd={handleAddItem}
-                    onRemove={handleRemoveItem}
-                  />
+                  <div className="px-1 md:px-0">
+                    <MenuTable
+                      items={filteredItems}
+                      selectedItems={selectedItems}
+                      onAdd={handleAddItem}
+                      onRemove={handleRemoveItem}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -290,36 +295,41 @@ const Index = () => {
             </div>
 
             {/* Mobile Sticky Summary Button */}
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent z-50">
+            <div className="lg:hidden fixed bottom-0 left-0 right-0 p-3 md:p-4 bg-gradient-to-t from-background via-background to-transparent z-50 pb-safe">
               <Sheet>
                 <SheetTrigger asChild>
                   <Button
                     size="lg"
-                    className="w-full h-14 rounded-xl shadow-floating text-base font-semibold gap-3 calculator-font"
+                    className="w-full h-12 md:h-14 rounded-xl shadow-floating text-sm md:text-base font-semibold gap-2 md:gap-3 calculator-font"
                   >
-                    <div className="flex items-center gap-3 flex-1">
-                      <ShoppingBag className="h-5 w-5" />
-                      <span>View Meal Summary</span>
+                    <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
+                      <ShoppingBag className="h-4 w-4 md:h-5 md:w-5 flex-shrink-0" />
+                      <span className="truncate">View Meal Summary</span>
                       {totalItems > 0 && (
-                        <span className="px-2.5 py-0.5 bg-primary-foreground/20 rounded-full text-sm">
+                        <span className="px-2 md:px-2.5 py-0.5 bg-primary-foreground/20 rounded-full text-xs md:text-sm flex-shrink-0">
                           {totalItems} items
                         </span>
                       )}
                     </div>
                     {totalItems > 0 && (
-                      <span className="font-bold">{totalCalories} cal</span>
+                      <span className="font-bold text-sm md:text-base flex-shrink-0 ml-2">
+                        {totalCalories} cal
+                      </span>
                     )}
-                    <ChevronUp className="h-5 w-5" />
+                    <ChevronUp className="h-4 w-4 md:h-5 md:w-5 flex-shrink-0" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="bottom" className="h-[80vh] rounded-t-3xl">
-                  <SheetHeader className="pb-4">
-                    <SheetTitle className="flex items-center gap-2 text-xl calculator-font">
-                      <ShoppingBag className="h-5 w-5 text-primary" />
+                <SheetContent
+                  side="bottom"
+                  className="h-[85vh] md:h-[80vh] rounded-t-3xl"
+                >
+                  <SheetHeader className="pb-3 md:pb-4">
+                    <SheetTitle className="flex items-center gap-2 text-lg md:text-xl calculator-font">
+                      <ShoppingBag className="h-4 w-4 md:h-5 md:w-5 text-primary" />
                       Nutrition Summary
                     </SheetTitle>
                   </SheetHeader>
-                  <div className="overflow-y-auto h-full pb-8">
+                  <div className="overflow-y-auto h-full pb-4 md:pb-8">
                     <NutritionSummary
                       selectedItems={selectedItems}
                       menuItems={menuItems}

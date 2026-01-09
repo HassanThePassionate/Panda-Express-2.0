@@ -9,13 +9,13 @@ interface SearchBarProps {
 export const SearchBar = ({ value, onChange }: SearchBarProps) => {
   return (
     <div className="relative">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+      <Search className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
       <Input
         type="text"
         placeholder="Search dishes..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="pl-12 pr-10 h-12 text-base bg-background border-border/60 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all calculator-font"
+        className="pl-11 md:pl-12 pr-9 md:pr-10 h-11 md:h-12 text-sm md:text-base bg-background border-border/60 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all calculator-font"
       />
       {value && (
         <button

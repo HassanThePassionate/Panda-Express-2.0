@@ -82,26 +82,26 @@ export const NutritionSummary = ({
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5 rounded-2xl p-6 border border-primary/20 shadow-lg relative overflow-hidden"
+        className="bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5 rounded-2xl p-4 md:p-6 border border-primary/20 shadow-lg relative overflow-hidden"
       >
         {/* Decorative background elements */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16" />
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-accent/5 rounded-full blur-2xl -ml-12 -mb-12" />
 
         <div className="relative z-10">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <div className="p-2 rounded-lg bg-primary/20">
-                <TrendingUp className="h-5 w-5 text-primary" />
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <div className="flex items-center gap-1.5 md:gap-2">
+              <div className="p-1.5 md:p-2 rounded-lg bg-primary/20">
+                <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-primary" />
               </div>
-              <h4 className="text-sm font-semibold text-foreground calculator-font">
+              <h4 className="text-xs md:text-sm font-semibold text-foreground calculator-font">
                 Total Nutrition
               </h4>
             </div>
             <motion.span
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
-              className="text-xs px-3 py-1.5 bg-primary/20 text-primary rounded-full font-bold calculator-font shadow-sm"
+              className="text-[10px] md:text-xs px-2 md:px-3 py-1 md:py-1.5 bg-primary/20 text-primary rounded-full font-bold calculator-font shadow-sm"
             >
               {totalItems} {totalItems === 1 ? "item" : "items"}
             </motion.span>
@@ -116,22 +116,22 @@ export const NutritionSummary = ({
               key={totals.calories}
               initial={{ scale: 1.1 }}
               animate={{ scale: 1 }}
-              className="text-5xl font-extrabold text-primary calculator-font mb-2 drop-shadow-sm"
+              className="text-3xl md:text-5xl font-extrabold text-primary calculator-font mb-1.5 md:mb-2 drop-shadow-sm"
             >
               {totals.calories.toLocaleString()}
             </motion.p>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider calculator-font font-medium">
+            <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider calculator-font font-medium">
               Total Calories
             </p>
             {dailyValues.calories > 0 && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="mt-2"
+                className="mt-1.5 md:mt-2"
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-background/60 rounded-full">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <p className="text-xs font-semibold text-primary calculator-font">
+                <div className="inline-flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1 md:py-1.5 bg-background/60 rounded-full">
+                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-pulse" />
+                  <p className="text-[10px] md:text-xs font-semibold text-primary calculator-font">
                     {dailyValues.calories.toFixed(0)}% of daily value
                   </p>
                 </div>
@@ -142,23 +142,23 @@ export const NutritionSummary = ({
       </motion.div>
 
       {/* Totals Grid */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 md:gap-3">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           whileHover={{ scale: 1.05 }}
-          className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl p-4 text-center border border-primary/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
+          className="bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl p-3 md:p-4 text-center border border-primary/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
         >
-          <Flame className="h-5 w-5 mx-auto text-primary mb-2" />
+          <Flame className="h-4 w-4 md:h-5 md:w-5 mx-auto text-primary mb-1.5 md:mb-2" />
           <motion.p
             key={totals.calories}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
-            className="text-2xl font-bold text-primary calculator-font"
+            className="text-xl md:text-2xl font-bold text-primary calculator-font"
           >
             {totals.calories}
           </motion.p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1 calculator-font">
+          <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
             Calories
           </p>
         </motion.div>
@@ -168,22 +168,22 @@ export const NutritionSummary = ({
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.05 }}
           whileHover={{ scale: 1.05 }}
-          className="bg-gradient-to-br from-rose-500/10 to-rose-500/5 rounded-xl p-4 text-center border border-rose-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
+          className="bg-gradient-to-br from-rose-500/10 to-rose-500/5 rounded-xl p-3 md:p-4 text-center border border-rose-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
         >
-          <Beef className="h-5 w-5 mx-auto text-rose-600 mb-2" />
+          <Beef className="h-4 w-4 md:h-5 md:w-5 mx-auto text-rose-600 mb-1.5 md:mb-2" />
           <motion.p
             key={totals.protein}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
-            className="text-2xl font-bold text-rose-600 calculator-font"
+            className="text-xl md:text-2xl font-bold text-rose-600 calculator-font"
           >
             {totals.protein}g
           </motion.p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1 calculator-font">
+          <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
             Protein
           </p>
           {dailyValues.protein > 0 && (
-            <p className="text-[10px] text-rose-600/70 mt-0.5 calculator-font">
+            <p className="text-[9px] md:text-[10px] text-rose-600/70 mt-0.5 calculator-font">
               {dailyValues.protein.toFixed(0)}% DV
             </p>
           )}
@@ -194,22 +194,22 @@ export const NutritionSummary = ({
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.1 }}
           whileHover={{ scale: 1.05 }}
-          className="bg-gradient-to-br from-amber-500/10 to-amber-500/5 rounded-xl p-4 text-center border border-amber-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
+          className="bg-gradient-to-br from-amber-500/10 to-amber-500/5 rounded-xl p-3 md:p-4 text-center border border-amber-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
         >
-          <Wheat className="h-5 w-5 mx-auto text-amber-600 mb-2" />
+          <Wheat className="h-4 w-4 md:h-5 md:w-5 mx-auto text-amber-600 mb-1.5 md:mb-2" />
           <motion.p
             key={totals.carbohydrates}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
-            className="text-2xl font-bold text-amber-600 calculator-font"
+            className="text-xl md:text-2xl font-bold text-amber-600 calculator-font"
           >
             {totals.carbohydrates}g
           </motion.p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1 calculator-font">
+          <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
             Carbs
           </p>
           {dailyValues.carbohydrates > 0 && (
-            <p className="text-[10px] text-amber-600/70 mt-0.5 calculator-font">
+            <p className="text-[9px] md:text-[10px] text-amber-600/70 mt-0.5 calculator-font">
               {dailyValues.carbohydrates.toFixed(0)}% DV
             </p>
           )}
@@ -220,22 +220,22 @@ export const NutritionSummary = ({
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.15 }}
           whileHover={{ scale: 1.05 }}
-          className="bg-gradient-to-br from-orange-500/10 to-orange-500/5 rounded-xl p-4 text-center border border-orange-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
+          className="bg-gradient-to-br from-orange-500/10 to-orange-500/5 rounded-xl p-3 md:p-4 text-center border border-orange-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
         >
-          <Droplets className="h-5 w-5 mx-auto text-orange-600 mb-2" />
+          <Droplets className="h-4 w-4 md:h-5 md:w-5 mx-auto text-orange-600 mb-1.5 md:mb-2" />
           <motion.p
             key={totals.totalFat}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
-            className="text-2xl font-bold text-orange-600 calculator-font"
+            className="text-xl md:text-2xl font-bold text-orange-600 calculator-font"
           >
             {totals.totalFat}g
           </motion.p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1 calculator-font">
+          <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
             Fat
           </p>
           {dailyValues.totalFat > 0 && (
-            <p className="text-[10px] text-orange-600/70 mt-0.5 calculator-font">
+            <p className="text-[9px] md:text-[10px] text-orange-600/70 mt-0.5 calculator-font">
               {dailyValues.totalFat.toFixed(0)}% DV
             </p>
           )}
@@ -246,18 +246,18 @@ export const NutritionSummary = ({
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.2 }}
           whileHover={{ scale: 1.05 }}
-          className="bg-gradient-to-br from-pink-500/10 to-pink-500/5 rounded-xl p-4 text-center border border-pink-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
+          className="bg-gradient-to-br from-pink-500/10 to-pink-500/5 rounded-xl p-3 md:p-4 text-center border border-pink-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
         >
-          <Cookie className="h-5 w-5 mx-auto text-pink-600 mb-2" />
+          <Cookie className="h-4 w-4 md:h-5 md:w-5 mx-auto text-pink-600 mb-1.5 md:mb-2" />
           <motion.p
             key={totals.sugars}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
-            className="text-2xl font-bold text-pink-600 calculator-font"
+            className="text-xl md:text-2xl font-bold text-pink-600 calculator-font"
           >
             {totals.sugars}g
           </motion.p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wide mt-1 calculator-font">
+          <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
             Sugars
           </p>
         </motion.div>

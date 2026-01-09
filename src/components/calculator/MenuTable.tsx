@@ -22,7 +22,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto -mx-4 md:mx-0">
       {/* Desktop Table */}
       <table className="w-full hidden md:table">
         <thead>
@@ -134,7 +134,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
       </table>
 
       {/* Mobile Cards */}
-      <div className="md:hidden space-y-3">
+      <div className="md:hidden space-y-2.5">
         <AnimatePresence>
           {items.map((item, index) => {
             const quantity = selectedItems.get(item.id) || 0;
@@ -148,32 +148,32 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ delay: index * 0.02 }}
                 className={cn(
-                  "p-4 rounded-xl border transition-all",
+                  "p-3 rounded-xl border transition-all mx-1",
                   isSelected 
                     ? "bg-primary/5 border-primary/30" 
                     : "bg-card border-border/60"
                 )}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex-1 min-w-0 pr-2">
                     <Link
                       to={`/item/${item.id}`}
                       className={cn(
-                        "font-medium truncate calculator-font block hover:text-primary hover:underline transition-colors",
+                        "font-medium truncate calculator-font block hover:text-primary hover:underline transition-colors text-sm",
                         isSelected ? "text-primary" : "text-foreground"
                       )}
                     >
                       {item.name}
                     </Link>
-                    <p className="text-sm text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {item.servingOz} oz
                     </p>
                     {item.allergens.length > 0 && (
-                      <div className="flex flex-wrap gap-1 mt-2">
+                      <div className="flex flex-wrap gap-1 mt-1.5">
                         {item.allergens.map((allergen) => (
                           <span
                             key={allergen}
-                            className="text-[10px] px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded"
+                            className="text-[8px] px-1 py-0.5 bg-amber-100 text-amber-700 rounded"
                           >
                             {allergen}
                           </span>
@@ -181,16 +181,16 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                       </div>
                     )}
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 flex-shrink-0">
                     {isSelected && (
                       <>
                         <button
                           onClick={() => onRemove(item.id)}
-                          className="w-8 h-8 rounded-full bg-muted hover:bg-destructive/10 hover:text-destructive flex items-center justify-center transition-colors"
+                          className="w-7 h-7 rounded-full bg-muted hover:bg-destructive/10 hover:text-destructive flex items-center justify-center transition-colors"
                         >
-                          <Minus className="h-4 w-4" />
+                          <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="w-6 text-center font-semibold text-primary calculator-font">
+                        <span className="w-5 text-center font-semibold text-primary calculator-font text-sm">
                           {quantity}
                         </span>
                       </>
@@ -198,37 +198,37 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                     <button
                       onClick={() => onAdd(item)}
                       className={cn(
-                        "w-9 h-9 rounded-full flex items-center justify-center transition-colors",
+                        "w-8 h-8 rounded-full flex items-center justify-center transition-colors",
                         isSelected
                           ? "bg-primary/20 text-primary"
                           : "bg-primary text-primary-foreground"
                       )}
                     >
-                      <Plus className="h-4 w-4" />
+                      <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-5 gap-2 mt-4 pt-3 border-t border-border/40">
+                <div className="grid grid-cols-5 gap-1 mt-3 pt-3 border-t border-border/40">
                   <div className="text-center">
-                    <p className="text-lg font-bold text-foreground calculator-font">{item.calories}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide calculator-font">Cal</p>
+                    <p className="text-sm font-bold text-foreground calculator-font leading-tight">{item.calories}</p>
+                    <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Cal</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-semibold text-foreground calculator-font">{item.protein}g</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide calculator-font">Protein</p>
+                    <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.protein}g</p>
+                    <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Protein</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-semibold text-foreground calculator-font">{item.carbohydrates}g</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide calculator-font">Carbs</p>
+                    <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.carbohydrates}g</p>
+                    <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Carbs</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-semibold text-foreground calculator-font">{item.totalFat}g</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide calculator-font">Fat</p>
+                    <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.totalFat}g</p>
+                    <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Fat</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-semibold text-foreground calculator-font">{item.sugars}g</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide calculator-font">Sugar</p>
+                    <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.sugars}g</p>
+                    <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Sugar</p>
                   </div>
                 </div>
               </motion.div>

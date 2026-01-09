@@ -30,14 +30,14 @@ export const AllergenFilter = ({ excluded, onChange }: AllergenFilterProps) => {
         <Button
           variant="outline"
           className={cn(
-            "h-10 gap-2 rounded-xl border-border/60 hover:bg-muted/10 calculator-font text-black! hover:text-black!",
+            "h-9 md:h-10 gap-1.5 md:gap-2 rounded-xl border-border/60 hover:bg-muted/10 calculator-font text-black! hover:text-black! text-xs md:text-sm px-2 md:px-3",
             excluded.length > 0 && "border-primary/50 bg-primary/5"
           )}
         >
-          <AlertTriangle className="h-4 w-4" />
-          <h3>Filter by Allergens</h3>
+          <AlertTriangle className="h-3.5 w-3.5 md:h-4 md:w-4" />
+          <h3 className="whitespace-nowrap">Filter by Allergens</h3>
           {excluded.length > 0 && (
-            <span className="ml-1 px-1.5 py-0.5 text-xs font-semibold bg-primary text-primary-foreground rounded-full">
+            <span className="ml-1 px-1.5 py-0.5 text-[10px] md:text-xs font-semibold bg-primary text-primary-foreground rounded-full">
               {excluded.length}
             </span>
           )}
@@ -45,7 +45,7 @@ export const AllergenFilter = ({ excluded, onChange }: AllergenFilterProps) => {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
-        className="w-64 p-3 bg-card border-border/60 shadow-elevated rounded-xl"
+        className="w-[calc(100vw-2rem)] max-w-64 p-3 bg-card border-border/60 shadow-elevated rounded-xl"
       >
         <div className="flex items-center justify-between mb-3">
           <span className="text-sm font-medium text-foreground calculator-font">

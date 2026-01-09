@@ -1,6 +1,6 @@
 import { Calculator } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
 export const Footer = () => {
@@ -165,45 +165,52 @@ export const Footer = () => {
               © {new Date().getFullYear()} Panda Nutrition Calculator. All
               rights reserved.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 md:gap-4 flex-wrap justify-center sm:justify-end">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/people/Panda-Express-Nutrition/61586000114081/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                className="group relative w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
                 aria-label="Facebook"
               >
-                <Facebook className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
+                <Facebook className="h-5 w-5 md:h-6 md:w-6 group-hover:scale-110 transition-transform duration-300" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               </a>
               <a
-                href="https://twitter.com"
+                href="https://www.instagram.com/pandaexpresscalculator/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-400 hover:to-sky-500 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-orange-500 hover:from-pink-400 hover:via-purple-400 hover:to-orange-400 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                className="group relative w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-orange-500 hover:from-pink-400 hover:via-purple-400 hover:to-orange-400 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
                 aria-label="Instagram"
               >
-                <Instagram className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
+                <Instagram className="h-5 w-5 md:h-6 md:w-6 group-hover:scale-110 transition-transform duration-300" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/panda-express-calculator-b69b49377"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative w-12 h-12 rounded-full bg-gradient-to-br from-blue-700 to-blue-800 hover:from-blue-600 hover:to-blue-700 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                className="group relative w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-blue-700 to-blue-800 hover:from-blue-600 hover:to-blue-700 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
+                <Linkedin className="h-5 w-5 md:h-6 md:w-6 group-hover:scale-110 transition-transform duration-300" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+              </a>
+              <a
+                href="https://www.pinterest.com/pandaexpresscalculator/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                aria-label="Pinterest"
+              >
+                <svg
+                  className="h-5 w-5 md:h-6 md:w-6 group-hover:scale-110 transition-transform duration-300"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 19c-.721 0-1.418-.109-2.076-.312.286-.465.713-1.227.871-1.878.093-.35.56-2.31.56-2.31s-.143-.286-.143-.708c0-.667.386-1.167.867-1.167.409 0 .607.307.607.756 0 .409-.26 1.02-.394 1.586-.112.476.239.866.71.866.852 0 1.438-1.078 1.438-2.357 0-.98-.7-1.667-1.701-1.667-1.158 0-1.838.87-1.838 1.77 0 .68.262 1.14.262 1.14l-1.05 4.436c-.25 1.01-.037 2.246-.018 2.37.01.062.14.076.198.03.09-.07 1.245-1.54 1.638-2.06.105-.13.6-.74.6-.74.296.57 1.16 1.07 2.08 1.07 2.74 0 4.59-2.85 4.59-6.66 0-2.9-2.09-5.23-5.05-5.23-3.44 0-5.46 2.58-5.46 5.25 0 1.01.39 1.91 1.02 2.52.11.13.126.24.094.37-.09.38-.29 1.21-.33 1.38-.053.22-.174.27-.402.16-1.5-.7-2.436-2.89-2.436-4.65 0-3.78 2.75-7.25 7.93-7.25 4.16 0 7.4 2.96 7.4 6.91 0 4.14-2.61 7.46-6.23 7.46-1.22 0-2.36-.63-2.75-1.74l-.75 2.85c-.27 1.04-1 2.35-1.49 3.14 1.13.35 2.33.54 3.57.54 6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+                </svg>
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               </a>
             </div>

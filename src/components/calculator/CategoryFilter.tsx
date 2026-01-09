@@ -9,7 +9,7 @@ interface CategoryFilterProps {
 
 export const CategoryFilter = ({ selected, onChange }: CategoryFilterProps) => {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5 md:gap-2">
       {categories.map((category) => {
         const isSelected = selected === category;
         return (
@@ -19,7 +19,7 @@ export const CategoryFilter = ({ selected, onChange }: CategoryFilterProps) => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className={cn(
-              "category-chip transition-all duration-200 calculator-font",
+              "category-chip transition-all duration-200 calculator-font text-xs md:text-sm px-2.5 md:px-3 py-1.5 md:py-2",
               isSelected
                 ? "bg-primary text-primary-foreground shadow-md"
                 : getCategoryColor(category)
