@@ -65,15 +65,40 @@ const MenuItem = () => {
     .filter((m) => m.category === item.category && m.id !== item.id)
     .slice(0, 4);
 
+  // Generate SEO schemas
+  const currentUrl = `${window.location.origin}/item/${item.id}`;
+  const pageTitle = `${item.name} Nutrition Facts | Panda Express Menu`;
+  const pageDescription = `Nutrition facts for ${item.name} from Panda Express. ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per serving.`;
+
+  const menuItemSchema = getMenuItemSchema(
+    {
+      name: item.name,
+      description: pageDescription,
+      calories: item.calories,
+      protein: item.protein,
+      carbohydrates: item.carbohydrates,
+      totalFat: item.totalFat,
+      servingSize: `${item.servingOz} oz`,
+      allergens: item.allergens,
+      image: item.image,
+    },
+    currentUrl
+  );
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: `${window.location.origin}/` },
+    { name: "Menu", url: `${window.location.origin}/panda-express-menu` },
+    { name: item.name, url: currentUrl },
+  ]);
+
+  const webpageSchema = getWebPageSchema(pageTitle, pageDescription, currentUrl);
+
   // SEO: Update meta tags
   useEffect(() => {
-    document.title = `${item.name} Nutrition Facts | Panda Express Menu`;
+    document.title = pageTitle;
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        `Nutrition facts for ${item.name} from Panda Express. ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per serving.`
-      );
+      metaDescription.setAttribute("content", pageDescription);
     }
     // Set robots meta tag
     let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
@@ -83,7 +108,7 @@ const MenuItem = () => {
       document.head.appendChild(metaRobots);
     }
     metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, [item]);
+  }, [item, pageTitle, pageDescription]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">

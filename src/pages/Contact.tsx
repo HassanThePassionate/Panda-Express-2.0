@@ -2,13 +2,18 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Mail, MessageSquare, Send, MapPin, Phone, Clock } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
 const Contact = () => {
+  const navigate = useNavigate();
+  const [state, handleSubmit] = useForm("xojjavng");
+
   useEffect(() => {
     document.title = "Contact Us | Panda Express Nutrition Calculator";
     const metaDescription = document.querySelector('meta[name="description"]');
@@ -42,28 +47,11 @@ const Contact = () => {
     metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   }, []);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    alert("Thank you for your message! We'll get back to you soon.");
-    setFormData({ name: "", email: "", subject: "", message: "" });
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  useEffect(() => {
+    if (state.succeeded) {
+      navigate("/thank-you");
+    }
+  }, [state.succeeded, navigate]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -117,13 +105,18 @@ const Contact = () => {
                     </Label>
                     <Input
                       id="name"
-                      name="name"
                       type="text"
-                      value={formData.name}
-                      onChange={handleChange}
+                      name="name"
                       required
                       placeholder="Your name"
                       className="mt-2 calculator-font"
+                      disabled={state.submitting}
+                    />
+                    <ValidationError
+                      prefix="Name"
+                      field="name"
+                      errors={state.errors}
+                      className="text-sm text-destructive mt-1 calculator-font"
                     />
                   </div>
 
@@ -133,13 +126,18 @@ const Contact = () => {
                     </Label>
                     <Input
                       id="email"
-                      name="email"
                       type="email"
-                      value={formData.email}
-                      onChange={handleChange}
+                      name="email"
                       required
                       placeholder="your.email@example.com"
                       className="mt-2 calculator-font"
+                      disabled={state.submitting}
+                    />
+                    <ValidationError
+                      prefix="Email"
+                      field="email"
+                      errors={state.errors}
+                      className="text-sm text-destructive mt-1 calculator-font"
                     />
                   </div>
 
@@ -149,13 +147,18 @@ const Contact = () => {
                     </Label>
                     <Input
                       id="subject"
-                      name="subject"
                       type="text"
-                      value={formData.subject}
-                      onChange={handleChange}
+                      name="subject"
                       required
                       placeholder="What's this about?"
                       className="mt-2 calculator-font"
+                      disabled={state.submitting}
+                    />
+                    <ValidationError
+                      prefix="Subject"
+                      field="subject"
+                      errors={state.errors}
+                      className="text-sm text-destructive mt-1 calculator-font"
                     />
                   </div>
 
@@ -166,12 +169,17 @@ const Contact = () => {
                     <Textarea
                       id="message"
                       name="message"
-                      value={formData.message}
-                      onChange={handleChange}
                       required
                       placeholder="Tell us more..."
                       rows={6}
                       className="mt-2 calculator-font resize-none"
+                      disabled={state.submitting}
+                    />
+                    <ValidationError
+                      prefix="Message"
+                      field="message"
+                      errors={state.errors}
+                      className="text-sm text-destructive mt-1 calculator-font"
                     />
                   </div>
 
@@ -179,9 +187,10 @@ const Contact = () => {
                     type="submit"
                     className="w-full calculator-font"
                     size="lg"
+                    disabled={state.submitting}
                   >
                     <Send className="h-4 w-4 mr-2" />
-                    Send Message
+                    {state.submitting ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </div>
@@ -212,7 +221,7 @@ const Contact = () => {
                         href="mailto:contact@pandaexpresscalories.us"
                         className="text-muted-foreground hover:text-primary transition-colors calculator-font"
                       >
-                        contact@pandaexpresscalories.us
+                        contact@pandaexpressnutritioncalcu.com
                       </a>
                     </div>
                   </div>
