@@ -27,6 +27,11 @@ Allow: /*.webp
 Allow: /*.jpg
 Allow: /*.png
 Allow: /*.svg
+Allow: /*.ico
+Allow: /*.xml
+Allow: /favicon.ico
+Allow: /sitemap.xml
+Allow: /robots.txt
 
 # Crawl-delay (optional, adjust if needed)
 Crawl-delay: 1
