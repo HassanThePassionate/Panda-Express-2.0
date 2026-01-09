@@ -1,10 +1,55 @@
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { User, Heart, Target, Shield, Smartphone, RefreshCw, Gift, Users, Mail, Utensils } from "lucide-react";
+import {
+  User,
+  Heart,
+  Target,
+  Shield,
+  Smartphone,
+  RefreshCw,
+  Gift,
+  Users,
+  Mail,
+  Utensils,
+} from "lucide-react";
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
 
 const About = () => {
+  useEffect(() => {
+    document.title = "About Panda Express Nutrition Calculator | Our Mission";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Learn more about the Panda Express Nutrition Calculator, our purpose, and how we help users make informed meal decisions easily."
+      );
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute(
+        "content",
+        "About Panda Express Nutrition Calculator | Our Mission"
+      );
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        "Learn more about the Panda Express Nutrition Calculator, our purpose, and how we help users make informed meal decisions easily."
+      );
+    }
+    // Set robots meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
+    if (!metaRobots) {
+      metaRobots = document.createElement("meta");
+      metaRobots.name = "robots";
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
@@ -26,7 +71,16 @@ const About = () => {
                 About Us
               </h1>
               <p className="text-lg text-primary-foreground/90 calculator-font leading-relaxed">
-                Hi! I'm the creator of PandaExpressCalories.us and a dad who enjoys Panda Express just like you. Yes, I love orange chicken too.
+                Hi! I'm the creator of{" "}
+                <a
+                  href="https://pandaexpressnutritioncalcu.com"
+                  target="_blank"
+                  className="text-white hover:underline font-semibold"
+                >
+                  PandaExpressNutritionCalcu.com
+                </a>{" "}
+                and a dad who enjoys Panda Express just like you. Yes, I love
+                orange chicken too.
               </p>
             </motion.div>
           </div>
@@ -43,10 +97,16 @@ const About = () => {
             <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
               <div className="prose prose-lg max-w-none">
                 <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-4">
-                  Earlier, I built a Starbucks calorie calculator. While working on that, I realized there wasn't clear, simple nutrition data for Panda Express. That's why I created PandaExpressCalories.us.
+                  Earlier, I built a Starbucks calorie calculator. While working
+                  on that, I realized there wasn't clear, simple nutrition data
+                  for Panda Express. That's why I created
+                  PandaExpressCalories.us.
                 </p>
                 <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                  This website is a free nutrition calculator to help you see calories, macros, and ingredients before you order. Whether you're tracking calories, managing macros, or just curious about your favorite Panda Express meal, this tool is for you.
+                  This website is a free nutrition calculator to help you see
+                  calories, macros, and ingredients before you order. Whether
+                  you're tracking calories, managing macros, or just curious
+                  about your favorite Panda Express meal, this tool is for you.
                 </p>
               </div>
             </div>
@@ -67,11 +127,15 @@ const About = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-4">
-                Fast food is convenient and tasty, but nutrition details can be confusing or hard to compare. I wanted a tool that gives clear, accurate, and easy-to-understand information without ads, subscriptions, or complicated charts.
+                Fast food is convenient and tasty, but nutrition details can be
+                confusing or hard to compare. I wanted a tool that gives clear,
+                accurate, and easy-to-understand information without ads,
+                subscriptions, or complicated charts.
               </p>
               <div className="p-4 bg-primary/5 rounded-xl border border-primary/20">
                 <p className="text-foreground calculator-font font-semibold">
-                  The goal is simple: Help you make smarter food choices while still enjoying the meals you love.
+                  The goal is simple: Help you make smarter food choices while
+                  still enjoying the meals you love.
                 </p>
               </div>
             </div>
@@ -102,7 +166,9 @@ const About = () => {
                     </h3>
                   </div>
                   <p className="text-muted-foreground calculator-font">
-                    All nutrition data comes from official Panda Express sources and trusted food databases. We make accuracy and transparency a priority.
+                    All nutrition data comes from official Panda Express sources
+                    and trusted food databases. We make accuracy and
+                    transparency a priority.
                   </p>
                 </div>
 
@@ -115,7 +181,8 @@ const About = () => {
                     </h3>
                   </div>
                   <p className="text-muted-foreground calculator-font">
-                    Calories, protein, carbs, and fats are shown with simple visuals, so you can see what's in your meal at a glance.
+                    Calories, protein, carbs, and fats are shown with simple
+                    visuals, so you can see what's in your meal at a glance.
                   </p>
                 </div>
 
@@ -128,7 +195,8 @@ const About = () => {
                     </h3>
                   </div>
                   <p className="text-muted-foreground calculator-font">
-                    You can use it easily on your phone when ordering, meal planning, or eating out.
+                    You can use it easily on your phone when ordering, meal
+                    planning, or eating out.
                   </p>
                 </div>
 
@@ -141,7 +209,8 @@ const About = () => {
                     </h3>
                   </div>
                   <p className="text-muted-foreground calculator-font">
-                    Menu items and recipes can change. We do our best to keep this calculator updated with the latest information.
+                    Menu items and recipes can change. We do our best to keep
+                    this calculator updated with the latest information.
                   </p>
                 </div>
 
@@ -154,7 +223,8 @@ const About = () => {
                     </h3>
                   </div>
                   <p className="text-muted-foreground calculator-font">
-                    There are no sign-ups, hidden costs, or pop-ups. You get free access to helpful information.
+                    There are no sign-ups, hidden costs, or pop-ups. You get
+                    free access to helpful information.
                   </p>
                 </div>
 
@@ -167,7 +237,9 @@ const About = () => {
                     </h3>
                   </div>
                   <p className="text-muted-foreground calculator-font">
-                    This platform grows with your feedback. If you have suggestions, ideas, or notice something that could be better, please reach out.
+                    This platform grows with your feedback. If you have
+                    suggestions, ideas, or notice something that could be
+                    better, please reach out.
                   </p>
                 </div>
               </div>
@@ -191,16 +263,17 @@ const About = () => {
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-4">
                 📩 Contact us:{" "}
                 <a
-                  href="https://pandaexpresscalories.us/contact/"
+                  href="/contact"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-semibold"
                 >
-                  https://pandaexpresscalories.us/contact/
+                  https://pandaexpressnutritioncalcu.com/contact/
                 </a>
               </p>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                Thanks for visiting! Here's to enjoying Panda Express with more confidence. 🍜
+                Thanks for visiting! Here's to enjoying Panda Express with more
+                confidence. 🍜
               </p>
             </div>
           </motion.div>
@@ -213,4 +286,3 @@ const About = () => {
 };
 
 export default About;
-

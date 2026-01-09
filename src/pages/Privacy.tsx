@@ -1,9 +1,52 @@
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Shield, Info, Cookie, ExternalLink, Lock, Users, FileText, Mail } from "lucide-react";
+import {
+  Shield,
+  Info,
+  Cookie,
+  ExternalLink,
+  Lock,
+  Users,
+  FileText,
+  Mail,
+} from "lucide-react";
+import { useEffect } from "react";
 
 const Privacy = () => {
+  useEffect(() => {
+    document.title = "Privacy Policy | Panda Express Nutrition Calculator";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator."
+      );
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute(
+        "content",
+        "Privacy Policy | Panda Express Nutrition Calculator"
+      );
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator."
+      );
+    }
+    // Set robots meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
+    if (!metaRobots) {
+      metaRobots = document.createElement("meta");
+      metaRobots.name = "robots";
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
@@ -25,7 +68,15 @@ const Privacy = () => {
                 Privacy Policy
               </h1>
               <p className="text-lg text-primary-foreground/90 calculator-font leading-relaxed">
-                We care about your privacy. This Privacy Policy explains how we collect, use, and protect your information when you visit PandaExpressCalories.us.
+                We care about your privacy. This Privacy Policy explains how we
+                collect, use, and protect your information when you visit{" "}
+                <a
+                  href="https://pandaexpressnutritioncalcu.com"
+                  target="_blank"
+                  className="text-white hover:underline font-semibold"
+                >
+                  PandaExpressNutritionCalcu.com.
+                </a>
               </p>
             </motion.div>
           </div>
@@ -63,7 +114,8 @@ const Privacy = () => {
                   <li>Time spent on the website</li>
                 </ul>
                 <p className="text-muted-foreground calculator-font leading-relaxed">
-                  We use this information to make our website work better and to improve your experience.
+                  We use this information to make our website work better and to
+                  improve your experience.
                 </p>
               </div>
 
@@ -73,10 +125,12 @@ const Privacy = () => {
                   Voluntary Information
                 </h3>
                 <p className="text-muted-foreground mb-4 calculator-font leading-relaxed">
-                  If you reach out to us via the form or email, we may collect your name and email address to respond.
+                  If you reach out to us via the form or email, we may collect
+                  your name and email address to respond.
                 </p>
                 <p className="text-muted-foreground calculator-font leading-relaxed">
-                  We do not collect payment details, passwords, medical records, or any sensitive personal data.
+                  We do not collect payment details, passwords, medical records,
+                  or any sensitive personal data.
                 </p>
               </div>
             </div>
@@ -107,7 +161,9 @@ const Privacy = () => {
               </ul>
               <div className="p-4 bg-primary/5 rounded-xl border border-primary/20">
                 <p className="text-sm text-foreground calculator-font">
-                  <strong>We never sell, rent, or share your personal information.</strong>
+                  <strong>
+                    We never sell, rent, or share your personal information.
+                  </strong>
                 </p>
               </div>
             </div>
@@ -136,7 +192,8 @@ const Privacy = () => {
                 <li>Understand how users interact with the site.</li>
               </ul>
               <p className="text-muted-foreground calculator-font leading-relaxed">
-                If you prefer, you can turn off cookies in your browser settings.
+                If you prefer, you can turn off cookies in your browser
+                settings.
               </p>
             </div>
           </motion.div>
@@ -156,7 +213,9 @@ const Privacy = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                We may use third-party tools such as analytics services to understand website usage. These services follow their own privacy policies.
+                We may use third-party tools such as analytics services to
+                understand website usage. These services follow their own
+                privacy policies.
               </p>
             </div>
           </motion.div>
@@ -176,7 +235,9 @@ const Privacy = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                Our website may include links to other sites, such as Panda Express's official website. We are not responsible for the content or privacy practices of those sites.
+                Our website may include links to other sites, such as Panda
+                Express's official website. We are not responsible for the
+                content or privacy practices of those sites.
               </p>
             </div>
           </motion.div>
@@ -196,7 +257,8 @@ const Privacy = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                We do our best to protect your information, but please remember that no online system is completely secure.
+                We do our best to protect your information, but please remember
+                that no online system is completely secure.
               </p>
             </div>
           </motion.div>
@@ -216,7 +278,8 @@ const Privacy = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                This website is not meant for children under 13, and we do not knowingly collect personal information from children.
+                This website is not meant for children under 13, and we do not
+                knowingly collect personal information from children.
               </p>
             </div>
           </motion.div>
@@ -233,7 +296,8 @@ const Privacy = () => {
                 Updates to This Policy
               </h2>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                We may update this Privacy Policy from time to time. If we make changes, we will post them on this page.
+                We may update this Privacy Policy from time to time. If we make
+                changes, we will post them on this page.
               </p>
             </div>
           </motion.div>
@@ -253,7 +317,8 @@ const Privacy = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                If you have any questions about this Privacy Policy, please contact us through our website.
+                If you have any questions about this Privacy Policy, please
+                contact us through our website.
               </p>
             </div>
           </motion.div>
@@ -266,4 +331,3 @@ const Privacy = () => {
 };
 
 export default Privacy;
-

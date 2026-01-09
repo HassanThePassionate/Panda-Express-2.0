@@ -2,8 +2,44 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DollarSign, Utensils, Flame, Users, Gift, Award } from "lucide-react";
+import { useEffect } from "react";
 
 const MenuPrices = () => {
+  useEffect(() => {
+    document.title = "Panda Express Menu with Nutrition Facts & Calories";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Explore the full Panda Express menu with calories, nutrition facts, and detailed meal information to help you make smarter food choices."
+      );
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute(
+        "content",
+        "Panda Express Menu with Nutrition Facts & Calories"
+      );
+    }
+    const ogDescription = document.querySelector(
+      'meta[property="og:description"]'
+    );
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        "Explore the full Panda Express menu with calories, nutrition facts, and detailed meal information to help you make smarter food choices."
+      );
+    }
+    // Set robots meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
+    if (!metaRobots) {
+      metaRobots = document.createElement("meta");
+      metaRobots.name = "robots";
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
@@ -72,10 +108,11 @@ const MenuPrices = () => {
                     Beef Nutrition Info
                   </h3>
                   <p className="text-muted-foreground calculator-font">
-                    Beef items at Panda Express are rich in protein and have a
-                    bold flavor. These dishes usually contain more calories and
-                    fat because of the sauces and cooking methods. They are a
-                    good option if you want a filling and satisfying meal.
+                    Beef items at <a href="/">Panda Express</a> are rich in
+                    protein and have a bold flavor. These dishes usually contain
+                    more calories and fat because of the sauces and cooking
+                    methods. They are a good option if you want a filling and
+                    satisfying meal.
                   </p>
                 </div>
 

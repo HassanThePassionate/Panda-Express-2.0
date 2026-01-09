@@ -1,9 +1,49 @@
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FileText, Shield, AlertCircle, ExternalLink, Scale } from "lucide-react";
+import {
+  FileText,
+  Shield,
+  AlertCircle,
+  ExternalLink,
+  Scale,
+} from "lucide-react";
+import { useEffect } from "react";
 
 const Terms = () => {
+  useEffect(() => {
+    document.title = "Terms and Conditions | Panda Express Nutrition Calculator";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services."
+      );
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute(
+        "content",
+        "Terms and Conditions | Panda Express Nutrition Calculator"
+      );
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services."
+      );
+    }
+    // Set robots meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
+    if (!metaRobots) {
+      metaRobots = document.createElement("meta");
+      metaRobots.name = "robots";
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
@@ -25,7 +65,16 @@ const Terms = () => {
                 Terms and Conditions
               </h1>
               <p className="text-lg text-primary-foreground/90 calculator-font leading-relaxed">
-                When you use PandaExpressCalories.us, you agree to these Terms and Conditions. If you do not agree, please do not use the website.
+                When you use{" "}
+                <a
+                  href="https://pandaexpressnutritioncalcu.com"
+                  target="_blank"
+                  className="text-white hover:underline font-semibold"
+                >
+                  PandaExpressNutritionCalcu.com.
+                </a>
+                , you agree to these Terms and Conditions. If you do not agree,
+                please do not use the website.
               </p>
             </motion.div>
           </div>
@@ -48,7 +97,8 @@ const Terms = () => {
               </div>
               <div className="prose prose-lg max-w-none">
                 <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                  This website is for informational use only. The nutrition data is an estimate and is not medical advice.
+                  This website is for informational use only. The nutrition data
+                  is an estimate and is not medical advice.
                 </p>
               </div>
             </div>
@@ -70,10 +120,12 @@ const Terms = () => {
               </div>
               <div className="prose prose-lg max-w-none space-y-4">
                 <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                  All text, design, and graphics on this website belong to PandaExpressCalories.us and are protected by copyright laws.
+                  All text, design, and graphics on this website belong to
+                  PandaExpressCalories.us and are protected by copyright laws.
                 </p>
                 <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                  You can use this website for your own personal, non-commercial purposes only.
+                  You can use this website for your own personal, non-commercial
+                  purposes only.
                 </p>
               </div>
             </div>
@@ -119,7 +171,10 @@ const Terms = () => {
                     Disclaimer
                   </h2>
                   <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                    We try to provide accurate nutrition information, but we cannot guarantee it is always complete or correct. If you have allergies or health concerns, please check with official Panda Express sources.
+                    We try to provide accurate nutrition information, but we
+                    cannot guarantee it is always complete or correct. If you
+                    have allergies or health concerns, please check with
+                    official Panda Express sources.
                   </p>
                 </div>
               </div>
@@ -141,7 +196,8 @@ const Terms = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                Sometimes we link to other websites. We are not responsible for what they post or their policies.
+                Sometimes we link to other websites. We are not responsible for
+                what they post or their policies.
               </p>
             </div>
           </motion.div>
@@ -161,7 +217,8 @@ const Terms = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                We are not responsible for any losses or damages that may result from using this website.
+                We are not responsible for any losses or damages that may result
+                from using this website.
               </p>
             </div>
           </motion.div>
@@ -178,7 +235,8 @@ const Terms = () => {
                 Changes to Terms
               </h2>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                We may change these Terms at any time. If you keep using the website, it means you accept the new terms.
+                We may change these Terms at any time. If you keep using the
+                website, it means you accept the new terms.
               </p>
             </div>
           </motion.div>
@@ -195,7 +253,9 @@ const Terms = () => {
                 Governing Law
               </h2>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                These Terms follow the local laws that apply. If you have any questions regarding these Terms, please contact us through our website.
+                These Terms follow the local laws that apply. If you have any
+                questions regarding these Terms, please contact us through our
+                website.
               </p>
             </div>
           </motion.div>
@@ -212,7 +272,8 @@ const Terms = () => {
                 Contact Information
               </h2>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                If you have any questions about these Terms and Conditions, please feel free to contact us through our Website.
+                If you have any questions about these Terms and Conditions,
+                please feel free to contact us through our Website.
               </p>
             </div>
           </motion.div>
@@ -225,4 +286,3 @@ const Terms = () => {
 };
 
 export default Terms;
-

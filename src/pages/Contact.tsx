@@ -2,13 +2,46 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Mail, MessageSquare, Send, MapPin, Phone, Clock } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
 const Contact = () => {
+  useEffect(() => {
+    document.title = "Contact Us | Panda Express Nutrition Calculator";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        "Have questions or feedback? Contact the Panda Express Nutrition Calculator team for support, suggestions, or inquiries."
+      );
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute(
+        "content",
+        "Contact Us | Panda Express Nutrition Calculator"
+      );
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        "Have questions or feedback? Contact the Panda Express Nutrition Calculator team for support, suggestions, or inquiries."
+      );
+    }
+    // Set robots meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
+    if (!metaRobots) {
+      metaRobots = document.createElement("meta");
+      metaRobots.name = "robots";
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  }, []);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -18,9 +51,7 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
     console.log("Form submitted:", formData);
-    // You can add your form submission logic here
     alert("Thank you for your message! We'll get back to you soon.");
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
@@ -55,7 +86,9 @@ const Contact = () => {
                 Contact Us
               </h1>
               <p className="text-lg text-primary-foreground/90 calculator-font leading-relaxed">
-                Have questions, suggestions, or feedback? We'd love to hear from you! Reach out to us and we'll get back to you as soon as possible.
+                Have questions, suggestions, or feedback? We'd love to hear from
+                you! Reach out to us and we'll get back to you as soon as
+                possible.
               </p>
             </motion.div>
           </div>
@@ -193,12 +226,12 @@ const Contact = () => {
                         Website
                       </h3>
                       <a
-                        href="https://pandaexpresscalories.us"
+                        href="https://pandaexpressnutritioncalcu.com"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-muted-foreground hover:text-primary transition-colors calculator-font"
                       >
-                        https://pandaexpresscalories.us
+                        https://pandaexpressnutritioncalcu.com
                       </a>
                     </div>
                   </div>
@@ -242,4 +275,3 @@ const Contact = () => {
 };
 
 export default Contact;
-

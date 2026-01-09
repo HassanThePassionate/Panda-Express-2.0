@@ -19,6 +19,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getCategoryColor } from "@/data/menuData";
+import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
+import {
+  getMenuItemSchema,
+  getBreadcrumbSchema,
+  getWebPageSchema,
+} from "@/lib/seo/schemas";
+import { useEffect } from "react";
 
 const MenuItem = () => {
   const { id } = useParams<{ id: string }>();
@@ -57,6 +64,26 @@ const MenuItem = () => {
   const relatedItems = menuItems
     .filter((m) => m.category === item.category && m.id !== item.id)
     .slice(0, 4);
+
+  // SEO: Update meta tags
+  useEffect(() => {
+    document.title = `${item.name} Nutrition Facts | Panda Express Menu`;
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        `Nutrition facts for ${item.name} from Panda Express. ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per serving.`
+      );
+    }
+    // Set robots meta tag
+    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
+    if (!metaRobots) {
+      metaRobots = document.createElement("meta");
+      metaRobots.name = "robots";
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  }, [item]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -370,6 +397,9 @@ const MenuItem = () => {
       </main>
 
       <Footer />
+      <SchemaMarkup schema={menuItemSchema} id="menu-item-schema" />
+      <SchemaMarkup schema={breadcrumbSchema} id="breadcrumb-schema" />
+      <SchemaMarkup schema={webpageSchema} id="webpage-schema" />
     </div>
   );
 };

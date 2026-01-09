@@ -13,6 +13,12 @@ import { NutritionSummary } from "@/components/calculator/NutritionSummary";
 import { useMenuData } from "@/hooks/useMenuData";
 import { Category, Allergen, MenuItem } from "@/data/menuData";
 import { ShoppingBag, ChevronUp, Calculator, HelpCircle } from "lucide-react";
+import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
+import {
+  getWebSiteSchema,
+  getOrganizationSchema,
+  getFAQSchema,
+} from "@/lib/seo/schemas";
 import {
   Accordion,
   AccordionContent,
@@ -110,6 +116,24 @@ const Index = () => {
     }
   }, []);
 
+  // SEO Schema Markup
+  const websiteSchema = getWebSiteSchema();
+  const organizationSchema = getOrganizationSchema();
+  const faqSchema = getFAQSchema([
+    {
+      question: "How accurate is the nutrition data?",
+      answer: "The nutrition data is based on Panda Express's published information and is generally accurate, but values may vary slightly by location or preparation method.",
+    },
+    {
+      question: "Can I calculate nutrition for a full meal?",
+      answer: "Yes! You can add multiple items to your meal and see the total calories, protein, carbs, and fat for your complete meal combination.",
+    },
+    {
+      question: "Does Panda Express use peanut oil?",
+      answer: "Panda Express uses a blend of oils, including some with soybean and canola; it does not list peanut oil as a main ingredient, but cross-contact is possible. Check with your local store if you have allergies.",
+    },
+  ]);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
@@ -142,11 +166,17 @@ const Index = () => {
               </motion.div>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed">
                 <p>
-                  The Panda Express Nutrition Calculator is a simple online tool
-                  that helps you understand the nutritional value of your meal
-                  before you order. You can view calories, protein, carbs, fat,
-                  and other nutritional details for various Panda Express menu
-                  items in one place.
+                  The{" "}
+                  <a
+                    href="/#calculator"
+                    className="text-primary hover:underline font-semibold"
+                  >
+                    Panda Express Nutrition Calculator
+                  </a>{" "}
+                  is a simple online tool that helps you understand the
+                  nutritional value of your meal before you order. You can view
+                  calories, protein, carbs, fat, and other nutritional details
+                  for various Panda Express menu items in one place.
                 </p>
                 <p>
                   By selecting your favorite entrees, sides, and extras, the
@@ -749,6 +779,9 @@ const Index = () => {
         <CTASection />
       </main>
       <Footer />
+      <SchemaMarkup schema={websiteSchema} id="website-schema" />
+      <SchemaMarkup schema={organizationSchema} id="organization-schema" />
+      <SchemaMarkup schema={faqSchema} id="faq-schema" />
     </div>
   );
 };
