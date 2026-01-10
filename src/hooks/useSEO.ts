@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import React from "react";
 import { SEO, SEOProps } from "@/components/seo/SEO";
 
 /**
@@ -19,6 +21,15 @@ import { SEO, SEOProps } from "@/components/seo/SEO";
  * );
  */
 export const useSEO = (props: SEOProps) => {
-  return <SEO {...props} />;
+  return useMemo(() => React.createElement(SEO, props), [
+    props.title,
+    props.description,
+    props.keywords,
+    props.ogImage,
+    props.schema,
+    props.noindex,
+    props.nofollow,
+    props.canonical,
+  ]);
 };
 
