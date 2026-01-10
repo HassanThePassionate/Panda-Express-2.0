@@ -18,9 +18,9 @@ const Privacy = () => {
     <div className="min-h-screen flex flex-col bg-background">
       {useSEO({
         title: "Privacy Policy | Panda Express Nutrition Calculator",
-        description: "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator.",
+        description:
+          "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator.",
         keywords: "privacy policy, data protection, user privacy",
-        noindex: true,
       })}
       <Navbar />
 

@@ -15,9 +15,9 @@ const Terms = () => {
     <div className="min-h-screen flex flex-col bg-background">
       {useSEO({
         title: "Terms and Conditions | Panda Express Nutrition Calculator",
-        description: "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services.",
+        description:
+          "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services.",
         keywords: "terms and conditions, user agreement, terms of service",
-        noindex: true,
       })}
       <Navbar />
 
