@@ -127,9 +127,34 @@ const Index = () => {
         "The nutrition data is based on Panda Express's published information and is generally accurate, but values may vary slightly by location or preparation method.",
     },
     {
-      question: "Can I calculate nutrition for a full meal?",
+      question: "Can I create a full meal?",
       answer:
-        "Yes! You can add multiple items to your meal and see the total calories, protein, carbs, and fat for your complete meal combination.",
+        "Yes, you can add your chosen entrée, sides, and extras to build a full meal and see the combined nutrition totals.",
+    },
+    {
+      question: "Does it include Cub Meals?",
+      answer:
+        "Yes, the calculator includes Cub Meals, so you can check calories and nutrients for those smaller kids' options too.",
+    },
+    {
+      question: "Is the calculator mobile-friendly?",
+      answer:
+        "Yes, the nutrition calculator works on mobile devices, so you can check nutrition on the go.",
+    },
+    {
+      question: "Does Panda Express take Apple Pay?",
+      answer:
+        "Yes, many Panda Express locations accept Apple Pay for contactless payment.",
+    },
+    {
+      question: "Does Panda Express take Google Pay?",
+      answer:
+        "Yes, Google Pay is accepted at most Panda Express restaurants that support contactless payments.",
+    },
+    {
+      question: "Does Panda Express take Tap to Pay?",
+      answer:
+        "Yes, most stores accept Tap to Pay on cards and mobile wallets at checkout.",
     },
     {
       question: "Does Panda Express use peanut oil?",
@@ -791,9 +816,12 @@ const Index = () => {
       </main>
       <Footer />
       {useSEO({
-        title: "Panda Express Nutrition Calculator - Calculate Calories & Nutrition",
-        description: "Calculate calories, protein, carbs, and fat for your Panda Express meal. Browse the complete menu with nutrition facts, allergen information, and make healthier choices.",
-        keywords: "panda express nutrition, panda express calories, panda express menu, nutrition calculator, panda express nutrition facts, panda express allergen menu",
+        title:
+          "Panda Express Nutrition Calculator - Calculate Calories & Nutrition",
+        description:
+          "Calculate calories, protein, carbs, and fat for your Panda Express meal. Browse the complete menu with nutrition facts, allergen information, and make healthier choices.",
+        keywords:
+          "panda express nutrition, panda express calories, panda express menu, nutrition calculator, panda express nutrition facts, panda express allergen menu",
         ogImage: `${window.location.origin}/panda-express-nutrition-calculator.webp`,
         schema: [websiteSchema, organizationSchema, faqSchema],
       })}
