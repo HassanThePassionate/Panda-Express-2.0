@@ -9,43 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { useSEO } from "@/hooks/useSEO";
 
 const Contact = () => {
   const navigate = useNavigate();
   const [state, handleSubmit] = useForm("xojjavng");
-
-  useEffect(() => {
-    document.title = "Contact Us | Panda Express Nutrition Calculator";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Have questions or feedback? Contact the Panda Express Nutrition Calculator team for support, suggestions, or inquiries."
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute(
-        "content",
-        "Contact Us | Panda Express Nutrition Calculator"
-      );
-    }
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        "Have questions or feedback? Contact the Panda Express Nutrition Calculator team for support, suggestions, or inquiries."
-      );
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, []);
 
   useEffect(() => {
     if (state.succeeded) {
@@ -55,6 +23,11 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "Contact Us | Panda Express Nutrition Calculator",
+        description: "Have questions or feedback? Contact the Panda Express Nutrition Calculator team for support, suggestions, or inquiries.",
+        keywords: "contact panda express calculator, nutrition calculator support, feedback form",
+      })}
       <Navbar />
 
       <main className="flex-1">

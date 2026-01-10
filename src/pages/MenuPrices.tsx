@@ -2,46 +2,18 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DollarSign, Utensils, Flame, Users, Gift, Award } from "lucide-react";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 
 const MenuPrices = () => {
-  useEffect(() => {
-    document.title = "Panda Express Menu with Nutrition Facts & Calories";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Explore the full Panda Express menu with calories, nutrition facts, and detailed meal information to help you make smarter food choices."
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute(
-        "content",
-        "Panda Express Menu with Nutrition Facts & Calories"
-      );
-    }
-    const ogDescription = document.querySelector(
-      'meta[property="og:description"]'
-    );
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        "Explore the full Panda Express menu with calories, nutrition facts, and detailed meal information to help you make smarter food choices."
-      );
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "Panda Express Menu with Nutrition Facts & Calories",
+        description: "Explore the full Panda Express menu with calories, nutrition facts, and detailed meal information to help you make smarter food choices.",
+        keywords: "panda express menu, panda express nutrition, panda express calories, panda express menu items, nutrition facts",
+        ogImage: `${window.location.origin}/panda-express-menu.webp`,
+      })}
       <Navbar />
 
       <main className="flex-1">

@@ -19,13 +19,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getCategoryColor } from "@/data/menuData";
-import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
+import { useSEO } from "@/hooks/useSEO";
 import {
   getMenuItemSchema,
   getBreadcrumbSchema,
   getWebPageSchema,
 } from "@/lib/seo/schemas";
-import { useEffect } from "react";
 
 const MenuItem = () => {
   const { id } = useParams<{ id: string }>();
@@ -92,23 +91,6 @@ const MenuItem = () => {
   ]);
 
   const webpageSchema = getWebPageSchema(pageTitle, pageDescription, currentUrl);
-
-  // SEO: Update meta tags
-  useEffect(() => {
-    document.title = pageTitle;
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute("content", pageDescription);
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, [item, pageTitle, pageDescription]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -422,9 +404,15 @@ const MenuItem = () => {
       </main>
 
       <Footer />
-      <SchemaMarkup schema={menuItemSchema} id="menu-item-schema" />
-      <SchemaMarkup schema={breadcrumbSchema} id="breadcrumb-schema" />
-      <SchemaMarkup schema={webpageSchema} id="webpage-schema" />
+      {useSEO({
+        title: pageTitle,
+        description: pageDescription,
+        keywords: `${item.name}, panda express nutrition, ${item.name} calories, panda express menu item, nutrition facts`,
+        ogImage: item.image || `${window.location.origin}/panda-express-menu.webp`,
+        ogType: "article",
+        canonical: currentUrl,
+        schema: [menuItemSchema, breadcrumbSchema, webpageSchema],
+      })}
     </div>
   );
 };

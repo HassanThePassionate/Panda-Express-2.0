@@ -13,7 +13,7 @@ import { NutritionSummary } from "@/components/calculator/NutritionSummary";
 import { useMenuData } from "@/hooks/useMenuData";
 import { Category, Allergen, MenuItem } from "@/data/menuData";
 import { ShoppingBag, ChevronUp, Calculator, HelpCircle } from "lucide-react";
-import { SchemaMarkup } from "@/components/seo/SchemaMarkup";
+import { useSEO } from "@/hooks/useSEO";
 import {
   getWebSiteSchema,
   getOrganizationSchema,
@@ -117,6 +117,7 @@ const Index = () => {
   }, []);
 
   // SEO Schema Markup
+  // SEO Configuration
   const websiteSchema = getWebSiteSchema();
   const organizationSchema = getOrganizationSchema();
   const faqSchema = getFAQSchema([
@@ -789,9 +790,13 @@ const Index = () => {
         <CTASection />
       </main>
       <Footer />
-      <SchemaMarkup schema={websiteSchema} id="website-schema" />
-      <SchemaMarkup schema={organizationSchema} id="organization-schema" />
-      <SchemaMarkup schema={faqSchema} id="faq-schema" />
+      {useSEO({
+        title: "Panda Express Nutrition Calculator - Calculate Calories & Nutrition",
+        description: "Calculate calories, protein, carbs, and fat for your Panda Express meal. Browse the complete menu with nutrition facts, allergen information, and make healthier choices.",
+        keywords: "panda express nutrition, panda express calories, panda express menu, nutrition calculator, panda express nutrition facts, panda express allergen menu",
+        ogImage: `${window.location.origin}/panda-express-nutrition-calculator.webp`,
+        schema: [websiteSchema, organizationSchema, faqSchema],
+      })}
     </div>
   );
 };

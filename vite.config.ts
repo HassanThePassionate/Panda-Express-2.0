@@ -1,18 +1,37 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { componentTagger } from "lovable-tagger";
+import Sitemap from "vite-plugin-sitemap";
+import dynamicRoutes from "./src/lib/seo/dynmaic-routes";
+export default defineConfig({
+  plugins: [
+    react(),
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-  },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+    Sitemap({
+      hostname: "https://pandaexpressnutritioncalcu.com",
+
+      dynamicRoutes,
+
+      changefreq: {
+        "*": "monthly",
+        "/": "weekly",
+        "/panda-express-menu": "weekly",
+      },
+
+      priority: {
+        "*": 0.7,
+        "/": 1.0,
+        "/panda-express-menu": 0.9,
+      },
+
+      lastmod: new Date(),
+      generateRobotsTxt: true,
+    }),
+  ],
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
   },
-}));
+});

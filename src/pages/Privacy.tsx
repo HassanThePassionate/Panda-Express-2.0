@@ -11,44 +11,17 @@ import {
   FileText,
   Mail,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 
 const Privacy = () => {
-  useEffect(() => {
-    document.title = "Privacy Policy | Panda Express Nutrition Calculator";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator."
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute(
-        "content",
-        "Privacy Policy | Panda Express Nutrition Calculator"
-      );
-    }
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator."
-      );
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "Privacy Policy | Panda Express Nutrition Calculator",
+        description: "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator.",
+        keywords: "privacy policy, data protection, user privacy",
+        noindex: true,
+      })}
       <Navbar />
 
       <main className="flex-1">

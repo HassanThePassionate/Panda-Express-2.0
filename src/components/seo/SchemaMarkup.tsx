@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 interface SchemaMarkupProps {
   schema: object | object[];
@@ -7,32 +7,27 @@ interface SchemaMarkupProps {
 
 /**
  * SchemaMarkup Component
- * Injects JSON-LD structured data into the page head
+ * Injects JSON-LD structured data into the page head using react-helmet-async
+ * 
+ * Note: This component is now deprecated. Use the SEO component's schema prop instead.
+ * Kept for backward compatibility.
  */
-export const SchemaMarkup = ({ schema, id = "schema-markup" }: SchemaMarkupProps) => {
-  useEffect(() => {
-    // Remove existing schema with this ID if it exists
-    const existing = document.getElementById(id);
-    if (existing) {
-      existing.remove();
-    }
+export const SchemaMarkup = ({ schema, id }: SchemaMarkupProps) => {
+  const schemas = Array.isArray(schema) ? schema : [schema];
 
-    // Create new script element
-    const script = document.createElement("script");
-    script.id = id;
-    script.type = "application/ld+json";
-    script.text = JSON.stringify(schema);
-    document.head.appendChild(script);
-
-    // Cleanup on unmount
-    return () => {
-      const scriptToRemove = document.getElementById(id);
-      if (scriptToRemove) {
-        scriptToRemove.remove();
-      }
-    };
-  }, [schema, id]);
-
-  return null;
+  return (
+    <>
+      {schemas.map((schemaObj, index) => (
+        <Helmet key={id || index}>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(schemaObj),
+            }}
+          />
+        </Helmet>
+      ))}
+    </>
+  );
 };
 

@@ -8,44 +8,17 @@ import {
   ExternalLink,
   Scale,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 
 const Terms = () => {
-  useEffect(() => {
-    document.title = "Terms and Conditions | Panda Express Nutrition Calculator";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services."
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute(
-        "content",
-        "Terms and Conditions | Panda Express Nutrition Calculator"
-      );
-    }
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services."
-      );
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "Terms and Conditions | Panda Express Nutrition Calculator",
+        description: "Review the terms and conditions that govern the use of the Panda Express Nutrition Calculator and related services.",
+        keywords: "terms and conditions, user agreement, terms of service",
+        noindex: true,
+      })}
       <Navbar />
 
       <main className="flex-1">

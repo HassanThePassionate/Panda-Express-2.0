@@ -1,0 +1,107 @@
+import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
+
+const BASE_URL = "https://pandaexpressnutritioncalcu.com";
+
+export interface SEOProps {
+  title: string;
+  description: string;
+  keywords?: string;
+  ogImage?: string;
+  ogType?: string;
+  noindex?: boolean;
+  nofollow?: boolean;
+  canonical?: string;
+  schema?: object | object[];
+  twitterCard?: "summary" | "summary_large_image";
+  twitterSite?: string;
+  twitterCreator?: string;
+}
+
+/**
+ * SEO Component using react-helmet-async
+ * Handles all meta tags, Open Graph, Twitter Cards, and JSON-LD schema
+ */
+export const SEO = ({
+  title,
+  description,
+  keywords,
+  ogImage = `${BASE_URL}/panda-express-menu.webp`,
+  ogType = "website",
+  noindex = false,
+  nofollow = false,
+  canonical,
+  schema,
+  twitterCard = "summary_large_image",
+  twitterSite,
+  twitterCreator,
+}: SEOProps) => {
+  const location = useLocation();
+  const currentUrl = canonical || `${BASE_URL}${location.pathname}`;
+  const fullTitle = title.includes("Panda Express") 
+    ? title 
+    : `${title} | Panda Express Nutrition Calculator`;
+
+  // Robots meta content
+  const robotsContent = [];
+  if (noindex) robotsContent.push("noindex");
+  else robotsContent.push("index");
+  
+  if (nofollow) robotsContent.push("nofollow");
+  else {
+    robotsContent.push("follow");
+    robotsContent.push("max-image-preview:large");
+    robotsContent.push("max-snippet:-1");
+    robotsContent.push("max-video-preview:-1");
+  }
+
+  // Handle schema - can be single object or array
+  const schemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+
+  return (
+    <Helmet>
+      {/* Basic Meta Tags */}
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
+      <meta name="robots" content={robotsContent.join(", ")} />
+      <link rel="canonical" href={currentUrl} />
+
+      {/* Open Graph / Facebook */}
+      <meta property="og:type" content={ogType} />
+      <meta property="og:url" content={currentUrl} />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:site_name" content="Panda Express Nutrition Calculator" />
+      <meta property="og:locale" content="en_US" />
+
+      {/* Twitter Card */}
+      <meta name="twitter:card" content={twitterCard} />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
+      {twitterSite && <meta name="twitter:site" content={twitterSite} />}
+      {twitterCreator && <meta name="twitter:creator" content={twitterCreator} />}
+
+      {/* Additional Meta Tags */}
+      <meta name="author" content="Panda Express Nutrition Calculator" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta httpEquiv="Content-Language" content="en-US" />
+
+      {/* JSON-LD Schema Markup */}
+      {schemas.map((schemaObj, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schemaObj),
+          }}
+        />
+      ))}
+    </Helmet>
+  );
+};
+

@@ -38,39 +38,9 @@ const allergenInfo: Record<Allergen, { description: string; icon: string }> = {
   },
 };
 
+import { useSEO } from "@/hooks/useSEO";
+
 const Allergens = () => {
-  useEffect(() => {
-    document.title = "Panda Express Allergen Information & Nutrition Guide";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Check Panda Express allergen information to learn about common allergens and make safe, informed meal choices."
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute(
-        "content",
-        "Panda Express Allergen Information & Nutrition Guide"
-      );
-    }
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        "Check Panda Express allergen information to learn about common allergens and make safe, informed meal choices."
-      );
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, []);
 
   const [selectedAllergen, setSelectedAllergen] = useState<Allergen | null>(
     null
@@ -86,6 +56,12 @@ const Allergens = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "Panda Express Allergen Information & Nutrition Guide",
+        description: "Check Panda Express allergen information to learn about common allergens and make safe, informed meal choices.",
+        keywords: "panda express allergens, allergen menu, food allergies, allergen information",
+        ogImage: `${window.location.origin}/panda-express-allergen-menu.webp`,
+      })}
       <Navbar />
 
       <main className="flex-1">

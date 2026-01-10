@@ -14,44 +14,17 @@ import {
   Utensils,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useSEO } from "@/hooks/useSEO";
 
 const About = () => {
-  useEffect(() => {
-    document.title = "About Panda Express Nutrition Calculator | Our Mission";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Learn more about the Panda Express Nutrition Calculator, our purpose, and how we help users make informed meal decisions easily."
-      );
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute(
-        "content",
-        "About Panda Express Nutrition Calculator | Our Mission"
-      );
-    }
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute(
-        "content",
-        "Learn more about the Panda Express Nutrition Calculator, our purpose, and how we help users make informed meal decisions easily."
-      );
-    }
-    // Set robots meta tag
-    let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (!metaRobots) {
-      metaRobots = document.createElement("meta");
-      metaRobots.name = "robots";
-      document.head.appendChild(metaRobots);
-    }
-    metaRobots.content = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "About Panda Express Nutrition Calculator | Our Mission",
+        description: "Learn more about the Panda Express Nutrition Calculator, our purpose, and how we help users make informed meal decisions easily.",
+        keywords: "about panda express calculator, nutrition calculator mission, healthy eating tools",
+      })}
       <Navbar />
 
       <main className="flex-1">

@@ -2,24 +2,18 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CheckCircle2, Mail, ArrowLeft, Heart } from "lucide-react";
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { useSEO } from "@/hooks/useSEO";
 
 const ThankYou = () => {
-  useEffect(() => {
-    document.title = "Thank You | Panda Express Nutrition Calculator";
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute(
-        "content",
-        "Thank you for contacting us! We'll get back to you soon."
-      );
-    }
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {useSEO({
+        title: "Thank You | Panda Express Nutrition Calculator",
+        description: "Thank you for contacting us! We'll get back to you soon.",
+        noindex: true,
+      })}
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center py-16">
