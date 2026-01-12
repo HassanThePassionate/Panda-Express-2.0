@@ -9,6 +9,7 @@ import {
   HelpCircle,
   DollarSign,
   User,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,6 +30,7 @@ const navLinks = [
     label: "Allergens",
     icon: AlertTriangle,
   },
+  { href: "/blog", label: "Blog", icon: BookOpen },
   { href: "/#faq", label: "FAQ", icon: HelpCircle },
 ];
 
@@ -111,7 +113,8 @@ export const Navbar = () => {
             {navLinks.map((link) => {
               const isActive =
                 location.pathname === link.href ||
-                (link.href === "/#faq" && location.pathname === "/");
+                (link.href === "/#faq" && location.pathname === "/") ||
+                (link.href === "/blog" && location.pathname.startsWith("/blog"));
               const isFAQ = link.href === "/#faq";
               return (
                 <Link
@@ -156,7 +159,8 @@ export const Navbar = () => {
               {navLinks.map((link) => {
                 const isActive =
                   location.pathname === link.href ||
-                  (link.href === "/#faq" && location.pathname === "/");
+                  (link.href === "/#faq" && location.pathname === "/") ||
+                  (link.href === "/blog" && location.pathname.startsWith("/blog"));
                 const Icon = link.icon;
                 const isFAQ = link.href === "/#faq";
                 return (
