@@ -33,6 +33,64 @@ const MenuItem = () => {
 
   const item = menuItems.find((m) => m.id === id);
 
+  // Generate SEO schemas - must be done before conditional return
+  const currentUrl = item 
+    ? `${window.location.origin}/item/${item.id}`
+    : `${window.location.origin}/item/${id || 'unknown'}`;
+  const pageTitle = item
+    ? `${item.name} Nutrition Facts | Panda Express Menu`
+    : "Menu Item Not Found | Panda Express Menu";
+  const pageDescription = item
+    ? `Nutrition facts for ${item.name} from Panda Express. ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per serving.`
+    : "The menu item you're looking for doesn't exist.";
+
+  const menuItemSchema = item ? getMenuItemSchema(
+    {
+      name: item.name,
+      description: pageDescription,
+      calories: item.calories,
+      protein: item.protein,
+      carbohydrates: item.carbohydrates,
+      totalFat: item.totalFat,
+      servingSize: `${item.servingOz} oz`,
+      allergens: item.allergens,
+      image: item.image,
+    },
+    currentUrl
+  ) : null;
+
+  const breadcrumbSchema = item ? getBreadcrumbSchema([
+    { name: "Home", url: `${window.location.origin}/` },
+    { name: "Menu", url: `${window.location.origin}/panda-express-menu` },
+    { name: item.name, url: currentUrl },
+  ]) : null;
+
+  const webpageSchema = getWebPageSchema(
+    pageTitle,
+    pageDescription,
+    currentUrl
+  );
+
+  // Build schema array - only include valid schemas
+  const schemas = [webpageSchema];
+  if (item && menuItemSchema) {
+    schemas.push(menuItemSchema);
+  }
+  if (item && breadcrumbSchema) {
+    schemas.push(breadcrumbSchema);
+  }
+
+  // SEO hook - must be called unconditionally at top level
+  const seoElement = useSEO({
+    title: pageTitle,
+    description: pageDescription,
+    keywords: item ? `${item.name}, panda express nutrition, ${item.name} calories, panda express menu item, nutrition facts` : "panda express menu",
+    ogImage: item ? (item.image || `${window.location.origin}/panda-express-menu.webp`) : `${window.location.origin}/panda-express-menu.webp`,
+    ogType: "article",
+    canonical: currentUrl,
+    schema: schemas,
+  });
+
   if (!item) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
@@ -51,6 +109,7 @@ const MenuItem = () => {
           </div>
         </main>
         <Footer />
+        {seoElement}
       </div>
     );
   }
@@ -67,38 +126,6 @@ const MenuItem = () => {
   const relatedItems = menuItems
     .filter((m) => m.category === item.category && m.id !== item.id)
     .slice(0, 4);
-
-  // Generate SEO schemas
-  const currentUrl = `${window.location.origin}/item/${item.id}`;
-  const pageTitle = `${item.name} Nutrition Facts | Panda Express Menu`;
-  const pageDescription = `Nutrition facts for ${item.name} from Panda Express. ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per serving.`;
-
-  const menuItemSchema = getMenuItemSchema(
-    {
-      name: item.name,
-      description: pageDescription,
-      calories: item.calories,
-      protein: item.protein,
-      carbohydrates: item.carbohydrates,
-      totalFat: item.totalFat,
-      servingSize: `${item.servingOz} oz`,
-      allergens: item.allergens,
-      image: item.image,
-    },
-    currentUrl
-  );
-
-  const breadcrumbSchema = getBreadcrumbSchema([
-    { name: "Home", url: `${window.location.origin}/` },
-    { name: "Menu", url: `${window.location.origin}/panda-express-menu` },
-    { name: item.name, url: currentUrl },
-  ]);
-
-  const webpageSchema = getWebPageSchema(
-    pageTitle,
-    pageDescription,
-    currentUrl
-  );
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -468,16 +495,7 @@ const MenuItem = () => {
       </main>
 
       <Footer />
-      {useSEO({
-        title: pageTitle,
-        description: pageDescription,
-        keywords: `${item.name}, panda express nutrition, ${item.name} calories, panda express menu item, nutrition facts`,
-        ogImage:
-          item.image || `${window.location.origin}/panda-express-menu.webp`,
-        ogType: "article",
-        canonical: currentUrl,
-        schema: [menuItemSchema, breadcrumbSchema, webpageSchema],
-      })}
+      {seoElement}
     </div>
   );
 };

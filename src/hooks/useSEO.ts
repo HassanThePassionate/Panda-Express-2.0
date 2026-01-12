@@ -21,15 +21,24 @@ import { SEO, SEOProps } from "@/components/seo/SEO";
  * );
  */
 export const useSEO = (props: SEOProps) => {
+  // Stringify schema for proper memoization comparison
+  const schemaString = props.schema 
+    ? JSON.stringify(Array.isArray(props.schema) ? props.schema : [props.schema])
+    : null;
+  
   return useMemo(() => React.createElement(SEO, props), [
     props.title,
     props.description,
     props.keywords,
     props.ogImage,
-    props.schema,
+    schemaString, // Use stringified version for comparison
     props.noindex,
     props.nofollow,
     props.canonical,
+    props.ogType,
+    props.twitterCard,
+    props.twitterSite,
+    props.twitterCreator,
   ]);
 };
 

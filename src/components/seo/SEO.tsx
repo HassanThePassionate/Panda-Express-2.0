@@ -56,7 +56,17 @@ export const SEO = ({
   }
 
   // Handle schema - can be single object or array
-  const schemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+  // Filter out any null/undefined schemas and ensure they're valid
+  const schemas = Array.isArray(schema) 
+    ? schema.filter((s) => s !== null && s !== undefined && typeof s === 'object')
+    : schema && typeof schema === 'object'
+    ? [schema]
+    : [];
+
+  // Debug: Log schemas in development
+  if (import.meta.env.DEV && schemas.length > 0) {
+    console.log('📊 SEO Schemas being rendered:', schemas.length, schemas);
+  }
 
   return (
     <Helmet>
@@ -91,16 +101,34 @@ export const SEO = ({
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta httpEquiv="Content-Language" content="en-US" />
 
-      {/* JSON-LD Schema Markup */}
-      {schemas.map((schemaObj, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schemaObj),
-          }}
-        />
-      ))}
+      {/* JSON-LD Schema Markup - Render each schema as separate script tag */}
+      {schemas.length > 0 && schemas.map((schemaObj, index) => {
+        try {
+          // Validate and stringify schema
+          const schemaString = JSON.stringify(schemaObj, null, 0);
+          
+          // Validate JSON is valid
+          JSON.parse(schemaString);
+          
+          const schemaType = schemaObj['@type'] || 'unknown';
+          const schemaId = `schema-${schemaType.toLowerCase()}-${index}`;
+          
+          // Return script tag with proper attributes for browser extensions
+          return (
+            <script
+              key={schemaId}
+              id={schemaId}
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: schemaString,
+              }}
+            />
+          );
+        } catch (error) {
+          console.error(`❌ Error serializing schema at index ${index}:`, error, schemaObj);
+          return null;
+        }
+      })}
     </Helmet>
   );
 };

@@ -45,7 +45,7 @@ export const getWebSiteSchema = (config: SchemaConfig = {}) => {
  */
 export const getOrganizationSchema = (config: SchemaConfig = {}) => {
   const cfg = { ...defaultConfig, ...config };
-  return {
+  const schema: any = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: cfg.organizationName,
@@ -56,12 +56,17 @@ export const getOrganizationSchema = (config: SchemaConfig = {}) => {
       contactType: "Customer Service",
       email: cfg.contactEmail,
     },
-    sameAs: [
-      // Add social media profiles if available
-      // "https://www.facebook.com/...",
-      // "https://twitter.com/...",
-    ],
   };
+
+  // Only add sameAs if there are social media profiles
+  // For now, we'll omit it if empty to keep schema clean
+  // If you have social media profiles, add them here:
+  // const sameAs = ["https://www.facebook.com/...", "https://twitter.com/..."];
+  // if (sameAs.length > 0) {
+  //   schema.sameAs = sameAs;
+  // }
+
+  return schema;
 };
 
 /**

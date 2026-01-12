@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -18,6 +18,7 @@ import {
   getWebSiteSchema,
   getOrganizationSchema,
   getFAQSchema,
+  getWebPageSchema,
 } from "@/lib/seo/schemas";
 import {
   Accordion,
@@ -118,8 +119,13 @@ const Index = () => {
 
   // SEO Schema Markup
   // SEO Configuration
+  const currentUrl = `${window.location.origin}/`;
+  const pageTitle = "Panda Express Nutrition Calculator - Calculate Calories & Nutrition";
+  const pageDescription = "Calculate calories, protein, carbs, and fat for your Panda Express meal. Browse the complete menu with nutrition facts, allergen information, and make healthier choices.";
+  
   const websiteSchema = getWebSiteSchema();
   const organizationSchema = getOrganizationSchema();
+  const webpageSchema = getWebPageSchema(pageTitle, pageDescription, currentUrl);
   const faqSchema = getFAQSchema([
     {
       question: "How accurate is the nutrition data?",
@@ -162,6 +168,61 @@ const Index = () => {
         "Panda Express uses a blend of oils, including some with soybean and canola; it does not list peanut oil as a main ingredient, but cross-contact is possible. Check with your local store if you have allergies.",
     },
   ]);
+
+  // SEO hook - must be called at top level before return
+  const seoElement = useSEO({
+    title: pageTitle,
+    description: pageDescription,
+    keywords:
+      "panda express nutrition, panda express calories, panda express menu, nutrition calculator, panda express nutrition facts, panda express allergen menu",
+    ogImage: `${window.location.origin}/panda-express-nutrition-calculator.webp`,
+    schema: [websiteSchema, organizationSchema, webpageSchema, faqSchema],
+  });
+
+  // Debug: Verify schemas are in DOM after render and ensure they're accessible
+  useEffect(() => {
+    const allSchemas = [websiteSchema, organizationSchema, webpageSchema, faqSchema];
+    
+    // Check if schemas exist in DOM
+    const checkSchemas = () => {
+      const schemaScripts = document.querySelectorAll('script[type="application/ld+json"]');
+      
+      if (import.meta.env.DEV) {
+        console.log('🔍 Found schema scripts in DOM:', schemaScripts.length);
+        schemaScripts.forEach((script, index) => {
+          try {
+            const content = JSON.parse(script.textContent || '{}');
+            console.log(`  Schema ${index + 1}:`, content['@type'] || 'unknown');
+          } catch (e) {
+            console.error(`  Schema ${index + 1}: Parse error`, e);
+          }
+        });
+      }
+      
+      // Fallback: If schemas not found, manually inject them
+      if (schemaScripts.length === 0 && allSchemas.length > 0) {
+        console.warn('⚠️ No schemas found in DOM, manually injecting...');
+        allSchemas.forEach((schema, index) => {
+          if (schema) {
+            try {
+              const script = document.createElement('script');
+              script.type = 'application/ld+json';
+              script.id = `schema-fallback-${index}`;
+              script.textContent = JSON.stringify(schema);
+              document.head.appendChild(script);
+            } catch (e) {
+              console.error('Error injecting schema:', e);
+            }
+          }
+        });
+      }
+    };
+    
+    // Check after a short delay to allow Helmet to render
+    const timeoutId = setTimeout(checkSchemas, 200);
+    
+    return () => clearTimeout(timeoutId);
+  }, [websiteSchema, organizationSchema, webpageSchema, faqSchema]);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -815,16 +876,7 @@ const Index = () => {
         <CTASection />
       </main>
       <Footer />
-      {useSEO({
-        title:
-          "Panda Express Nutrition Calculator - Calculate Calories & Nutrition",
-        description:
-          "Calculate calories, protein, carbs, and fat for your Panda Express meal. Browse the complete menu with nutrition facts, allergen information, and make healthier choices.",
-        keywords:
-          "panda express nutrition, panda express calories, panda express menu, nutrition calculator, panda express nutrition facts, panda express allergen menu",
-        ogImage: `${window.location.origin}/panda-express-nutrition-calculator.webp`,
-        schema: [websiteSchema, organizationSchema, faqSchema],
-      })}
+      {seoElement}
     </div>
   );
 };
