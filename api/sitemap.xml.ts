@@ -5,10 +5,11 @@ import { items } from '../src/data/menu-data';
 const BASE_URL = "https://pandaexpressnutritioncalcu.com";
 
 // Sanity client configuration
-const projectId = process.env.VITE_SANITY_PROJECT_ID || "";
-const dataset = process.env.VITE_SANITY_DATASET || "production";
-const apiVersion = process.env.VITE_SANITY_API_VERSION || "2025-10-30";
-const token = process.env.VITE_SANITY_TOKEN;
+// Use SANITY_* for serverless functions, fallback to VITE_SANITY_* for local dev
+const projectId = process.env.SANITY_PROJECT_ID || process.env.VITE_SANITY_PROJECT_ID || "";
+const dataset = process.env.SANITY_DATASET || process.env.VITE_SANITY_DATASET || "production";
+const apiVersion = process.env.SANITY_API_VERSION || process.env.VITE_SANITY_API_VERSION || "2025-10-30";
+const token = process.env.SANITY_TOKEN || process.env.VITE_SANITY_TOKEN;
 
 const sanityClient = createClient({
   projectId,
@@ -133,7 +134,8 @@ export default async function handler(
 
     // Set headers
     res.setHeader("Content-Type", "application/xml");
-    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+    // Cache for 5 minutes, revalidate in background for 1 hour
+    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
 
     // Send XML response
     res.status(200).send(xml);
