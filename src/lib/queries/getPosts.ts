@@ -9,6 +9,7 @@ export const getPosts = async (): Promise<Post[]> => {
     shortDescription,
     slug,
     _createdAt,
+    _updatedAt,
     "author": author->name,
     "mainImage": {
       "asset": mainImage.asset->{

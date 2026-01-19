@@ -44,6 +44,7 @@ async function getBlogPosts() {
       `*[_type == "post" && defined(slug.current)] | order(_createdAt desc){
         slug,
         _createdAt,
+        _updatedAt,
         isFeatured
       }`
     );
@@ -114,23 +115,30 @@ export default async function handler(
       console.log(`[Sitemap] Fetched ${posts.length} blog posts from Sanity`);
       blogPostUrls = posts
         .filter((post) => post.slug?.current)
-        .map((post) => ({
-          url: `${BASE_URL}/blog/${post.slug.current}`,
-          lastModified: post._createdAt
+        .map((post) => {
+          // Use _updatedAt if available, otherwise _createdAt, otherwise currentDate
+          const lastMod = post._updatedAt
+            ? new Date(post._updatedAt).toISOString()
+            : post._createdAt
             ? new Date(post._createdAt).toISOString()
-            : currentDate,
-          changeFrequency: "weekly",
-          priority: post.isFeatured ? 0.9 : 0.7,
-        }));
+            : currentDate;
+          return {
+            url: `${BASE_URL}/blog/${post.slug.current}`,
+            lastModified: lastMod,
+            changeFrequency: "weekly",
+            priority: post.isFeatured ? 0.9 : 0.7,
+          };
+        });
     } catch (error) {
       console.error("[Sitemap] Error fetching blog posts from Sanity:", error);
       // Continue without Sanity posts, but static posts will still be included
     }
 
     // Generate static blog post URLs (always included)
+    // Both static posts updated today - explicitly set to currentDate
     const staticBlogPostUrls = staticBlogPosts.map((post) => ({
       url: `${BASE_URL}/blog/${post.slug}`,
-      lastModified: currentDate,
+      lastModified: currentDate, // Updated today
       changeFrequency: post.changefreq,
       priority: post.priority,
     }));

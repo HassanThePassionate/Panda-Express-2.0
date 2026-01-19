@@ -37,12 +37,16 @@ export default async function sitemap(): Promise<SitemapUrl[]> {
   const currentDate = new Date().toISOString();
 
   // Generate main pages URLs
-  const mainUrls: SitemapUrl[] = mainPages.map((page) => ({
-    url: `${BASE_URL}${page.path}`,
-    lastModified: currentDate,
-    changeFrequency: page.changefreq,
-    priority: page.priority,
-  }));
+  const mainUrls: SitemapUrl[] = mainPages.map((page) => {
+    // Homepage gets today's date explicitly
+    const lastMod = page.path === "/" ? currentDate : currentDate;
+    return {
+      url: `${BASE_URL}${page.path}`,
+      lastModified: lastMod,
+      changeFrequency: page.changefreq,
+      priority: page.priority,
+    };
+  });
 
   // Generate menu item URLs
   const menuItemUrls: SitemapUrl[] = items.map((item) => ({
@@ -58,21 +62,30 @@ export default async function sitemap(): Promise<SitemapUrl[]> {
     const posts = await getPosts();
     blogPostUrls = posts
       .filter((post) => post.slug?.current) // Only include posts with valid slugs
-      .map((post) => ({
-        url: `${BASE_URL}/blog/${post.slug.current}`,
-        lastModified: post._createdAt ? new Date(post._createdAt).toISOString() : currentDate,
-        changeFrequency: "weekly" as const,
-        priority: post.isFeatured ? 0.9 : 0.7,
-      }));
+      .map((post) => {
+        // Use _updatedAt if available, otherwise _createdAt, otherwise currentDate
+        const lastMod = (post as any)._updatedAt 
+          ? new Date((post as any)._updatedAt).toISOString()
+          : post._createdAt 
+          ? new Date(post._createdAt).toISOString() 
+          : currentDate;
+        return {
+          url: `${BASE_URL}/blog/${post.slug.current}`,
+          lastModified: lastMod,
+          changeFrequency: "weekly" as const,
+          priority: post.isFeatured ? 0.9 : 0.7,
+        };
+      });
   } catch (error) {
     console.error("Error fetching blog posts for sitemap:", error);
     // Continue without blog posts if fetch fails
   }
 
   // Generate static blog post URLs (always included)
+  // Both static posts updated today - explicitly set to currentDate
   const staticBlogPostUrls: SitemapUrl[] = staticBlogPosts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: currentDate,
+    lastModified: currentDate, // Updated today
     changeFrequency: post.changefreq,
     priority: post.priority,
   }));
