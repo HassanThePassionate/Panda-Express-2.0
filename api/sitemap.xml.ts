@@ -31,6 +31,12 @@ const mainPages = [
   { path: "/blog", priority: 0.8, changefreq: "weekly" },
 ];
 
+// Static blog posts that should always be included in sitemap
+const staticBlogPosts = [
+  { slug: "panda-express-vs-chipotle", priority: 0.8, changefreq: "monthly" },
+  { slug: "how-to-order-at-panda-express", priority: 0.8, changefreq: "monthly" },
+];
+
 // Function to fetch blog posts from Sanity
 async function getBlogPosts() {
   try {
@@ -108,8 +114,16 @@ export default async function handler(
         priority: post.isFeatured ? 0.9 : 0.7,
       }));
 
+    // Generate static blog post URLs (always included)
+    const staticBlogPostUrls = staticBlogPosts.map((post) => ({
+      url: `${BASE_URL}/blog/${post.slug}`,
+      lastModified: currentDate,
+      changeFrequency: post.changefreq,
+      priority: post.priority,
+    }));
+
     // Combine all URLs
-    const allUrls = [...mainUrls, ...menuItemUrls, ...blogPostUrls];
+    const allUrls = [...mainUrls, ...menuItemUrls, ...blogPostUrls, ...staticBlogPostUrls];
 
     // Remove duplicates based on URL
     const uniqueUrls = new Map<string, typeof allUrls[0]>();

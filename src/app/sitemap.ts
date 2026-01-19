@@ -15,6 +15,12 @@ const mainPages = [
   { path: "/blog", priority: 0.8, changefreq: "weekly" as const },
 ];
 
+// Static blog posts that should always be included in sitemap
+const staticBlogPosts = [
+  { slug: "panda-express-vs-chipotle", priority: 0.8, changefreq: "monthly" as const },
+  { slug: "how-to-order-at-panda-express", priority: 0.8, changefreq: "monthly" as const },
+];
+
 // Sitemap URL entry type
 type SitemapUrl = {
   url: string;
@@ -63,8 +69,16 @@ export default async function sitemap(): Promise<SitemapUrl[]> {
     // Continue without blog posts if fetch fails
   }
 
+  // Generate static blog post URLs (always included)
+  const staticBlogPostUrls: SitemapUrl[] = staticBlogPosts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: currentDate,
+    changeFrequency: post.changefreq,
+    priority: post.priority,
+  }));
+
   // Combine all URLs
-  const allUrls = [...mainUrls, ...menuItemUrls, ...blogPostUrls];
+  const allUrls = [...mainUrls, ...menuItemUrls, ...blogPostUrls, ...staticBlogPostUrls];
 
   // Remove duplicates based on URL
   const uniqueUrls = new Map<string, SitemapUrl>();
