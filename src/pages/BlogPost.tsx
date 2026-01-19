@@ -22,7 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Accordion,
@@ -65,12 +65,46 @@ const BlogPost = () => {
     queryFn: getPosts,
   });
 
+  // Compute SEO props - ensure they update when post data loads
+  const seoProps = useMemo(() => {
+    const title = post?.metaTitle || post?.title || "Blog Post";
+    
+    // Ensure description is never empty - use fallback if needed
+    let description = post?.metaDescription || post?.shortDescription || "";
+    if (!description || description.trim().length === 0) {
+      description = `Learn about ${title} at Panda Express. Find nutrition information, calories, and more for your favorite menu items.`;
+    }
+    
+    // Truncate description if too long (max 160 characters for optimal SEO)
+    if (description.length > 160) {
+      description = description.substring(0, 157) + "...";
+    }
+    
+    const keywords = post?.categories?.map((c) => c.title).join(", ") || "";
+    const canonical = post?.canonicalUrl || undefined;
+    const ogImage = post?.ogImage || post?.mainImage?.asset?.url || undefined;
+
+    return {
+      title,
+      description,
+      keywords,
+      canonical,
+      ogImage,
+      ogType: "article" as const,
+    };
+  }, [
+    post?.metaTitle,
+    post?.title,
+    post?.metaDescription,
+    post?.shortDescription,
+    post?.categories,
+    post?.canonicalUrl,
+    post?.ogImage,
+    post?.mainImage?.asset?.url,
+  ]);
+
   // SEO hook - must be called unconditionally before any early returns
-  const seoElement = useSEO({
-    title: post?.metaTitle || post?.title || "Blog Post",
-    description: post?.metaDescription || post?.shortDescription || "",
-    keywords: post?.categories?.map((c) => c.title).join(", ") || "",
-  });
+  const seoElement = useSEO(seoProps);
 
   // Helper function to generate consistent IDs (must match PortableText component logic)
   const generateHeadingId = (text: string): string => {
@@ -239,23 +273,53 @@ const BlogPost = () => {
   // Helper to extract text from PortableText block structure
   const extractTextFromBlock = (block: any): string => {
     if (typeof block === "string") return block;
+    if (block === null || block === undefined) return "";
     if (block?.text) return block.text;
+    
+    // Handle array of blocks or children
+    if (Array.isArray(block)) {
+      return block
+        .map((item: any) => extractTextFromBlock(item))
+        .join("");
+    }
+    
+    // Handle block with children
     if (block?.children && Array.isArray(block.children)) {
       return block.children
         .map((child: any) => {
           if (typeof child === "string") return child;
           if (child?.text) return child.text;
           if (child?.children) return extractTextFromBlock(child);
+          // Try to get text from any nested structure
+          if (typeof child === "object") {
+            return extractTextFromBlock(child);
+          }
           return "";
         })
         .join("");
     }
+    
+    // Try to find text in object properties
+    if (typeof block === "object") {
+      // Check common text properties
+      if (block.value?.text) return block.value.text;
+      if (block.content?.text) return block.content.text;
+      // Try to stringify if it's a simple object
+      try {
+        const stringified = JSON.stringify(block);
+        // If it's just an object wrapper, return empty
+        if (stringified === "{}" || stringified === "[]") return "";
+      } catch (e) {
+        // Ignore JSON errors
+      }
+    }
+    
     return "";
   };
 
   // Helper to render table cell content (handles both strings and PortableText blocks)
   const renderTableCell = (cell: any) => {
-    if (!cell) return "";
+    if (cell === null || cell === undefined) return "";
     
     // If it's a string, return it directly
     if (typeof cell === "string") return cell;
@@ -263,22 +327,52 @@ const BlogPost = () => {
     // If it's a number, convert to string
     if (typeof cell === "number") return String(cell);
     
+    // If it's a boolean, convert to string
+    if (typeof cell === "boolean") return String(cell);
+    
     // If it's a PortableText block (has _type and children)
     if (cell._type && cell.children) {
       return <PortableText value={cell} components={portableTextComponents} />;
     }
     
     // If it's an array of blocks
-    if (Array.isArray(cell) && cell.length > 0 && cell[0]?._type) {
-      return <PortableText value={cell} components={portableTextComponents} />;
+    if (Array.isArray(cell)) {
+      if (cell.length === 0) return "";
+      // Check if it's an array of PortableText blocks
+      if (cell[0]?._type) {
+        return <PortableText value={cell} components={portableTextComponents} />;
+      }
+      // If it's an array of strings/numbers, join them
+      return cell.map((item: any, idx: number) => {
+        if (typeof item === "string" || typeof item === "number") {
+          return <span key={idx}>{item}</span>;
+        }
+        return renderTableCell(item);
+      });
     }
     
-    // Try to extract text from block structure
-    const text = extractTextFromBlock(cell);
-    if (text) return text;
+    // If it's an object, try to extract text or render as PortableText
+    if (typeof cell === "object") {
+      // Check if it has a text property
+      if (cell.text) return cell.text;
+      
+      // Check if it has children (might be a block structure)
+      if (cell.children) {
+        const text = extractTextFromBlock(cell);
+        if (text) return text;
+        // Try rendering as PortableText
+        if (cell._type) {
+          return <PortableText value={cell} components={portableTextComponents} />;
+        }
+      }
+      
+      // Try to extract text from block structure
+      const text = extractTextFromBlock(cell);
+      if (text) return text;
+    }
     
     // Fallback to string conversion
-    return String(cell ?? "");
+    return String(cell);
   };
 
   // Add IDs to headings in portable text (using same ID generation function)
@@ -406,15 +500,8 @@ const BlogPost = () => {
           )}
         </div>
       ),
-      table: ({ value }: any) => {
-        if (!value || (!value.headers && !value.rows)) {
-          return null;
-        }
-
-        const headers = value.headers || [];
-        const rows = value.rows || [];
-
-        if (headers.length === 0 && rows.length === 0) {
+      table: ({ value }: { value: any }) => {
+        if (!value || !value.headers || !value.rows) {
           return null;
         }
 
@@ -422,43 +509,29 @@ const BlogPost = () => {
           <div className="my-12 overflow-x-auto">
             <div className="rounded-xl border-2 border-border overflow-hidden shadow-lg bg-card">
               <Table>
-                {headers.length > 0 && (
-                  <TableHeader>
-                    <TableRow className="bg-muted/50">
-                      {headers.map((header: string, idx: number) => (
-                        <TableHead
-                          key={idx}
-                          className="font-semibold text-foreground p-3 text-left"
-                        >
-                          {String(header ?? "")}
-                        </TableHead>
-                      ))}
-                    </TableRow>
-                  </TableHeader>
-                )}
+                <TableHeader>
+                  <TableRow className="bg-muted/50">
+                    {value.headers.map((header: string, idx: number) => (
+                      <TableHead
+                        key={idx}
+                        className="font-semibold text-foreground p-3 text-left"
+                      >
+                        {header}
+                      </TableHead>
+                    ))}
+                  </TableRow>
+                </TableHeader>
                 <TableBody>
-                  {rows.map((row: any, rowIdx: number) => (
+                  {value.rows.map((row: any, idx: number) => (
                     <TableRow
-                      key={rowIdx}
+                      key={idx}
                       className="hover:bg-muted/30 transition-colors"
                     >
-                      {Array.isArray(row)
-                        ? row.map((cell: string, cellIdx: number) => (
-                            <TableCell
-                              key={cellIdx}
-                              className="text-foreground/90 p-3"
-                            >
-                              {String(cell ?? "")}
-                            </TableCell>
-                          ))
-                        : headers.map((header: string, cellIdx: number) => (
-                            <TableCell
-                              key={cellIdx}
-                              className="text-foreground/90 p-3"
-                            >
-                              {String(row[header] ?? "")}
-                            </TableCell>
-                          ))}
+                      {row.cells?.map((cell: string, cidx: number) => (
+                        <TableCell key={cidx} className="text-foreground/90 p-3">
+                          {renderTableCell(cell)}
+                        </TableCell>
+                      ))}
                     </TableRow>
                   ))}
                 </TableBody>
@@ -742,12 +815,67 @@ const BlogPost = () => {
                 {/* Table Section */}
                 {post.table &&
                   (() => {
-                    // Handle different table formats from Sanity
+                    // First, try to render using PortableText (handles table type blocks)
+                    if (Array.isArray(post.table) && post.table.length > 0) {
+                      // Check if it contains table type blocks that should be handled by PortableText
+                      const hasTableBlocks = post.table.some(
+                        (item: any) => item?._type === 'table'
+                      );
+                      
+                      if (hasTableBlocks) {
+                        return (
+                          <div className="my-12">
+                            <PortableText
+                              value={post.table}
+                              components={portableTextComponents}
+                            />
+                          </div>
+                        );
+                      }
+                    }
+
+                    // Fallback: Handle different table formats manually
                     let headers: any[] = [];
                     let rows: any[] = [];
 
-                    // Case 1: Table is an object with headers and rows
-                    if (
+                    // Case 1: Table is an array of PortableText blocks
+                    if (Array.isArray(post.table) && post.table.length > 0) {
+                      // Check if first item is a table type block
+                      const firstItem = post.table[0];
+                      
+                      // If it's a custom table type block with _type === 'table'
+                      if (firstItem?._type === 'table' && firstItem?.value) {
+                        const tableData = firstItem.value;
+                        headers = Array.isArray(tableData.headers) ? tableData.headers : [];
+                        rows = Array.isArray(tableData.rows) ? tableData.rows : [];
+                      }
+                      // If the array contains a single object with headers/rows
+                      else if (post.table.length === 1 && typeof post.table[0] === 'object' && !post.table[0]._type) {
+                        const tableObj = post.table[0];
+                        if ("headers" in tableObj && "rows" in tableObj) {
+                          headers = Array.isArray(tableObj.headers) ? tableObj.headers : [];
+                          rows = Array.isArray(tableObj.rows) ? tableObj.rows : [];
+                        }
+                      }
+                      // If array of arrays (first row is headers)
+                      else if (Array.isArray(post.table[0])) {
+                        headers = post.table[0].map((h: any) => {
+                          const text = extractTextFromBlock(h);
+                          return text || h;
+                        });
+                        rows = post.table.slice(1).map((row: any) => {
+                          if (Array.isArray(row)) {
+                            return row.map((cell: any) => {
+                              const text = extractTextFromBlock(cell);
+                              return text || cell;
+                            });
+                          }
+                          return row;
+                        });
+                      }
+                    }
+                    // Case 2: Table is a single object with headers and rows
+                    else if (
                       post.table &&
                       typeof post.table === "object" &&
                       !Array.isArray(post.table)
@@ -759,41 +887,13 @@ const BlogPost = () => {
                         rows = Array.isArray(post.table.rows)
                           ? post.table.rows
                           : [];
-                      } else if ("rows" in post.table) {
-                        // Only rows provided, extract headers from first row
-                        rows = Array.isArray(post.table.rows)
-                          ? post.table.rows
-                          : [];
-                        if (rows.length > 0) {
-                          if (Array.isArray(rows[0])) {
-                            // First row is array (likely headers)
-                            headers = rows[0];
-                            rows = rows.slice(1);
-                          } else if (typeof rows[0] === "object") {
-                            // First row is object, use keys as headers
-                            headers = Object.keys(rows[0]);
-                          }
-                        }
-                      }
-                    }
-                    // Case 2: Table is an array (array of arrays or array of objects)
-                    else if (
-                      Array.isArray(post.table) &&
-                      post.table.length > 0
-                    ) {
-                      rows = post.table;
-                      if (Array.isArray(rows[0])) {
-                        // Array of arrays - first row is headers
-                        headers = rows[0];
-                        rows = rows.slice(1);
-                      } else if (typeof rows[0] === "object") {
-                        // Array of objects - use keys from first object as headers
-                        headers = Object.keys(rows[0]);
                       }
                     }
 
                     // If no valid data, don't render
-                    if (headers.length === 0 && rows.length === 0) return null;
+                    if (headers.length === 0 && rows.length === 0) {
+                      return null;
+                    }
 
                     return (
                       <div className="my-12 overflow-x-auto">
@@ -819,7 +919,17 @@ const BlogPost = () => {
                                   key={rowIdx}
                                   className="hover:bg-muted/30 transition-colors"
                                 >
-                                  {Array.isArray(row)
+                                  {row.cells && Array.isArray(row.cells)
+                                    ? // Row has cells property (preferred structure)
+                                      row.cells.map((cell: any, cellIdx: number) => (
+                                        <TableCell
+                                          key={cellIdx}
+                                          className="text-foreground/90 p-3"
+                                        >
+                                          {renderTableCell(cell)}
+                                        </TableCell>
+                                      ))
+                                    : Array.isArray(row)
                                     ? // Row is an array
                                       row.map((cell: any, cellIdx: number) => (
                                         <TableCell
