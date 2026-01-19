@@ -1,4 +1,5 @@
 import { items } from "@/data/menu-data";
+import { getPosts } from "@/lib/queries/getPosts";
 
 const BASE_URL = "https://pandaexpressnutritioncalcu.com";
 
@@ -11,6 +12,7 @@ const mainPages = [
   { path: "/contact", priority: 0.5, changefreq: "monthly" as const },
   { path: "/privacy", priority: 0.3, changefreq: "yearly" as const },
   { path: "/terms", priority: 0.3, changefreq: "yearly" as const },
+  { path: "/blog", priority: 0.8, changefreq: "weekly" as const },
 ];
 
 // Sitemap URL entry type
@@ -25,7 +27,7 @@ type SitemapUrl = {
  * Generate sitemap URLs
  * Next.js-style sitemap generator
  */
-export default function sitemap(): SitemapUrl[] {
+export default async function sitemap(): Promise<SitemapUrl[]> {
   const currentDate = new Date().toISOString();
 
   // Generate main pages URLs
@@ -44,6 +46,37 @@ export default function sitemap(): SitemapUrl[] {
     priority: 0.7,
   }));
 
-  return [...mainUrls, ...menuItemUrls];
+  // Fetch blog posts from Sanity and generate URLs
+  let blogPostUrls: SitemapUrl[] = [];
+  try {
+    const posts = await getPosts();
+    blogPostUrls = posts
+      .filter((post) => post.slug?.current) // Only include posts with valid slugs
+      .map((post) => ({
+        url: `${BASE_URL}/blog/${post.slug.current}`,
+        lastModified: post._createdAt ? new Date(post._createdAt).toISOString() : currentDate,
+        changeFrequency: "weekly" as const,
+        priority: post.isFeatured ? 0.9 : 0.7,
+      }));
+  } catch (error) {
+    console.error("Error fetching blog posts for sitemap:", error);
+    // Continue without blog posts if fetch fails
+  }
+
+  // Combine all URLs
+  const allUrls = [...mainUrls, ...menuItemUrls, ...blogPostUrls];
+
+  // Remove duplicates based on URL
+  const uniqueUrls = new Map<string, SitemapUrl>();
+  for (const urlEntry of allUrls) {
+    const url = urlEntry.url;
+    // Keep the entry with higher priority if duplicate exists
+    if (!uniqueUrls.has(url) || (uniqueUrls.get(url)?.priority || 0) < (urlEntry.priority || 0)) {
+      uniqueUrls.set(url, urlEntry);
+    }
+  }
+
+  // Convert back to array and sort by priority (highest first)
+  return Array.from(uniqueUrls.values()).sort((a, b) => (b.priority || 0) - (a.priority || 0));
 }
 

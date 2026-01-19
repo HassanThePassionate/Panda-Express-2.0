@@ -230,7 +230,7 @@ export const getArticleSchema = (
     },
     publisher: {
       "@type": "Organization",
-      name: "Panda Express Nutrition Calculator",
+      name: "Ali Hassan",
       logo: {
         "@type": "ImageObject",
         url: "https://pandaexpressnutritioncalcu.com/logo.png",
