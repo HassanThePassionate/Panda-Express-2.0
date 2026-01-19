@@ -83,12 +83,19 @@ export default defineConfig(async () => {
     "coca-cola-zero-sugar-kids",
   ];
 
+  // Static blog posts that should always be included in sitemap
+  const staticBlogPosts = [
+    "/blog/panda-express-vs-chipotle",
+    "/blog/how-to-order-at-panda-express",
+  ];
+
   const staticRoutes = [
     ...staticPages,
     ...items.map((item) => `/item/${item}`),
     ...cubMeals.map((item) => `/item/${item}`),
     ...combos.map((item) => `/item/${item}`),
     ...extras.map((item) => `/item/${item}`),
+    ...staticBlogPosts,
   ];
 
   return {
@@ -103,18 +110,24 @@ export default defineConfig(async () => {
           "/google*.html",
           "/*.html",
           "/google*",
+          "/google9fb7f170ed4d3c7d",
+          "/google9fb7f170ed4d3c7d.html",
         ],
         changefreq: {
           "*": "monthly",
           "/": "weekly",
           "/panda-express-menu": "weekly",
           "/blog": "weekly",
+          "/blog/panda-express-vs-chipotle": "monthly",
+          "/blog/how-to-order-at-panda-express": "monthly",
         },
         priority: {
           "*": 0.7,
           "/": 1.0,
           "/panda-express-menu": 0.9,
           "/blog": 0.8,
+          "/blog/panda-express-vs-chipotle": 0.8,
+          "/blog/how-to-order-at-panda-express": 0.8,
         },
         lastmod: new Date(),
         generateRobotsTxt: true,

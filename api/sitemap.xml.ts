@@ -102,17 +102,30 @@ export default async function handler(
     }));
 
     // Fetch blog posts from Sanity
-    const posts = await getBlogPosts();
-    const blogPostUrls = posts
-      .filter((post) => post.slug?.current)
-      .map((post) => ({
-        url: `${BASE_URL}/blog/${post.slug.current}`,
-        lastModified: post._createdAt
-          ? new Date(post._createdAt).toISOString()
-          : currentDate,
-        changeFrequency: "weekly",
-        priority: post.isFeatured ? 0.9 : 0.7,
-      }));
+    let blogPostUrls: Array<{
+      url: string;
+      lastModified: string;
+      changeFrequency: string;
+      priority: number;
+    }> = [];
+    
+    try {
+      const posts = await getBlogPosts();
+      console.log(`[Sitemap] Fetched ${posts.length} blog posts from Sanity`);
+      blogPostUrls = posts
+        .filter((post) => post.slug?.current)
+        .map((post) => ({
+          url: `${BASE_URL}/blog/${post.slug.current}`,
+          lastModified: post._createdAt
+            ? new Date(post._createdAt).toISOString()
+            : currentDate,
+          changeFrequency: "weekly",
+          priority: post.isFeatured ? 0.9 : 0.7,
+        }));
+    } catch (error) {
+      console.error("[Sitemap] Error fetching blog posts from Sanity:", error);
+      // Continue without Sanity posts, but static posts will still be included
+    }
 
     // Generate static blog post URLs (always included)
     const staticBlogPostUrls = staticBlogPosts.map((post) => ({
@@ -121,14 +134,19 @@ export default async function handler(
       changeFrequency: post.changefreq,
       priority: post.priority,
     }));
+    
+    console.log(`[Sitemap] Including ${staticBlogPostUrls.length} static blog posts`);
 
     // Combine all URLs
     const allUrls = [...mainUrls, ...menuItemUrls, ...blogPostUrls, ...staticBlogPostUrls];
 
-    // Remove duplicates based on URL
+    console.log(`[Sitemap] Total URLs before deduplication: ${allUrls.length}`);
+    console.log(`[Sitemap] Breakdown: ${mainUrls.length} main, ${menuItemUrls.length} menu items, ${blogPostUrls.length} Sanity posts, ${staticBlogPostUrls.length} static posts`);
+
+    // Remove duplicates based on URL (case-insensitive)
     const uniqueUrls = new Map<string, typeof allUrls[0]>();
     for (const urlEntry of allUrls) {
-      const url = urlEntry.url;
+      const url = urlEntry.url.toLowerCase(); // Normalize to lowercase for comparison
       // Keep the entry with higher priority if duplicate exists
       if (
         !uniqueUrls.has(url) ||
@@ -137,6 +155,8 @@ export default async function handler(
         uniqueUrls.set(url, urlEntry);
       }
     }
+    
+    console.log(`[Sitemap] Total URLs after deduplication: ${uniqueUrls.size}`);
 
     // Convert to array and sort by priority
     const sortedUrls = Array.from(uniqueUrls.values()).sort(
@@ -145,6 +165,8 @@ export default async function handler(
 
     // Generate XML
     const xml = generateSitemapXML(sortedUrls);
+    
+    console.log(`[Sitemap] Generated sitemap with ${sortedUrls.length} URLs`);
 
     // Set headers
     res.setHeader("Content-Type", "application/xml");
