@@ -236,6 +236,51 @@ const BlogPost = () => {
     return "";
   };
 
+  // Helper to extract text from PortableText block structure
+  const extractTextFromBlock = (block: any): string => {
+    if (typeof block === "string") return block;
+    if (block?.text) return block.text;
+    if (block?.children && Array.isArray(block.children)) {
+      return block.children
+        .map((child: any) => {
+          if (typeof child === "string") return child;
+          if (child?.text) return child.text;
+          if (child?.children) return extractTextFromBlock(child);
+          return "";
+        })
+        .join("");
+    }
+    return "";
+  };
+
+  // Helper to render table cell content (handles both strings and PortableText blocks)
+  const renderTableCell = (cell: any) => {
+    if (!cell) return "";
+    
+    // If it's a string, return it directly
+    if (typeof cell === "string") return cell;
+    
+    // If it's a number, convert to string
+    if (typeof cell === "number") return String(cell);
+    
+    // If it's a PortableText block (has _type and children)
+    if (cell._type && cell.children) {
+      return <PortableText value={cell} components={portableTextComponents} />;
+    }
+    
+    // If it's an array of blocks
+    if (Array.isArray(cell) && cell.length > 0 && cell[0]?._type) {
+      return <PortableText value={cell} components={portableTextComponents} />;
+    }
+    
+    // Try to extract text from block structure
+    const text = extractTextFromBlock(cell);
+    if (text) return text;
+    
+    // Fallback to string conversion
+    return String(cell ?? "");
+  };
+
   // Add IDs to headings in portable text (using same ID generation function)
   const portableTextComponents = {
     block: {
@@ -762,7 +807,7 @@ const BlogPost = () => {
                                       key={idx}
                                       className="font-semibold text-foreground p-3 text-left"
                                     >
-                                      {String(header ?? "")}
+                                      {renderTableCell(header)}
                                     </TableHead>
                                   ))}
                                 </TableRow>
@@ -781,7 +826,7 @@ const BlogPost = () => {
                                           key={cellIdx}
                                           className="text-foreground/90 p-3"
                                         >
-                                          {String(cell ?? "")}
+                                          {renderTableCell(cell)}
                                         </TableCell>
                                       ))
                                     : // Row is an object
@@ -791,7 +836,7 @@ const BlogPost = () => {
                                             key={cellIdx}
                                             className="text-foreground/90 p-3"
                                           >
-                                            {String(row[header] ?? "")}
+                                            {renderTableCell(row[header])}
                                           </TableCell>
                                         )
                                       )}
