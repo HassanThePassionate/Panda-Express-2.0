@@ -81,7 +81,23 @@ const BlogPost = () => {
     }
     
     const keywords = post?.categories?.map((c) => c.title).join(", ") || "";
-    const canonical = post?.canonicalUrl || undefined;
+    
+    // Generate canonical URL - use from post if available, otherwise generate from slug
+    // Always ensure canonical is set to prevent fallback to homepage
+    let canonical: string;
+    if (post?.canonicalUrl && post.canonicalUrl.trim().length > 0) {
+      canonical = post.canonicalUrl;
+    } else if (post?.slug?.current) {
+      // Generate canonical URL from slug
+      canonical = `https://pandaexpressnutritioncalcu.com/blog/${post.slug.current}`;
+    } else if (slug) {
+      // Fallback to URL param slug if post data not loaded yet
+      canonical = `https://pandaexpressnutritioncalcu.com/blog/${slug}`;
+    } else {
+      // Last resort fallback (shouldn't happen)
+      canonical = `https://pandaexpressnutritioncalcu.com/blog`;
+    }
+    
     const ogImage = post?.ogImage || post?.mainImage?.asset?.url || undefined;
 
     return {
@@ -99,8 +115,10 @@ const BlogPost = () => {
     post?.shortDescription,
     post?.categories,
     post?.canonicalUrl,
+    post?.slug,
     post?.ogImage,
     post?.mainImage?.asset?.url,
+    slug, // Add slug from URL params to ensure canonical updates
   ]);
 
   // SEO hook - must be called unconditionally before any early returns
@@ -226,9 +244,10 @@ const BlogPost = () => {
         const foundElements: string[] = [];
         headings.forEach((heading) => {
           const element = document.getElementById(heading.id);
-          if (element) {
-            refs.set(heading.id, element);
-            observer.observe(element);
+          if (element && (element.tagName === 'H1' || element.tagName === 'H2' || element.tagName === 'H3' || element.tagName === 'H4' || element.tagName === 'H5' || element.tagName === 'H6')) {
+            const headingElement = element as HTMLHeadingElement;
+            refs.set(heading.id, headingElement);
+            observer.observe(headingElement);
             foundElements.push(heading.id);
           }
         });
@@ -880,12 +899,13 @@ const BlogPost = () => {
                       typeof post.table === "object" &&
                       !Array.isArray(post.table)
                     ) {
-                      if ("headers" in post.table && "rows" in post.table) {
-                        headers = Array.isArray(post.table.headers)
-                          ? post.table.headers
+                      const tableObj = post.table as { headers?: any[]; rows?: any[] };
+                      if ("headers" in tableObj && "rows" in tableObj) {
+                        headers = Array.isArray(tableObj.headers)
+                          ? tableObj.headers
                           : [];
-                        rows = Array.isArray(post.table.rows)
-                          ? post.table.rows
+                        rows = Array.isArray(tableObj.rows)
+                          ? tableObj.rows
                           : [];
                       }
                     }

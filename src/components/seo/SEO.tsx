@@ -37,7 +37,11 @@ export const SEO = ({
   twitterCreator,
 }: SEOProps) => {
   const location = useLocation();
-  const currentUrl = canonical || `${BASE_URL}${location.pathname}`;
+  // Use canonical if provided and not empty, otherwise use location.pathname
+  // But ensure we never fallback to homepage for blog posts
+  const currentUrl = (canonical && canonical.trim().length > 0) 
+    ? canonical 
+    : `${BASE_URL}${location.pathname}`;
   const fullTitle = title.includes("Panda Express") 
     ? title 
     : `${title} | Panda Express Nutrition Calculator`;
