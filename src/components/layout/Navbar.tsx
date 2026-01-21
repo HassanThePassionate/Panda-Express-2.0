@@ -10,10 +10,17 @@ import {
   DollarSign,
   User,
   BookOpen,
+  ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 import { scrollToCalculator } from "@/utils/scrollToCalculator";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
@@ -132,6 +139,40 @@ export const Navbar = () => {
                 </Link>
               );
             })}
+            
+            {/* Nutrition Guides Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  className={cn(
+                    "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1",
+                    location.pathname.startsWith("/guides")
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Nutrition Guides
+                  <ChevronDown className="h-4 w-4" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem asChild>
+                  <Link to="/guides/healthy-ordering-guide" className="cursor-pointer">
+                    Healthy Ordering Guide
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/guides/low-calories-options" className="cursor-pointer">
+                    Low Calories Options
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/guides/high-proteins-meals" className="cursor-pointer">
+                    High Proteins Meals
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -185,6 +226,49 @@ export const Navbar = () => {
                   </Link>
                 );
               })}
+              
+              {/* Mobile Nutrition Guides */}
+              <div className="px-4 py-2">
+                <div className="text-xs font-semibold text-primary-foreground/60 mb-1">
+                  Nutrition Guides
+                </div>
+                <Link
+                  to="/guides/healthy-ordering-guide"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    location.pathname === "/guides/healthy-ordering-guide"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Healthy Ordering Guide
+                </Link>
+                <Link
+                  to="/guides/low-calories-options"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    location.pathname === "/guides/low-calories-options"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Low Calories Options
+                </Link>
+                <Link
+                  to="/guides/high-proteins-meals"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    location.pathname === "/guides/high-proteins-meals"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  High Proteins Meals
+                </Link>
+              </div>
             </nav>
           </motion.div>
         )}

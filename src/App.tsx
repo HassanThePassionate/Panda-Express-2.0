@@ -16,6 +16,9 @@ import ThankYou from "./pages/ThankYou";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
+import HealthyOrderingGuide from "./pages/HealthyOrderingGuide";
+import LowCaloriesOptions from "./pages/LowCaloriesOptions";
+import HighProteinsMeals from "./pages/HighProteinsMeals";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,9 @@ const App = () => (
           <Route path="/thank-you" element={<ThankYou />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/guides/healthy-ordering-guide" element={<HealthyOrderingGuide />} />
+          <Route path="/guides/low-calories-options" element={<LowCaloriesOptions />} />
+          <Route path="/guides/high-proteins-meals" element={<HighProteinsMeals />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
