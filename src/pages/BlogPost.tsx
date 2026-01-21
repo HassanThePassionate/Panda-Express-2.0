@@ -38,6 +38,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { getBreadcrumbSchema, getWebPageSchema, getArticleSchema } from "@/lib/seo/schemas";
 
 interface TableOfContentsItem {
   id: string;
@@ -65,6 +67,13 @@ const BlogPost = () => {
     queryFn: getPosts,
   });
 
+  const baseUrl =
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "https://pandaexpressnutritioncalcu.com";
+  const blogBaseUrl = `${baseUrl}/blog`;
+  const currentUrl = slug ? `${blogBaseUrl}/${slug}` : blogBaseUrl;
+
   // Compute SEO props - ensure they update when post data loads
   const seoProps = useMemo(() => {
     const title = post?.metaTitle || post?.title || "Blog Post";
@@ -87,18 +96,37 @@ const BlogPost = () => {
     let canonical: string;
     if (post?.canonicalUrl && post.canonicalUrl.trim().length > 0) {
       canonical = post.canonicalUrl;
-    } else if (post?.slug?.current) {
-      // Generate canonical URL from slug
-      canonical = `https://pandaexpressnutritioncalcu.com/blog/${post.slug.current}`;
-    } else if (slug) {
-      // Fallback to URL param slug if post data not loaded yet
-      canonical = `https://pandaexpressnutritioncalcu.com/blog/${slug}`;
     } else {
-      // Last resort fallback (shouldn't happen)
-      canonical = `https://pandaexpressnutritioncalcu.com/blog`;
+      canonical = currentUrl;
     }
     
     const ogImage = post?.ogImage || post?.mainImage?.asset?.url || undefined;
+
+    const breadcrumbSchema = getBreadcrumbSchema([
+      { name: "Home", url: `${baseUrl}/` },
+      { name: "Blog", url: blogBaseUrl },
+      { name: post?.title || "Article", url: canonical },
+    ]);
+
+    const webPageSchema = getWebPageSchema(title, description, canonical);
+
+    const articleSchema =
+      post && post._createdAt
+        ? getArticleSchema(
+            title,
+            description,
+            canonical,
+            post.author || "Panda Express Nutrition Calculator",
+            post._createdAt,
+            undefined,
+            ogImage,
+          )
+        : null;
+
+    const schemas = [webPageSchema, breadcrumbSchema];
+    if (articleSchema) {
+      schemas.push(articleSchema);
+    }
 
     return {
       title,
@@ -107,6 +135,7 @@ const BlogPost = () => {
       canonical,
       ogImage,
       ogType: "article" as const,
+      schema: schemas,
     };
   }, [
     post?.metaTitle,
@@ -118,7 +147,12 @@ const BlogPost = () => {
     post?.slug,
     post?.ogImage,
     post?.mainImage?.asset?.url,
+    post?.author,
+    post?._createdAt,
     slug, // Add slug from URL params to ensure canonical updates
+    currentUrl,
+    blogBaseUrl,
+    baseUrl,
   ]);
 
   // SEO hook - must be called unconditionally before any early returns
@@ -617,6 +651,15 @@ const BlogPost = () => {
       <Navbar />
 
       <main className="flex-1">
+        <div className="container py-4">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Blog", href: "/blog" },
+              { label: post.title },
+            ]}
+          />
+        </div>
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-muted/30 py-12 md:py-16">
           <div className="container">

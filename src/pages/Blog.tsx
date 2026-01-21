@@ -11,6 +11,8 @@ import { format } from "date-fns";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
 
 const Blog = () => {
   const { data: posts, isLoading } = useQuery<Post[]>({
@@ -18,11 +20,27 @@ const Blog = () => {
     queryFn: getPosts,
   });
 
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://pandaexpressnutritioncalcu.com";
+  const currentUrl = `${baseUrl}/blog`;
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: `${baseUrl}/` },
+    { name: "Blog", url: currentUrl },
+  ]);
+
+  const webPageSchema = getWebPageSchema(
+    "Blog | Panda Express Nutrition Guide",
+    "Read articles about Panda Express nutrition, healthy eating tips, and menu insights.",
+    currentUrl,
+  );
+
   // SEO hook - must be called unconditionally before any early returns
   const seoElement = useSEO({
     title: "Blog | Panda Express Nutrition Guide",
     description: "Read articles about Panda Express nutrition, healthy eating tips, and menu insights.",
     keywords: "panda express blog, nutrition articles, healthy eating tips",
+    canonical: currentUrl,
+    schema: [webPageSchema, breadcrumbSchema],
   });
 
   return (
@@ -31,6 +49,14 @@ const Blog = () => {
       <Navbar />
 
       <main className="flex-1">
+        <div className="container py-4">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Blog" },
+            ]}
+          />
+        </div>
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 via-background to-muted/30 py-16 md:py-24">
           <div className="container">
