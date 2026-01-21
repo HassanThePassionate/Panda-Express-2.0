@@ -8,6 +8,7 @@ const mainPages = [
   { path: "/", priority: 1.0, changefreq: "weekly" as const },
   { path: "/panda-express-menu", priority: 0.9, changefreq: "weekly" as const },
   { path: "/panda-express-allergen-menu", priority: 0.8, changefreq: "monthly" as const },
+  { path: "/guides", priority: 0.9, changefreq: "monthly" as const },
   { path: "/guides/healthy-ordering-guide", priority: 0.8, changefreq: "monthly" as const },
   { path: "/guides/low-calories-options", priority: 0.8, changefreq: "monthly" as const },
   { path: "/guides/high-proteins-meals", priority: 0.8, changefreq: "monthly" as const },

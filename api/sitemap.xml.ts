@@ -24,6 +24,7 @@ const mainPages = [
   { path: "/", priority: 1.0, changefreq: "weekly" },
   { path: "/panda-express-menu", priority: 0.9, changefreq: "weekly" },
   { path: "/panda-express-allergen-menu", priority: 0.8, changefreq: "monthly" },
+  { path: "/guides", priority: 0.9, changefreq: "monthly" },
   { path: "/guides/healthy-ordering-guide", priority: 0.8, changefreq: "monthly" },
   { path: "/guides/low-calories-options", priority: 0.8, changefreq: "monthly" },
   { path: "/guides/high-proteins-meals", priority: 0.8, changefreq: "monthly" },

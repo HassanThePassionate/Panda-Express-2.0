@@ -19,6 +19,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -157,6 +158,12 @@ export const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem asChild>
+                  <Link to="/guides" className="cursor-pointer font-semibold">
+                    View All Guides
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
                   <Link to="/guides/healthy-ordering-guide" className="cursor-pointer">
                     Healthy Ordering Guide
                   </Link>
@@ -232,6 +239,19 @@ export const Navbar = () => {
                 <div className="text-xs font-semibold text-primary-foreground/60 mb-1">
                   Nutrition Guides
                 </div>
+                <Link
+                  to="/guides"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    location.pathname === "/guides"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  <BookOpen className="h-4 w-4" />
+                  View All Guides
+                </Link>
                 <Link
                   to="/guides/healthy-ordering-guide"
                   onClick={() => setIsOpen(false)}
