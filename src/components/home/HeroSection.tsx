@@ -59,10 +59,7 @@ export const HeroSection = () => {
             </h1>
 
             <p className="text-[17px] text-pretty text-primary-foreground/90 mb-8 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
-              The Panda Express Nutrition Calculator 2026 helps you quickly
-              check the calories, protein, fat, and sodium in your meal. Choose
-              your menu items to see your nutrition totals right away. This easy
-              tool can guide you to healthier choices before you order.
+              The Panda Express Nutrition Calculator 2026 helps you quickly check the calories, protein, fat, and sodium in your meal, including Panda Plate calories. Choose your menu items to see your nutrition totals right away. This easy tool can guide you to healthier choices before you order.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">

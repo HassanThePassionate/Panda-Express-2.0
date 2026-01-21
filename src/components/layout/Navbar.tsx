@@ -27,7 +27,7 @@ const navLinks = [
   },
   {
     href: "/panda-express-allergen-menu",
-    label: "Allergens",
+    label: "Panda Allergy Menu",
     icon: AlertTriangle,
   },
   { href: "/blog", label: "Blog", icon: BookOpen },

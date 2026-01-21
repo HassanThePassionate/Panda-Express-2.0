@@ -78,7 +78,7 @@ const Allergens = () => {
                 Allergen Information
               </div>
               <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-6 calculator-font">
-                Panda Express Allergen Menu Know What You Eat
+                Panda Express Allergy Menu Know What You Eat
               </h1>
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -142,6 +142,9 @@ const Allergens = () => {
               <p className="text-muted-foreground calculator-font">
                 Click any allergen above to see which menu items include it and
                 which ones are safer choices.
+              </p>
+              <p className="text-muted-foreground calculator-font mt-4">
+                Many people also ask: does Panda Express use peanut oil? This allergen guide helps you make safer choices.
               </p>
             </div>
           </motion.div>
@@ -219,7 +222,7 @@ const Allergens = () => {
                 </li>
                 <li className="text-muted-foreground calculator-font">
                   <strong className="text-foreground">Updated regularly</strong>{" "}
-                  based on the latest menu information
+                  based on the latest panda express menu nutritional information
                 </li>
                 <li className="text-muted-foreground calculator-font">
                   <strong className="text-foreground">
@@ -390,7 +393,7 @@ const Allergens = () => {
                     Important Notice
                   </h3>
                   <p className="text-sm text-muted-foreground calculator-font">
-                    Allergen information is for reference only. Panda Express
+                    Panda Allergy Menu information is for reference only. Panda Express
                     prepares food in shared kitchens, so cross-contamination is
                     possible. If you have a severe allergy, please speak with
                     the restaurant staff before ordering.
