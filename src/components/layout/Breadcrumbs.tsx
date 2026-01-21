@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,8 +25,8 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
   if (!items || items.length === 0) return null;
 
   return (
-    <Breadcrumb className={cn("w-full", className)} aria-label="Breadcrumb navigation">
-      <BreadcrumbList>
+    <Breadcrumb className={cn("w-full ", className)} aria-label="Breadcrumb navigation">
+      <BreadcrumbList className="calculator-font">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
 
@@ -33,14 +34,23 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
             <React.Fragment key={`${item.label}-${index}`}>
               <BreadcrumbItem>
                 {isLast || !item.href ? (
-                  <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                  <BreadcrumbPage className="font-medium text-foreground">{item.label}</BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink asChild>
-                    <Link to={item.href}>{item.label}</Link>
+                    <Link 
+                      to={item.href} 
+                      className="transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      {item.label}
+                    </Link>
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
-              {!isLast && <BreadcrumbSeparator />}
+              {!isLast && (
+                <BreadcrumbSeparator>
+                  <ChevronRight className="h-4 w-4 text-white" />
+                </BreadcrumbSeparator>
+              )}
             </React.Fragment>
           );
         })}

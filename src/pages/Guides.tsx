@@ -35,6 +35,7 @@ const Guides = () => {
       borderColor: "border-green-200",
       badge: "Complete Guide",
       keywords: ["weight loss", "heart health", "balanced meals"],
+      image: "/complete-guide-to-healthy-ordering-panda-express.jpeg",
     },
     {
       id: "low-calories-options",
@@ -46,6 +47,7 @@ const Guides = () => {
       borderColor: "border-blue-200",
       badge: "Calorie Control",
       keywords: ["low calorie", "weight management", "healthy choices"],
+      image: "/low-calorie-options-at-panda-express-complete-guide.jpeg",
     },
     {
       id: "high-proteins-meals",
@@ -57,6 +59,7 @@ const Guides = () => {
       borderColor: "border-orange-200",
       badge: "Muscle Building",
       keywords: ["high protein", "muscle growth", "fitness"],
+      image: "/high-protein-options-at-panda-express-complete-guide.jpeg",
     },
   ];
 
@@ -93,15 +96,7 @@ const Guides = () => {
       <Navbar />
 
       <main className="flex-1">
-        {/* Breadcrumbs */}
-        <section className="container py-4">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Nutrition Guides" },
-            ]}
-          />
-        </section>
+    
 
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-20">
@@ -141,7 +136,17 @@ const Guides = () => {
                     to={`/guides/${guide.id}`}
                     className="block h-full group"
                   >
-                    <Card className="h-full flex flex-col hover:shadow-xl transition-all duration-300 border-border/60 hover:border-primary/50 cursor-pointer transform hover:-translate-y-1">
+                    <Card className="h-full flex flex-col hover:shadow-xl transition-all duration-300 border-border/60 hover:border-primary/50 cursor-pointer transform hover:-translate-y-1 overflow-hidden">
+                      {guide.image && (
+                        <div className="relative h-48 w-full overflow-hidden">
+                          <img
+                            src={guide.image}
+                            alt={guide.title}
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                      )}
                       <CardHeader className="pb-4">
                         <div className={`inline-flex items-center justify-center w-16 h-16 rounded-xl ${guide.bgColor} mb-4 group-hover:scale-110 transition-transform duration-300`}>
                           <Icon className={`h-8 w-8 ${guide.color}`} />

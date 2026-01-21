@@ -56,6 +56,8 @@ const HighProteinsMeals = () => {
       <Navbar />
 
       <main className="flex-1">
+
+
         {/* Hero */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-20">
           <div className="container">
@@ -78,15 +80,22 @@ const HighProteinsMeals = () => {
           </div>
         </section>
 
-        {/* Breadcrumbs */}
-        <section className="container py-4">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Nutrition Guides", href: "/guides" },
-              { label: "High Proteins Meals" },
-            ]}
-          />
+        {/* Hero Image */}
+        <section className="container py-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="max-w-4xl mx-auto"
+          >
+            <div className="relative rounded-2xl overflow-hidden shadow-lg">
+              <img
+                src="/high-protein-options-at-panda-express-complete-guide.jpeg"
+                alt="High-Protein Options at Panda Express Complete Guide"
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          </motion.div>
         </section>
 
         {/* Content Section */}
