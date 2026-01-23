@@ -117,7 +117,7 @@ const HighProteinsMeals = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                Panda Express offers several entrée options that are especially appealing if you're trying to increase your protein intake without overcomplicating your order. These dishes combine solid protein content with familiar flavors, making them easy choices for gym-goers, busy professionals, and anyone focused on balanced meals. Among all entrées, chicken- and beef-based options generally provide the highest protein per serving while remaining widely available at most locations.
+                <a href="/#calculator" className="text-primary hover:underline font-semibold">Panda Express</a> offers several entrée options that are especially appealing if you're trying to increase your protein intake without over complicating your order. These dishes combine solid protein content with familiar flavors, making them easy choices for gym-goers, busy professionals, and anyone focused on balanced meals. Among all entrées, chicken- and beef-based options generally provide the highest protein per serving while remaining widely available at most locations.
               </p>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
                 Choosing the right high-protein entrée can help support muscle maintenance, satiety, and overall energy levels throughout the day. Below are the top high-protein entrées at Panda Express, based on average nutrition information per standard serving.
@@ -454,7 +454,7 @@ const HighProteinsMeals = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                Ordering smartly at Panda Express can help you get more protein without overloading on calories or fat. By customizing your meal, you can maximize protein intake while keeping it balanced and tailored to your personal nutrition goals.
+                <a href="https://pandaexpressnutritioncalcu.com/blog/how-to-order-at-panda-express" className="text-primary hover:underline font-semibold">Ordering smartly at Panda Express</a> can help you get more protein without overloading on calories or fat. By customizing your meal, you can maximize protein intake while keeping it balanced and tailored to your personal nutrition goals.
               </p>
 
               <div>

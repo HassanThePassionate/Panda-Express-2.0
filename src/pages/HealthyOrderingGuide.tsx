@@ -121,7 +121,7 @@ const HealthyOrderingGuide = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                Understanding Panda Express nutrition basics helps you make better food choices without guessing. Most Panda Express meals are made from a mix of proteins, vegetables, sauces, and sides, which means nutrition can change fast based on what you order. Calories and sodium often come from sauces and fried items, while protein usually comes from chicken, beef, shrimp, or tofu. Knowing how these elements work together lets you build a meal that fits your health goals, whether that is weight loss, muscle building, or balanced eating. Panda Express also provides nutrition information online, making it easier to plan your order ahead of time and avoid hidden calories.
+                Understanding <a href="/#calculator" className="text-primary hover:underline font-semibold">Panda Express nutrition</a> basics helps you make better food choices without guessing. Most Panda Express meals are made from a mix of proteins, vegetables, sauces, and sides, which means nutrition can change fast based on what you order. Calories and sodium often come from sauces and fried items, while protein usually comes from chicken, beef, shrimp, or tofu. Knowing how these elements work together lets you build a meal that fits your health goals, whether that is weight loss, muscle building, or balanced eating. Panda Express also provides nutrition information online, making it easier to plan your order ahead of time and avoid hidden calories.
               </p>
             </motion.div>
 
@@ -245,7 +245,7 @@ const HealthyOrderingGuide = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                Building a balanced plate at Panda Express means choosing the right mix of protein, carbs, and vegetables to meet your nutritional goals. A well-balanced meal provides energy, supports muscle repair, and keeps you full longer. Start with a protein source like grilled chicken, beef, shrimp, or tofu. Add a serving of complex carbs such as steamed rice or brown rice. Finally, include plenty of vegetables—either steamed or from the Super Greens side—to add fiber and vitamins. Avoid overloading on sauces and fried items, which can add extra calories and sodium.
+                Building a <a href="/#menu" className="text-primary hover:underline font-semibold">balanced plate at Panda Express menu</a> means choosing the right mix of protein, carbs, and vegetables to meet your nutritional goals. A well-balanced meal provides energy, supports muscle repair, and keeps you full longer. Start with a protein source like grilled chicken, beef, shrimp, or tofu. Add a serving of complex carbs such as steamed rice or brown rice. Finally, include plenty of vegetables—either steamed or from the Super Greens side—to add fiber and vitamins. Avoid overloading on sauces and fried items, which can add extra calories and sodium.
               </p>
 
               <div className="space-y-4">
@@ -344,7 +344,7 @@ const HealthyOrderingGuide = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                Panda Express offers several options for people with special dietary needs. Whether you're vegetarian, gluten-sensitive, following a low-carb diet, or avoiding dairy and allergens, you can find choices that fit your lifestyle. Understanding these options helps you enjoy your meal without compromising your health or dietary restrictions.
+                Panda Express offers several options for people with special dietary needs. Whether you're vegetarian, gluten-sensitive, following a low-carb diet, or avoiding <a href="https://pandaexpressnutritioncalcu.com/panda-express-allergen-menu" className="text-primary hover:underline font-semibold">dairy and allergens</a>, you can find choices that fit your lifestyle. Understanding these options helps you enjoy your meal without compromising your health or dietary restrictions.
               </p>
 
               <div className="space-y-6">
@@ -461,7 +461,7 @@ const HealthyOrderingGuide = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                Ordering smartly at Panda Express means making choices that fit your health goals without sacrificing flavor. Small adjustments like controlling portions, managing sauces, and customizing your meal can make a big difference in calories, sodium, and overall nutrition. These strategies help you enjoy your favorite dishes while staying on track with weight, heart health, or fitness goals.
+                <a href="https://pandaexpressnutritioncalcu.com/blog/how-to-order-at-panda-express" className="text-primary hover:underline font-semibold">Ordering smartly at Panda Express</a> means making choices that fit your health goals without sacrificing flavor. Small adjustments like controlling portions, managing sauces, and customizing your meal can make a big difference in calories, sodium, and overall nutrition. These strategies help you enjoy your favorite dishes while staying on track with weight, heart health, or fitness goals.
               </p>
 
               <div className="space-y-6">

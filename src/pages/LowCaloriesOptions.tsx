@@ -115,7 +115,7 @@ const LowCaloriesOptions = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                If you're looking to enjoy delicious meals at Panda Express without overloading on calories, choosing the right entrees is key. Panda Express offers several flavorful options that are low in calories but big on taste. These entrees allow you to maintain a balanced diet while still savoring your favorite Chinese-inspired dishes. Below are some of the best low-calorie entrees you can enjoy guilt-free.
+                If you're looking to enjoy delicious meals at Panda Express without overloading on calories, choosing the right entrees is key. <a href="/#calculator" className="text-primary hover:underline font-semibold">Panda Express</a> offers several flavorful options that are low in calories but big on taste. These entrees allow you to maintain a balanced diet while still savoring your favorite Chinese-inspired dishes. Below are some of the best low-calorie entrees you can enjoy guilt-free.
               </p>
 
               <div className="space-y-6">
@@ -323,7 +323,7 @@ const LowCaloriesOptions = () => {
                 </h2>
               </div>
               <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg mb-6">
-                Making smart choices when ordering at Panda Express can help you enjoy your meal while staying on track with your low-calorie goals. By focusing on the base of your meal, selecting the right proteins, and controlling portions, you can build satisfying dishes that support your health and nutrition needs.
+                Making smart choices when <a href="https://pandaexpressnutritioncalcu.com/blog/how-to-order-at-panda-express" className="text-primary hover:underline font-semibold">ordering at Panda Express</a> can help you enjoy your meal while staying on track with your low-calorie goals. By focusing on the base of your meal, selecting the right proteins, and controlling portions, you can build satisfying dishes that support your health and nutrition needs.
               </p>
 
               <div className="space-y-6">
