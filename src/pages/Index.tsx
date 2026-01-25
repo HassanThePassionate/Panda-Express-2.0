@@ -14,6 +14,7 @@ import { useMenuData } from "@/hooks/useMenuData";
 import { Category, Allergen, MenuItem } from "@/data/menuData";
 import { ShoppingBag, ChevronUp, Calculator, HelpCircle } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
+import { scrollToCalculator } from "@/utils/scrollToCalculator";
 import {
   getWebSiteSchema,
   getOrganizationSchema,
@@ -450,43 +451,38 @@ const Index = () => {
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                How to Use the Panda Express Nutrition Calculator
+                How to Use the Panda Express Meal Calculator
               </h2>
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="mb-6 cursor-pointer"
-              >
-                <motion.img
-                  src="/panda-express-catering-menu.png"
-                  alt="Panda Express Catering Menu showing entrees, sides, and appetizers with prices and nutrition information - Complete catering menu with Beijing Beef, Orange Chicken, Honey Walnut Shrimp, and other popular dishes with calorie counts and party tray pricing"
-                  className="w-full max-w-4xl mx-auto rounded-2xl shadow-lg border border-border/40 object-cover transition-all duration-300 hover:shadow-2xl hover:border-primary/40"
-                  loading="lazy"
-                  width={1200}
-                  height={800}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.div>
-              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed">
+              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  Using the Panda Express Nutrition Calculator is quick and
-                  easy. Start by selecting your meal items, such as entrees,
-                  sides, or appetizers, from the menu. As you choose each item,
-                  the calculator automatically updates the nutrition details.
+                  Whether you are ordering a Bowl, Plate, or Bigger Plate, our tool helps you stay within your daily goals.
                 </p>
-                <p>
-                  You can view calories, protein, carbohydrates, fat, and other
-                  important values in real time. If you want to compare
-                  different options, simply change the items and see how the
-                  numbers adjust instantly.
-                </p>
-                <p>
-                  This makes it easy to plan your meal, manage your diet goals,
-                  and choose options that fit your lifestyle before placing your
-                  order.
-                </p>
+                <div className="space-y-4 mt-6">
+                  <div className="bg-card rounded-xl border border-border/60 p-6">
+                    <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                      Select Your Meal Size:
+                    </h3>
+                    <p className="text-muted-foreground calculator-font">
+                      Choose between a Bowl (1 side, 1 entree), Plate (1 side, 2 entrees), or the Bigger Plate.
+                    </p>
+                  </div>
+                  <div className="bg-card rounded-xl border border-border/60 p-6">
+                    <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                      Add Your Items:
+                    </h3>
+                    <p className="text-muted-foreground calculator-font">
+                      Select favorites like Orange Chicken, Beijing Beef, or Super Greens.
+                    </p>
+                  </div>
+                  <div className="bg-card rounded-xl border border-border/60 p-6">
+                    <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                      Check Your Totals:
+                    </h3>
+                    <p className="text-muted-foreground calculator-font">
+                      View your total Panda Express calories, protein, carbs, and sodium in real-time.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Image Slider */}
@@ -747,77 +743,57 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Popular Panda Express Nutrition Facts Section */}
+        {/* Panda Express Nutrition Facts: Popular Meal Sizes Section */}
         <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                Popular Panda Express Nutrition Facts
+                Panda Express Nutrition Facts: Popular Meal Sizes
               </h2>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  Panda Express nutrition facts help you understand what you're
-                  eating so you can make smarter choices. Each item shows
-                  calories, protein, carbs, and fats. For example, lighter
-                  options tend to have fewer calories and more veggies, while
-                  bigger portions or fried dishes have higher calories and
-                  carbs. Knowing these facts makes it easier to pick meals that
-                  match your goals, whether you want something balanced, lower
-                  in calories, or higher in protein.
+                  Knowing the base nutrition for different Panda Express sizes is the first step to a healthy meal.
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                {/* Orange Chicken Calories */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-4 calculator-font">
-                    Orange Chicken Calories
-                  </h3>
-                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Orange Chicken at Panda Express has a higher calorie count
-                    because it's breaded and coated in a sweet sauce. This makes
-                    it flavorful but also one of the more calorie-rich choices,
-                    so it's best enjoyed in moderation.
-                  </p>
-                </div>
-
-                {/* Chow Mein Calories */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-4 calculator-font">
-                    Chow Mein Calories
-                  </h3>
-                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Chow Mein contains a moderate amount of calories, mostly
-                    from noodles and oil used in cooking. It's satisfying and
-                    flavorful, but if you're watching calories, you might choose
-                    a smaller portion.
-                  </p>
-                </div>
-
-                {/* Fried Rice Calories */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-4 calculator-font">
-                    Fried Rice Calories
-                  </h3>
-                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Fried Rice has more calories than steamed rice because it's
-                    cooked with oil, egg, and sometimes bits of meat or veggies.
-                    It gives good energy, but the calories add up faster than
-                    lighter sides.
-                  </p>
-                </div>
-
-                {/* Teriyaki Chicken Calories */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-4 calculator-font">
-                    Teriyaki Chicken Calories
-                  </h3>
-                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Teriyaki Chicken generally has fewer calories than breaded
-                    items because it's grilled and glazed with a lighter sauce.
-                    This makes it a solid choice if you want more protein with a
-                    lower calorie count.
-                  </p>
+              <div className="bg-card rounded-2xl border border-border/60 shadow-soft overflow-hidden">
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="calculator-font font-semibold">Meal Type</TableHead>
+                        <TableHead className="calculator-font font-semibold">Configuration</TableHead>
+                        <TableHead className="calculator-font font-semibold">Avg. Calories</TableHead>
+                        <TableHead className="calculator-font font-semibold">Best For</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell className="calculator-font font-medium">Panda Bowl</TableCell>
+                        <TableCell className="calculator-font">1 Side + 1 Entree</TableCell>
+                        <TableCell className="calculator-font">450 – 900</TableCell>
+                        <TableCell className="calculator-font">Weight Loss / Light Lunch</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="calculator-font font-medium">Panda Plate</TableCell>
+                        <TableCell className="calculator-font">1 Side + 2 Entrees</TableCell>
+                        <TableCell className="calculator-font">700 – 1,450</TableCell>
+                        <TableCell className="calculator-font">Balanced Dinner</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="calculator-font font-medium">Bigger Plate</TableCell>
+                        <TableCell className="calculator-font">1 Side + 3 Entrees</TableCell>
+                        <TableCell className="calculator-font">1,000 – 1,900</TableCell>
+                        <TableCell className="calculator-font">High Protein / Bulking</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="calculator-font font-medium">Cub Meal</TableCell>
+                        <TableCell className="calculator-font">Junior Side + Entree</TableCell>
+                        <TableCell className="calculator-font">250 – 500</TableCell>
+                        <TableCell className="calculator-font">Kids & Small Snacks</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
                 </div>
               </div>
             </div>
@@ -898,6 +874,145 @@ const Index = () => {
                     <span>Check calories and sodium before ordering. </span>
                   </li>
                 </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* High Protein & Low Calorie: Panda Express Healthy Options Section */}
+        <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
+                High Protein & Low Calorie: Panda Express "Healthy" Options
+              </h2>
+              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
+                <p>
+                  Many users on Reddit and fitness forums look for the "Healthiest Panda Express Meal." Based on 2026 nutritional data, here are the top picks for your macro goals:
+                </p>
+              </div>
+
+              <div className="space-y-6 mb-8">
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
+                    The Best High Protein Choices
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-4 p-4 bg-primary/5 rounded-xl">
+                      <div className="flex-1">
+                        <p className="font-semibold text-foreground calculator-font text-lg">
+                          Grilled Teriyaki Chicken: 33g Protein | 275 Calories
+                        </p>
+                        <p className="text-muted-foreground calculator-font text-sm mt-1">
+                          (Best for muscle building)
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4 p-4 bg-primary/5 rounded-xl">
+                      <div className="flex-1">
+                        <p className="font-semibold text-foreground calculator-font text-lg">
+                          Black Pepper Sirloin Steak: 19g Protein | 210 Calories
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4 p-4 bg-primary/5 rounded-xl">
+                      <div className="flex-1">
+                        <p className="font-semibold text-foreground calculator-font text-lg">
+                          Kung Pao Chicken: 17g Protein | 320 Calories
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
+                    The Best Low Calorie "Weight Loss" Sides
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-4 p-4 bg-emerald-500/5 rounded-xl">
+                      <div className="flex-1">
+                        <p className="font-semibold text-foreground calculator-font text-lg">
+                          Super Greens: Only 90 Calories
+                        </p>
+                        <p className="text-muted-foreground calculator-font text-sm mt-1">
+                          (The best alternative to Chow Mein)
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4 p-4 bg-emerald-500/5 rounded-xl">
+                      <div className="flex-1">
+                        <p className="font-semibold text-foreground calculator-font text-lg">
+                          Steamed White Rice (Cub Size): 390 Calories
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-4 p-4 bg-amber-500/10 rounded-xl border border-amber-500/20">
+                    <p className="text-foreground calculator-font font-medium">
+                      <span className="font-semibold">Senior Tip:</span> Swap your side of Fried Rice for Super Greens to save over 400 calories instantly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Panda Express Allergen & Macro Tracking Section */}
+        <section className="py-12 bg-background">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
+                Panda Express Allergen & Macro Tracking
+              </h2>
+              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
+                <p>
+                  We update our database frequently to ensure accuracy for those with dietary restrictions. Our calculator includes:
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Sodium Tracking
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Essential for heart health and blood pressure management.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Sugar Content
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Monitor the hidden sugars in popular sauces like Sweet & Sour or Orange Chicken.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:col-span-2">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Allergen Filters
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Quickly filter out dishes containing Peanuts, Sesame, Soy, or Gluten.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-primary/5 rounded-xl border border-primary/20 p-6 text-center">
+                <p className="text-foreground calculator-font text-base md:text-lg">
+                  <span className="font-semibold">Note:</span> For a full offline breakdown, you can{" "}
+                  <a
+                    href="/Panda-Express-Nutrition.pdf"
+                    download
+                    className="text-primary hover:underline font-semibold"
+                  >
+                    Download the Panda Express Nutrition PDF (2026) Here
+                  </a>
+                  .
+                </p>
               </div>
             </div>
           </div>
@@ -1976,25 +2091,56 @@ const Index = () => {
             </div>
           </div>
         </section>
-        {/* Why Panda Express Nutrition Calculator Section */}
+        {/* Why Use Our Panda Express Nutrition Tool Section */}
         <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                Why Panda Express Nutrition Calculator?
+                Why Use Our Panda Express Nutrition Tool?
               </h2>
-              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-10">
+              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  A Panda Express nutrition calculator helps you quickly see
-                  calories, protein, carbs, and fats before ordering your meal.
-                  It makes meal planning easier, especially if you are trying to
-                  eat healthy, lose weight, or build muscle. Using the
-                  calculator, you can compare items, control portions, and
-                  choose meals that align with your daily nutrition goals
-                  without any confusion.
+                  In 2026, transparency in fast food is more important than ever. Our tool is designed for:
                 </p>
               </div>
-              <FeaturesSection />
+              <div className="grid md:grid-cols-2 gap-6 mb-10">
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Fitness Enthusiasts
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Track your Macros (Protein/Carbs/Fats) for MyFitnessPal or Cronometer.
+                  </p>
+                </div>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Diabetics
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Monitor sugar and carbohydrate intake accurately.
+                  </p>
+                </div>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:col-span-2">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Families
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Ensure your kids are getting a balanced meal with our Cub Meal calculator.
+                  </p>
+                </div>
+              </div>
+              <div className="text-center">
+                <p className="text-foreground calculator-font text-lg mb-4">
+                  Ready to build your meal?
+                </p>
+                <Button
+                  size="lg"
+                  onClick={scrollToCalculator}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl h-14 px-10 text-base font-semibold shadow-lg calculator-font"
+                >
+                  Scroll up to the calculator
+                </Button>
+              </div>
             </div>
           </div>
         </section>
@@ -2016,124 +2162,56 @@ const Index = () => {
               <Accordion type="single" collapsible className="space-y-4">
                 <div>
                   <AccordionItem
-                    value="accuracy"
+                    value="plate-calories"
                     className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
                   >
                     <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      How accurate is the nutrition data?
+                      How many calories are in a Panda Express Plate?
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      The nutrition data is based on Panda Express's published
-                      information and is generally accurate, but values may vary
-                      slightly by location or preparation method.
+                      A typical Panda Express Plate averages between 800 and 1,300 calories, depending on whether you choose calorie-dense sides like Chow Mein or lighter options like Super Greens.
                     </AccordionContent>
                   </AccordionItem>
                 </div>
 
                 <div>
                   <AccordionItem
-                    value="full-meal"
+                    value="lowest-calorie"
                     className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
                   >
                     <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Can I create a full meal?
+                      What is the lowest calorie meal at Panda Express?
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Yes, you can add your chosen entrée, sides, and extras to
-                      build a full meal and see the combined nutrition totals.
+                      The lowest calorie combination is a Bowl with Super Greens and Black Pepper Sirloin Steak, totaling approximately 300 calories.
                     </AccordionContent>
                   </AccordionItem>
                 </div>
 
                 <div>
                   <AccordionItem
-                    value="cub-meals"
+                    value="msg"
                     className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
                   >
                     <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Does it include Cub Meals?
+                      Does Panda Express use MSG?
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Yes, the calculator includes Cub Meals, so you can check
-                      calories and nutrients for those smaller kids' options
-                      too.
+                      Panda Express does not add MSG to its ingredients, though it may occur naturally in some components like soy sauce.
                     </AccordionContent>
                   </AccordionItem>
                 </div>
 
                 <div>
                   <AccordionItem
-                    value="mobile-friendly"
+                    value="weight-loss"
                     className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
                   >
                     <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Is the calculator mobile-friendly?
+                      What is the best Panda Express meal for weight loss?
                     </AccordionTrigger>
                     <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Yes, the nutrition calculator works on mobile devices, so
-                      you can check nutrition on the go.
-                    </AccordionContent>
-                  </AccordionItem>
-                </div>
-
-                <div>
-                  <AccordionItem
-                    value="apple-pay"
-                    className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
-                  >
-                    <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Does Panda Express take Apple Pay?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Yes, many Panda Express locations accept Apple Pay for
-                      contactless payment.
-                    </AccordionContent>
-                  </AccordionItem>
-                </div>
-
-                <div>
-                  <AccordionItem
-                    value="google-pay"
-                    className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
-                  >
-                    <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Does Panda Express take Google Pay?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Yes, Google Pay is accepted at most Panda Express
-                      restaurants that support contactless payments.
-                    </AccordionContent>
-                  </AccordionItem>
-                </div>
-
-                <div>
-                  <AccordionItem
-                    value="tap-to-pay"
-                    className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
-                  >
-                    <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Does Panda Express take Tap to Pay?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Yes, most stores accept Tap to Pay on cards and mobile
-                      wallets at checkout.
-                    </AccordionContent>
-                  </AccordionItem>
-                </div>
-
-                <div>
-                  <AccordionItem
-                    value="peanut-oil"
-                    className="bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow"
-                  >
-                    <AccordionTrigger className="text-left font-medium text-foreground hover:no-underline py-4 calculator-font">
-                      Does Panda Express use peanut oil?
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground pb-4 calculator-font">
-                      Panda Express uses a blend of oils, including some with
-                      soybean and canola; it does not list peanut oil as a main
-                      ingredient, but cross-contact is possible. Check with your
-                      local store if you have allergies.
+                      Reddit fitness communities highly recommend the "Power Bowl": Grilled Teriyaki Chicken with Super Greens (No Sauce). It provides high protein with minimal refined carbs.
                     </AccordionContent>
                   </AccordionItem>
                 </div>
