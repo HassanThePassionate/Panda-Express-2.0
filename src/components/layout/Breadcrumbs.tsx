@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import {
   Breadcrumb,
@@ -37,8 +37,8 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
                   <BreadcrumbPage className="font-medium text-foreground">{item.label}</BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink asChild>
-                    <Link 
-                      to={item.href} 
+                    <Link
+                      href={item.href}
                       className="transition-colors hover:text-primary text-muted-foreground"
                     >
                       {item.label}
@@ -58,5 +58,3 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
     </Breadcrumb>
   );
 };
-
-

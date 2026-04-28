@@ -3,7 +3,7 @@
  * Manages canonical tags for SEO
  */
 
-const BASE_URL = "https://pandaexpressnutritioncalcu.com";
+export const BASE_URL = "https://pandaexpressnutritioncalcu.com";
 
 /**
  * Set canonical URL for current page

@@ -1,7 +1,9 @@
+"use client";
+
 import { MenuItem } from "@/data/menuData";
 import { Plus, Minus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface MenuTableProps {
@@ -57,7 +59,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                 >
                   <td className="py-4 px-4">
                     <Link
-                      to={`/item/${item.id}`}
+                      href={`/item/${item.id}`}
                       className={cn(
                         "font-medium transition-colors calculator-font hover:text-primary hover:underline inline-block",
                         isSelected ? "text-primary" : "text-foreground"
@@ -157,7 +159,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1 min-w-0 pr-2">
                     <Link
-                      to={`/item/${item.id}`}
+                      href={`/item/${item.id}`}
                       className={cn(
                         "font-medium truncate calculator-font block hover:text-primary hover:underline transition-colors text-sm",
                         isSelected ? "text-primary" : "text-foreground"

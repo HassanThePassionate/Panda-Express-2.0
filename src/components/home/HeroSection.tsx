@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   Flame,
@@ -9,7 +11,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { scrollToCalculator } from "@/utils/scrollToCalculator";
 
 export const HeroSection = () => {
@@ -81,7 +83,7 @@ export const HeroSection = () => {
                 className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 rounded-xl h-16 px-10 text-lg font-semibold backdrop-blur-sm calculator-font text-black"
               >
                 <Link
-                  to="/panda-express-allergen-menu"
+                  href="/panda-express-allergen-menu"
                   className="flex items-center gap-2"
                 >
                   <Shield className="h-5 w-5" />
