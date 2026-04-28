@@ -41,28 +41,6 @@ export const getWebSiteSchema = (config: SchemaConfig = {}) => {
 };
 
 /**
- * WebApplication — nutrition calculator on the homepage
- */
-export const getWebApplicationSchema = (config: SchemaConfig = {}) => {
-  const cfg = { ...defaultConfig, ...config };
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: cfg.siteName,
-    url: cfg.siteUrl,
-    applicationCategory: "HealthApplication",
-    operatingSystem: "Web",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    description:
-      "Calculate calories, protein, carbs, and fat for Panda Express menu items and build healthier meals.",
-  };
-};
-
-/**
  * Organization Schema
  */
 export const getOrganizationSchema = (config: SchemaConfig = {}) => {

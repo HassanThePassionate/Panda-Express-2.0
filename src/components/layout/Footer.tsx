@@ -1,7 +1,5 @@
-"use client";
-
 import { Calculator } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
@@ -87,7 +85,7 @@ export const Footer = () => {
             <ul className="space-y-2 text-sm text-background/70">
               <li>
                 <Link
-                  href="/"
+                  to="/"
                   className="hover:text-background transition-colors"
                 >
                   Calculator
@@ -95,7 +93,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/panda-express-menu"
+                  to="/panda-express-menu"
                   className="hover:text-background transition-colors"
                 >
                   Panda Express Menu
@@ -103,7 +101,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/panda-express-allergen-menu"
+                  to="/panda-express-allergen-menu"
                   className="hover:text-background transition-colors"
                 >
                   Allergen Info
@@ -111,7 +109,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/about"
+                  to="/about"
                   className="hover:text-background transition-colors"
                 >
                   About Us
@@ -119,7 +117,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/contact"
+                  to="/contact"
                   className="hover:text-background transition-colors"
                 >
                   Contact
@@ -127,7 +125,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/#faq"
+                  to="/#faq"
                   onClick={scrollToFAQ}
                   className="hover:text-background transition-colors"
                 >
@@ -143,7 +141,7 @@ export const Footer = () => {
             <ul className="space-y-2 text-sm text-background/70">
               <li>
                 <Link
-                  href="/terms"
+                  to="/terms"
                   className="hover:text-background transition-colors"
                 >
                   Terms & Conditions
@@ -151,7 +149,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/privacy"
+                  to="/privacy"
                   className="hover:text-background transition-colors"
                 >
                   Privacy Policy

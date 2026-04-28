@@ -1,12 +1,36 @@
-import type { MetadataRoute } from "next";
-import { BASE_URL } from "@/lib/seo/canonical";
+const BASE_URL = "https://pandaexpressnutritioncalcu.com";
 
-export default function robots(): MetadataRoute.Robots {
+/**
+ * Robots.txt configuration
+ * Next.js-style robots generator
+ */
+export default function robots() {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: [
+          "/",
+          "/panda-express-menu",
+          "/panda-express-allergen-menu",
+          "/about",
+          "/contact",
+          "/privacy",
+          "/terms",
+          "/item/",
+        ],
+        disallow: [
+          "/api/",
+          "/admin/",
+          "/*?*",
+          "/*#*",
+          "/_next/",
+          "/node_modules/",
+        ],
+        crawlDelay: 1,
+      },
+    ],
     sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }
+
