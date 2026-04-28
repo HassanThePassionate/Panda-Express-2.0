@@ -8,11 +8,9 @@
 
 @layer base {
   :root {
-    /* Warm cream background palette */
     --background: 40 25% 97%;
     --foreground: 0 0% 15%;
 
-    /* Cards with subtle warmth */
     --card: 0 0% 100%;
     --card-foreground: 0 0% 15%;
 
