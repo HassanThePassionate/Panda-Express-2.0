@@ -7,9 +7,9 @@ import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Keto Options 2026 — Low Carb Menu Guide",
+    title: "Panda Express Keto Options 2026 Low Carb Menu Guide",
     description:
-      "The best keto options at Panda Express are Grilled Teriyaki Chicken (8g carbs), String Bean Chicken Breast (13g carbs), and Broccoli Beef (13g carbs). Full low-carb guide with keto-friendly combos. Updated 2026.",
+      "The best keto options at Panda Express are Grilled Teriyaki Chicken (8g carbs), String Bean Chicken Breast (13g carbs), and Broccoli Beef (13g carbs). Full low-carb guide with keto friendly combos. Updated 2026.",
     keywords:
       "panda express keto, panda express low carb, panda express keto friendly, panda express keto options 2026, keto panda express order, panda express carbs",
     canonicalPath: "/guides/panda-express-keto-options",
@@ -33,7 +33,7 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Is Panda Express keto-friendly?",
+      name: "Is Panda Express keto friendly?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Panda Express can be keto-friendly if you order carefully. Choose entrees like Grilled Teriyaki Chicken (8g carbs) or String Bean Chicken Breast (13g carbs), and replace high carb sides like Fried Rice (85g carbs) or Chow Mein (80g carbs) with Super Greens (11g carbs) or Mixed Vegetables (13g carbs).",
@@ -68,7 +68,7 @@ const faqSchema = {
       name: "What sides at Panda Express are keto-friendly?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The only keto-friendly sides at Panda Express are Super Greens (11g carbs, 90 cal) and Mixed Vegetables (13g carbs, 70 cal). All other sides Steamed Rice (86g carbs), Brown Rice (86g carbs), Chow Mein (80g carbs), and Fried Rice (85g carbs) are too high in carbs for keto.",
+        text: "The only keto friendly sides at Panda Express are Super Greens (11g carbs, 90 cal) and Mixed Vegetables (13g carbs, 70 cal). All other sides Steamed Rice (86g carbs), Brown Rice (86g carbs), Chow Mein (80g carbs), and Fried Rice (85g carbs) are too high in carbs for keto.",
       },
     },
     {

@@ -1,3 +1,5 @@
+"use client";
+
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
@@ -5,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { getPosts } from "@/lib/queries/getPosts";
 import { Post } from "@/lib/types";
 import { useSEO } from "@/hooks/useSEO";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Calendar, User, ArrowRight, Clock } from "lucide-react";
 import { format } from "date-fns";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -99,7 +101,7 @@ const Blog = () => {
                   transition={{ delay: index * 0.1 }}
                 >
                   <Link
-                    to={`/blog/${post.slug.current}`}
+                    href={`/blog/${post.slug.current}`}
                     className="block h-full group"
                   >
                     <Card className="h-full flex flex-col hover:shadow-xl transition-all duration-300 border-border/60 hover:border-primary/50 cursor-pointer transform hover:-translate-y-1">

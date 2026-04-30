@@ -233,7 +233,7 @@ export default function LowestCaloriePandaExpressPage() {
             {[
               { title: "Under 250 Cal Meal", combo: "Super Greens + Broccoli Beef", calories: 240, note: "Best for strict calorie deficit" },
               { title: "Under 400 Cal Meal", combo: "Mixed Vegetables + String Bean Chicken", calories: 260, note: "Great for weight loss" },
-              { title: "High Protein Low Cal", combo: "Super Greens + Grilled Teriyaki Chicken", calories: 365, note: "36g protein — best macro ratio" },
+              { title: "High Protein Low Cal", combo: "Super Greens + Grilled Teriyaki Chicken", calories: 365, note: "36g protein best macro ratio" },
               { title: "Balanced Diet Meal", combo: "Steamed Rice + String Bean Chicken", calories: 570, note: "Good carb + protein balance" },
             ].map((combo) => (
               <div key={combo.title} className="rounded-xl border border-border/60 bg-muted/20 p-4">

@@ -39,6 +39,33 @@ export const getWebSiteSchema = (config: SchemaConfig = {}) => {
   };
 };
 
+/** WebApplication JSON-LD for the calculator tool */
+export const getWebApplicationSchema = (config: SchemaConfig = {}) => {
+  const cfg = { ...defaultConfig, ...config };
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: cfg.siteName,
+    url: cfg.siteUrl,
+    applicationCategory: "HealthApplication",
+    operatingSystem: "All",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    description:
+      "Free online tool to calculate Panda Express nutrition facts including calories, fat, carbs, protein, and sodium for any menu item or full meal combination.",
+    featureList: [
+      "Panda Express calorie calculator",
+      "Full nutrition facts per menu item",
+      "Allergen information",
+      "Meal combination builder",
+      "Macro tracking support",
+    ],
+  };
+};
+
 /**
  * Organization Schema
  */

@@ -1,5 +1,7 @@
+"use client";
+
 import { Helmet } from "react-helmet-async";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 
 const BASE_URL = "https://pandaexpressnutritioncalcu.com";
 
@@ -36,12 +38,11 @@ export const SEO = ({
   twitterSite,
   twitterCreator,
 }: SEOProps) => {
-  const location = useLocation();
-  // Use canonical if provided and not empty, otherwise use location.pathname
-  // But ensure we never fallback to homepage for blog posts
-  const currentUrl = (canonical && canonical.trim().length > 0) 
-    ? canonical 
-    : `${BASE_URL}${location.pathname}`;
+  const pathname = usePathname();
+  const currentUrl =
+    canonical && canonical.trim().length > 0
+      ? canonical
+      : `${BASE_URL}${pathname}`;
   const fullTitle = title.includes("Panda Express") 
     ? title 
     : `${title} | Panda Express Nutrition Calculator`;
@@ -68,7 +69,7 @@ export const SEO = ({
     : [];
 
   // Debug: Log schemas in development
-  if (import.meta.env.DEV && schemas.length > 0) {
+  if (process.env.NODE_ENV === "development" && schemas.length > 0) {
     console.log('📊 SEO Schemas being rendered:', schemas.length, schemas);
   }
 

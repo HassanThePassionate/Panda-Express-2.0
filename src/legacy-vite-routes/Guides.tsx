@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -5,7 +7,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { useSEO } from "@/hooks/useSEO";
 import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -133,7 +135,7 @@ const Guides = () => {
                   transition={{ delay: index * 0.1 }}
                 >
                   <Link
-                    to={`/guides/${guide.id}`}
+                    href={`/guides/${guide.id}`}
                     className="block h-full group"
                   >
                     <Card className="h-full flex flex-col hover:shadow-xl transition-all duration-300 border-border/60 hover:border-primary/50 cursor-pointer transform hover:-translate-y-1 overflow-hidden">

@@ -1,11 +1,6 @@
-<<<<<<< HEAD
 "use client";
 
 import Link from "next/link";
-=======
-import { Calculator } from "lucide-react";
-import { Link } from "react-router-dom";
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
@@ -14,7 +9,6 @@ export const Footer = () => {
     <footer className="bg-foreground text-background py-12 mt-auto">
       <div className="container">
         <div className="grid md:grid-cols-4 gap-8">
-          {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
@@ -72,121 +66,78 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm text-background/70">
               <li>
-<<<<<<< HEAD
                 <Link href="/" className="hover:text-background transition-colors">
-=======
-                <Link
-                  to="/"
-                  className="hover:text-background transition-colors"
-                >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   Calculator
                 </Link>
               </li>
               <li>
-<<<<<<< HEAD
-                <Link href="/panda-express-menu" className="hover:text-background transition-colors">
-=======
                 <Link
-                  to="/panda-express-menu"
+                  href="/panda-express-menu"
                   className="hover:text-background transition-colors"
                 >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   Panda Express Menu
                 </Link>
               </li>
               <li>
-<<<<<<< HEAD
-                <Link href="/panda-express-allergen-menu" className="hover:text-background transition-colors">
-=======
                 <Link
-                  to="/panda-express-allergen-menu"
+                  href="/panda-express-allergen-menu"
                   className="hover:text-background transition-colors"
                 >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   Allergen Info
                 </Link>
               </li>
               <li>
-<<<<<<< HEAD
-                <Link href="/guides/lowest-calorie-panda-express-items" className="hover:text-background transition-colors">
+                <Link
+                  href="/guides/lowest-calorie-panda-express-items"
+                  className="hover:text-background transition-colors"
+                >
                   Lowest Calorie Items
                 </Link>
               </li>
               <li>
-                <Link href="/guides/panda-express-high-protein-meals" className="hover:text-background transition-colors">
+                <Link
+                  href="/guides/panda-express-high-protein-meals"
+                  className="hover:text-background transition-colors"
+                >
                   High Protein Meals
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-background transition-colors">
-=======
-                <Link
-                  to="/about"
-                  className="hover:text-background transition-colors"
-                >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   About Us
                 </Link>
               </li>
               <li>
-<<<<<<< HEAD
                 <Link href="/contact" className="hover:text-background transition-colors">
-=======
-                <Link
-                  to="/contact"
-                  className="hover:text-background transition-colors"
-                >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   Contact
                 </Link>
               </li>
               <li>
-<<<<<<< HEAD
-                <Link href="/#faq" onClick={scrollToFAQ} className="hover:text-background transition-colors">
-=======
                 <Link
-                  to="/#faq"
+                  href="/#faq"
                   onClick={scrollToFAQ}
                   className="hover:text-background transition-colors"
                 >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   FAQs
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Legal */}
           <div>
             <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2 text-sm text-background/70">
               <li>
-<<<<<<< HEAD
                 <Link href="/terms" className="hover:text-background transition-colors">
-=======
-                <Link
-                  to="/terms"
-                  className="hover:text-background transition-colors"
-                >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-<<<<<<< HEAD
                 <Link href="/privacy" className="hover:text-background transition-colors">
-=======
-                <Link
-                  to="/privacy"
-                  className="hover:text-background transition-colors"
-                >
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
                   Privacy Policy
                 </Link>
               </li>
@@ -216,8 +167,6 @@ export const Footer = () => {
             </div>
 
             <div className="flex items-center gap-3 md:gap-4 flex-wrap justify-center sm:justify-end">
-
-              {/* ✅ FIXED — <a> opening tags restored on all 4 social links */}
               <a
                 href="https://www.facebook.com/people/Panda-Express-Nutrition/61586000114081/"
                 target="_blank"

@@ -1,8 +1,10 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CheckCircle2, Mail, ArrowLeft, Heart } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
 
@@ -91,7 +93,7 @@ const ThankYou = () => {
                 size="lg"
                 className="calculator-font"
               >
-                <Link to="/">
+                <Link href="/">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Back to Home
                 </Link>
@@ -102,7 +104,7 @@ const ThankYou = () => {
                 size="lg"
                 className="calculator-font"
               >
-                <Link to="/contact">
+                <Link href="/contact">
                   Send Another Message
                 </Link>
               </Button>

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { menuItems } from "@/data/menuData";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { getPosts } from "@/lib/queries/getPosts";
+import type { Post } from "@/lib/types";
 
 export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -47,6 +49,42 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.2,
+    },
+    {
+      url: `${BASE_URL}/blog`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/guides`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/thank-you`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.1,
+    },
+    {
+      url: `${BASE_URL}/guides/healthy-ordering-guide`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${BASE_URL}/guides/low-calories-options`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${BASE_URL}/guides/high-proteins-meals`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
     },
   ];
 
@@ -97,15 +135,24 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const blogPages: MetadataRoute.Sitemap = [
-    // Jab blog pages banao tab yahan add karo:
-    // {
-    //   url: `${BASE_URL}/blog/your-slug-here`,
-    //   lastModified: now,
-    //   changeFrequency: "monthly",
-    //   priority: 0.7,
-    // },
-  ];
+  let blogPages: MetadataRoute.Sitemap = [];
+  try {
+    const posts = await getPosts();
+    blogPages = posts
+      .filter((p): p is Post & { slug: { current: string } } => Boolean(p.slug?.current))
+      .map((post) => ({
+        url: `${BASE_URL}/blog/${post.slug.current}`,
+        lastModified: post._updatedAt
+          ? new Date(post._updatedAt)
+          : post._createdAt
+            ? new Date(post._createdAt)
+            : now,
+        changeFrequency: "weekly" as const,
+        priority: post.isFeatured ? 0.9 : 0.7,
+      }));
+  } catch {
+    blogPages = [];
+  }
 
   return [...staticPages, ...itemPages, ...guidePages, ...blogPages];
 }

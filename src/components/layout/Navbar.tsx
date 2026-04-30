@@ -1,14 +1,15 @@
+"use client";
+
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Calculator,
   Menu,
   X,
-  Utensils,
   AlertTriangle,
   HelpCircle,
   DollarSign,
-  User,
   BookOpen,
   ChevronDown,
 } from "lucide-react";
@@ -23,7 +24,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { scrollToCalculator } from "@/utils/scrollToCalculator";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
 const navLinks = [
@@ -44,14 +44,14 @@ const navLinks = [
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 bg-primary/95 backdrop-blur-md border-b border-primary-foreground/10">
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -120,14 +120,14 @@ export const Navbar = () => {
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive =
-                location.pathname === link.href ||
-                (link.href === "/#faq" && location.pathname === "/") ||
-                (link.href === "/blog" && location.pathname.startsWith("/blog"));
+                pathname === link.href ||
+                (link.href === "/#faq" && pathname === "/") ||
+                (link.href === "/blog" && pathname.startsWith("/blog"));
               const isFAQ = link.href === "/#faq";
               return (
                 <Link
                   key={link.href}
-                  to={link.href}
+                  href={link.href}
                   onClick={isFAQ ? scrollToFAQ : undefined}
                   className={cn(
                     "px-4 py-2 rounded-lg text-sm font-medium transition-all",
@@ -147,7 +147,7 @@ export const Navbar = () => {
                 <button
                   className={cn(
                     "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1",
-                    location.pathname.startsWith("/guides")
+                    pathname.startsWith("/guides")
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
@@ -158,23 +158,23 @@ export const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 sm:w-72">
                 <DropdownMenuItem asChild>
-                  <Link to="/guides" className="cursor-pointer font-semibold">
+                  <Link href="/guides" className="cursor-pointer font-semibold">
                     View All Guides
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link to="/guides/healthy-ordering-guide" className="cursor-pointer">
+                  <Link href="/guides/healthy-ordering-guide" className="cursor-pointer">
                     Healthy Ordering Guide
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/guides/low-calories-options" className="cursor-pointer">
+                  <Link href="/guides/low-calories-options" className="cursor-pointer">
                     Low Calories Options
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/guides/high-proteins-meals" className="cursor-pointer">
+                  <Link href="/guides/high-proteins-meals" className="cursor-pointer">
                     High Proteins Meals
                   </Link>
                 </DropdownMenuItem>
@@ -236,15 +236,15 @@ export const Navbar = () => {
             <nav className="container py-4 flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive =
-                  location.pathname === link.href ||
-                  (link.href === "/#faq" && location.pathname === "/") ||
-                  (link.href === "/blog" && location.pathname.startsWith("/blog"));
+                  pathname === link.href ||
+                  (link.href === "/#faq" && pathname === "/") ||
+                  (link.href === "/blog" && pathname.startsWith("/blog"));
                 const Icon = link.icon;
                 const isFAQ = link.href === "/#faq";
                 return (
                   <Link
                     key={link.href}
-                    to={link.href}
+                    href={link.href}
                     onClick={(e) => {
                       setIsOpen(false);
                       if (isFAQ) {
@@ -270,11 +270,11 @@ export const Navbar = () => {
                   Nutrition Guides
                 </div>
                 <Link
-                  to="/guides"
+                  href="/guides"
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    location.pathname === "/guides"
+                    pathname === "/guides"
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
@@ -283,11 +283,11 @@ export const Navbar = () => {
                   View All Guides
                 </Link>
                 <Link
-                  to="/guides/healthy-ordering-guide"
+                  href="/guides/healthy-ordering-guide"
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    location.pathname === "/guides/healthy-ordering-guide"
+                    pathname === "/guides/healthy-ordering-guide"
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
@@ -295,11 +295,11 @@ export const Navbar = () => {
                   Healthy Ordering Guide
                 </Link>
                 <Link
-                  to="/guides/low-calories-options"
+                  href="/guides/low-calories-options"
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    location.pathname === "/guides/low-calories-options"
+                    pathname === "/guides/low-calories-options"
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
@@ -307,11 +307,11 @@ export const Navbar = () => {
                   Low Calories Options
                 </Link>
                 <Link
-                  to="/guides/high-proteins-meals"
+                  href="/guides/high-proteins-meals"
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    location.pathname === "/guides/high-proteins-meals"
+                    pathname === "/guides/high-proteins-meals"
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}

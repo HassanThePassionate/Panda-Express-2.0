@@ -1,8 +1,4 @@
-<<<<<<< HEAD:src/components/site-pages/Privacy.tsx
 import Link from "next/link";
-=======
-import { motion } from "framer-motion";
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Privacy.tsx
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -15,22 +11,12 @@ import {
   Mail,
   Calendar,
 } from "lucide-react";
-<<<<<<< HEAD:src/components/site-pages/Privacy.tsx
 
 const LAST_UPDATED = "April 29, 2026";
-=======
-import { useSEO } from "@/hooks/useSEO";
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Privacy.tsx
 
 const Privacy = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {useSEO({
-        title: "Privacy Policy | Panda Express Nutrition Calculator",
-        description:
-          "Read our privacy policy to understand how we collect, use, and protect your information while using our nutrition calculator.",
-        keywords: "privacy policy, data protection, user privacy",
-      })}
       <Navbar />
 
       <main className="flex-1">
@@ -68,7 +54,6 @@ const Privacy = () => {
         </div>
 
         <section className="container max-w-3xl mx-auto py-12 md:py-16 px-4 space-y-10 md:space-y-12">
-          {/* 1) Information We Collect */}
           <article
             className="rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft"
             aria-labelledby="collect-heading"
@@ -89,47 +74,12 @@ const Privacy = () => {
                 stored on your device by us or by third-party services we use
                 (for example, to remember preferences or measure traffic).
               </p>
-<<<<<<< HEAD:src/components/site-pages/Privacy.tsx
               <p>
                 <span className="font-semibold text-foreground">Analytics.</span>{" "}
                 We use analytics tools to collect aggregated, non-identifying
                 usage data—such as pages viewed, approximate region, device type,
                 and how you move through the calculator—so we can fix bugs and
                 improve performance.
-=======
-              <ul className="space-y-3 list-disc list-inside text-muted-foreground calculator-font mb-4">
-                <li>Improve website functionality</li>
-                <li>Provide accurate nutrition tools.</li>
-                <li>Respond to messages or support requests.</li>
-                <li>Analyze traffic and usage trends.</li>
-              </ul>
-              <div className="p-4 bg-primary/5 rounded-xl border border-primary/20">
-                <p className="text-sm text-foreground calculator-font">
-                  <strong>
-                    We never sell, rent, or share your personal information.
-                  </strong>
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Cookies */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <Cookie className="h-6 w-6 text-primary" />
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground calculator-font">
-                  Cookies
-                </h2>
-              </div>
-              <p className="text-muted-foreground mb-4 calculator-font leading-relaxed">
-                We may use cookies for the following reasons:
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Privacy.tsx
               </p>
               <p>
                 <span className="font-semibold text-foreground">Form data.</span>{" "}
@@ -145,12 +95,10 @@ const Privacy = () => {
             </div>
           </article>
 
-          {/* 2) How We Use Information */}
           <article
             className="rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft"
             aria-labelledby="use-heading"
           >
-<<<<<<< HEAD:src/components/site-pages/Privacy.tsx
             <div className="flex items-center gap-3 mb-5">
               <Shield className="h-6 w-6 text-primary shrink-0" aria-hidden />
               <h2
@@ -172,7 +120,6 @@ const Privacy = () => {
             </p>
           </article>
 
-          {/* 3) Third-Party Services */}
           <article
             className="rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft"
             aria-labelledby="third-party-heading"
@@ -216,24 +163,10 @@ const Privacy = () => {
                   Google&apos;s Advertising Policies
                 </a>
                 .
-=======
-            <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <ExternalLink className="h-6 w-6 text-primary" />
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground calculator-font">
-                  Third-Party Services
-                </h2>
-              </div>
-              <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                We may use third-party tools such as analytics services to
-                understand website usage. These services follow their own
-                privacy policies.
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Privacy.tsx
               </p>
             </div>
           </article>
 
-          {/* 4) Cookies Policy */}
           <article
             className="rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft"
             aria-labelledby="cookies-heading"
@@ -263,7 +196,6 @@ const Privacy = () => {
             </div>
           </article>
 
-          {/* 5) Google AdSense Disclosure (required wording) */}
           <article
             className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-6 md:p-8"
             aria-labelledby="adsense-heading"
@@ -306,7 +238,6 @@ const Privacy = () => {
             </p>
           </article>
 
-          {/* 6) Your Rights */}
           <article
             className="rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft"
             aria-labelledby="rights-heading"
@@ -341,7 +272,6 @@ const Privacy = () => {
             </p>
           </article>
 
-          {/* 7) Contact */}
           <article
             className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5 p-6 md:p-8"
             aria-labelledby="contact-heading"

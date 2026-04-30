@@ -7,7 +7,7 @@ import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Bowl Calories 2026 — Every Combo Calculated",
+    title: "Panda Express Bowl Calories 2026 Every Combo Calculated",
     description:
       "A Panda Express bowl ranges from 240 to 1,310 calories depending on your choices. The lowest calorie bowl is Super Greens + Broccoli Beef at 240 calories. Full bowl, plate, and bigger plate calorie guide. Updated 2026.",
     keywords:
@@ -35,7 +35,7 @@ const breadcrumbSchema = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express Bowl Calories 2026 — Every Combo Calculated",
+  name: "Panda Express Bowl Calories 2026 Every Combo Calculated",
   description:
     "Complete calorie guide for every Panda Express bowl, plate, and bigger plate combination. Includes lowest and highest calorie combos. Updated April 2026.",
   url: `${BASE_URL}/guides/panda-express-bowl-calories`,
@@ -58,7 +58,7 @@ const faqSchema = {
       name: "How many calories are in a Panda Express bowl?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A Panda Express bowl (1 side + 1 entree) ranges from 240 to 1,310 calories. The most popular bowl — Fried Rice with Orange Chicken — contains approximately 1,110 calories. The lowest calorie bowl is Super Greens with Broccoli Beef at 240 calories.",
+        text: "A Panda Express bowl (1 side + 1 entree) ranges from 240 to 1,310 calories. The most popular bowl Fried Rice with Orange Chicken contains approximately 1,110 calories. The lowest calorie bowl is Super Greens with Broccoli Beef at 240 calories.",
       },
     },
     {
@@ -169,7 +169,7 @@ export default function PandaExpressBowlCaloriesPage() {
           <div className="bg-primary/10 border-l-4 border-primary rounded-r-xl p-5">
             <p className="text-base font-medium leading-relaxed text-foreground">
               A <strong>Panda Express bowl (1 side + 1 entree) ranges from 240 to 1,310 calories</strong>. The most
-              popular bowl — Fried Rice + Orange Chicken — contains 1,110 calories. The lowest calorie bowl is Super
+              popular bowl Fried Rice + Orange Chicken contains 1,110 calories. The lowest calorie bowl is Super
               Greens + Broccoli Beef at 240 calories. A plate (2 entrees) adds 150–700 more calories on top of the bowl.
               Updated April 2026.
             </p>
@@ -178,7 +178,7 @@ export default function PandaExpressBowlCaloriesPage() {
 
         <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 calculator-font">
-            Panda Express meal sizes — calories at a glance
+            Panda Express meal sizes calories at a glance
           </h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {[

@@ -7,9 +7,9 @@ import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express vs Chipotle Nutrition 2026 — Which is Healthier?",
+    title: "Panda Express vs Chipotle Nutrition 2026 Which is Healthier?",
     description:
-      "Panda Express entrees average 350 calories vs Chipotle burrito bowls at 700-900 calories. Full side-by-side nutrition comparison of Panda Express vs Chipotle including calories, protein, sodium, and value. Updated 2026.",
+      "Panda Express entrees average 350 calories vs Chipotle burrito bowls at 700-900 calories. Full side by side nutrition comparison of Panda Express vs Chipotle including calories, protein, sodium, and value. Updated 2026.",
     keywords:
       "panda express vs chipotle, panda express or chipotle healthier, panda express chipotle calories, chipotle vs panda express nutrition 2026, fast food nutrition comparison, panda express chipotle protein",
     canonicalPath: "/guides/panda-express-vs-chipotle-nutrition",
@@ -35,9 +35,9 @@ const breadcrumbSchema = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express vs Chipotle Nutrition 2026 — Which is Healthier?",
+  name: "Panda Express vs Chipotle Nutrition 2026 Which is Healthier?",
   description:
-    "A complete side-by-side nutrition comparison of Panda Express and Chipotle, covering calories, protein, sodium, carbs, cost, and diet compatibility.",
+    "A complete side by side nutrition comparison of Panda Express and Chipotle, covering calories, protein, sodium, carbs, cost, and diet compatibility.",
   url: `${BASE_URL}/guides/panda-express-vs-chipotle-nutrition`,
   dateModified: new Date().toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
@@ -63,7 +63,7 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Which has more calories — Panda Express or Chipotle?",
+      name: "Which has more calories Panda Express or Chipotle?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "A full Chipotle burrito bowl averages 700-1,100 calories, while a Panda Express bowl averages 500-1,100 calories. Per item, Panda Express entrees (150-490 cal each) are lower than Chipotle's full meal. However, both restaurants can reach similar calorie totals for a complete meal.",
@@ -71,7 +71,7 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Which has more protein — Panda Express or Chipotle?",
+      name: "Which has more protein Panda Express or Chipotle?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Chipotle typically has more protein per meal. A Chipotle chicken bowl provides 40-55g of protein, while a Panda Express bowl with Grilled Teriyaki Chicken provides 36-43g of protein. Both are excellent protein sources, but Chipotle's larger portion sizes result in higher overall protein content.",
@@ -82,12 +82,12 @@ const faqSchema = {
       name: "Is Panda Express or Chipotle better for weight loss?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "For weight loss, Panda Express can be better because individual entrees are lower in calories, making portion control easier. A Panda Express bowl with low-calorie items can be as low as 240 calories. A Chipotle bowl rarely falls below 500-600 calories even with careful choices. However, Chipotle's higher fiber content may help you feel fuller longer.",
+        text: "For weight loss, Panda Express can be better because individual entrees are lower in calories, making portion control easier. A Panda Express bowl with low calorie items can be as low as 240 calories. A Chipotle bowl rarely falls below 500-600 calories even with careful choices. However, Chipotle's higher fiber content may help you feel fuller longer.",
       },
     },
     {
       "@type": "Question",
-      name: "Which is cheaper — Panda Express or Chipotle?",
+      name: "Which is cheaper Panda Express or Chipotle?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Panda Express is generally cheaper than Chipotle. A Panda Express plate (2 entrees + 1 side) costs approximately $10-$13, while a Chipotle burrito bowl costs approximately $10-$14. Panda Express also offers larger portions through bigger plate options, making it better value per calorie.",
@@ -98,12 +98,12 @@ const faqSchema = {
       name: "Is Panda Express or Chipotle better for keto?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Chipotle is generally better for keto than Panda Express. Chipotle offers a keto bowl with salad base, meat, cheese, guacamole, and salsa for under 15g carbs. At Panda Express, the most keto-friendly meal is Grilled Teriyaki Chicken with Super Greens for 19g carbs. Both can work for keto with careful selection.",
+        text: "Chipotle is generally better for keto than Panda Express. Chipotle offers a keto bowl with salad base, meat, cheese, guacamole, and salsa for under 15g carbs. At Panda Express, the most keto friendly meal is Grilled Teriyaki Chicken with Super Greens for 19g carbs. Both can work for keto with careful selection.",
       },
     },
     {
       "@type": "Question",
-      name: "Which has less sodium — Panda Express or Chipotle?",
+      name: "Which has less sodium Panda Express or Chipotle?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Chipotle generally has less sodium than Panda Express. Panda Express entrees range from 490-1,470mg sodium per serving, while Chipotle bowls typically contain 500-1,100mg for the whole meal. If sodium is a concern, Chipotle is the healthier choice, or choose low-sodium Panda Express options like String Bean Chicken (490mg).",
@@ -211,9 +211,9 @@ export default function PandaExpressVsChipotlePage() {
         <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
           <div className="bg-primary/10 border-l-4 border-primary rounded-r-xl p-5">
             <p className="text-base font-medium leading-relaxed text-foreground">
-              <strong>For calorie control: Panda Express wins — </strong>
+              <strong>For calorie control: Panda Express wins</strong>
               individual entrees start at 150 calories, and a full bowl can be as low as 240 calories.{" "}
-              <strong>For ingredient quality and sodium: Chipotle wins — </strong>
+              <strong>For ingredient quality and sodium: Chipotle wins</strong>
               fresher ingredients, more fiber, and significantly less sodium per meal. The better choice depends on your
               specific diet goals. Updated April 2026.
             </p>

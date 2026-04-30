@@ -7,9 +7,9 @@ import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Highest Protein Panda Express Meals 2026 — Best Protein Options",
+    title: "Highest Protein Panda Express Meals 2026 Best Protein Options",
     description:
-      "The highest protein Panda Express entree is Grilled Teriyaki Chicken with 36g protein at 275 calories. Complete ranked list of every high-protein Panda Express meal, entree, and combo. Updated 2026.",
+      "The highest protein Panda Express entree is Grilled Teriyaki Chicken with 36g protein at 275 calories. Complete ranked list of every high protein Panda Express meal, entree, and combo. Updated 2026.",
     keywords:
       "panda express high protein, panda express protein content, panda express gym food, panda express muscle building, highest protein panda express, panda express macros protein 2026",
     canonicalPath: "/guides/panda-express-high-protein-meals",
@@ -36,7 +36,7 @@ const faqSchema = {
       name: "What is the highest protein item at Panda Express?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The highest protein entree at Panda Express is Grilled Teriyaki Chicken with 36g of protein per serving at only 275 calories. It has the best protein-to-calorie ratio on the entire Panda Express menu.",
+        text: "The highest protein entree at Panda Express is Grilled Teriyaki Chicken with 36g of protein per serving at only 275 calories. It has the best protein to calorie ratio on the entire Panda Express menu.",
       },
     },
     {
@@ -60,7 +60,7 @@ const faqSchema = {
       name: "What is the best Panda Express meal for muscle building?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The best Panda Express meal for muscle building is Grilled Teriyaki Chicken (36g protein, 275 cal) paired with Steamed White Rice (7g protein, 380 cal) for a total of 43g protein and 655 calories an excellent post workout muscle-building meal.",
+        text: "The best Panda Express meal for muscle building is Grilled Teriyaki Chicken (36g protein, 275 cal) paired with Steamed White Rice (7g protein, 380 cal) for a total of 43g protein and 655 calories an excellent post workout muscle building meal.",
       },
     },
     {
@@ -113,7 +113,7 @@ export default function HighProteinPandaExpressPage() {
         title="Highest Protein Panda Express Meals (2026 Complete Guide)"
         subtitle="Protein ranked entrees, efficiency ratios, and combo builds for training and muscle goals."
         heroImageSrc="/panda-express-high-protein-meals-2026-guide.png"
-        heroImageAlt="High-protein grilled meal with vegetables — Panda Express protein guide"
+        heroImageAlt="High-protein grilled meal with vegetables Panda Express protein guide"
       >
         <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
           <div className="bg-primary/10 border-l-4 border-primary rounded-r-xl p-5">

@@ -7,7 +7,7 @@ import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Healthiest Panda Express Options 2026 — Nutritionist Approved Picks",
+    title: "Healthiest Panda Express Options 2026 Nutritionist Approved Picks",
     description:
       "The healthiest Panda Express options are String Bean Chicken Breast (190 cal, 14g protein), Broccoli Beef (150 cal), and Grilled Teriyaki Chicken (275 cal, 36g protein). Complete healthy eating guide for Panda Express. Updated 2026.",
     keywords:
@@ -37,7 +37,7 @@ const webPageSchema = {
   "@type": "WebPage",
   name: "Healthiest Panda Express Options 2026",
   description:
-    "Complete guide to the healthiest Panda Express menu items including low-calorie entrees, low-sodium options, and best meal combinations for weight loss and clean eating.",
+    "Complete guide to the healthiest Panda Express menu items including low calorie entrees, low sodium options, and best meal combinations for weight loss and clean eating.",
   url: `${BASE_URL}/guides/panda-express-healthy-options`,
   dateModified: new Date().toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
@@ -82,7 +82,7 @@ const faqSchema = {
       name: "Can you eat Panda Express and lose weight?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, you can eat Panda Express and lose weight by choosing low-calorie options. A bowl of Broccoli Beef (150 cal) with Super Greens (90 cal) is only 240 calories — significantly less than the typical 900-1,100 calorie bowl most people order. Avoid fried rice, chow mein, and battered entrees.",
+        text: "Yes, you can eat Panda Express and lose weight by choosing low-calorie options. A bowl of Broccoli Beef (150 cal) with Super Greens (90 cal) is only 240 calories significantly less than the typical 900-1,100 calorie bowl most people order. Avoid fried rice, chow mein, and battered entrees.",
       },
     },
     {
@@ -90,7 +90,7 @@ const faqSchema = {
       name: "What should I avoid at Panda Express for health?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "For healthier choices, avoid these high-calorie, high-sodium Panda Express items: Beijing Beef (690 cal, 1,470mg sodium), Honey Walnut Shrimp (510 cal), Fried Rice (620 cal), and Chow Mein (510 cal). Also avoid adding extra sauces, which significantly increase sugar and sodium content.",
+        text: "For healthier choices, avoid these high-calorie, high sodium Panda Express items: Beijing Beef (690 cal, 1,470mg sodium), Honey Walnut Shrimp (510 cal), Fried Rice (620 cal), and Chow Mein (510 cal). Also avoid adding extra sauces, which significantly increase sugar and sodium content.",
       },
     },
     {
@@ -98,7 +98,7 @@ const faqSchema = {
       name: "Is Panda Express healthier than McDonald's?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Panda Express can be healthier than McDonald's depending on your choices. Panda Express offers more vegetable-based entrees and fresher ingredients. However, sodium levels at Panda Express are often higher. Choosing grilled options like Teriyaki Chicken at Panda Express vs fried options at McDonald's makes Panda Express the healthier choice.",
+        text: "Panda Express can be healthier than McDonald's depending on your choices. Panda Express offers more vegetable based entrees and fresher ingredients. However, sodium levels at Panda Express are often higher. Choosing grilled options like Teriyaki Chicken at Panda Express vs fried options at McDonald's makes Panda Express the healthier choice.",
       },
     },
     {
@@ -114,7 +114,7 @@ const faqSchema = {
       name: "How much sodium is too much at Panda Express?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The FDA recommends less than 2,300mg of sodium per day. A typical Panda Express plate with Orange Chicken and Fried Rice can contain over 1,500mg of sodium — more than 65% of your daily limit in a single meal. To stay within healthy sodium limits at Panda Express, choose low-sodium entrees and sides.",
+        text: "The FDA recommends less than 2,300mg of sodium per day. A typical Panda Express plate with Orange Chicken and Fried Rice can contain over 1,500mg of sodium more than 65% of your daily limit in a single meal. To stay within healthy sodium limits at Panda Express, choose low-sodium entrees and sides.",
       },
     },
   ],
@@ -150,10 +150,10 @@ export default function PandaExpressHealthyOptionsPage() {
       <GuidePageShell
         variant="healthy"
         heroBadgeLabel="Healthy eating guide"
-        title="Healthiest Panda Express Options 2026 — Complete Nutrition Guide"
+        title="Healthiest Panda Express Options 2026 Complete Nutrition Guide"
         subtitle="Health scores, sodium-smart sides, meal combos, and FAQs for clean plates at Panda Express."
         heroImageSrc="/panda-express-healthy-options-2026-guide.png"
-        heroImageAlt="Panda Express healthy options 2026 — infographic with Super Greens, grilled chicken, and lighter bowls"
+        heroImageAlt="Panda Express healthy options 2026 infographic with Super Greens, grilled chicken, and lighter bowls"
       >
         <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8">
           <div className="bg-primary/10 border-l-4 border-primary rounded-r-xl p-5">
@@ -161,7 +161,7 @@ export default function PandaExpressHealthyOptionsPage() {
               The healthiest Panda Express entrees are{" "}
               <strong>String Bean Chicken Breast (190 cal, 14g protein, lowest sodium)</strong>,{" "}
               <strong>Broccoli Beef (150 cal, highest fiber)</strong>, and{" "}
-              <strong>Grilled Teriyaki Chicken (275 cal, 36g protein — not fried)</strong>. Pair with Super Greens (90
+              <strong>Grilled Teriyaki Chicken (275 cal, 36g protein not fried)</strong>. Pair with Super Greens (90
               cal) for the healthiest possible meal at Panda Express. Avoid Beijing Beef (690 cal, 1,470mg sodium) and
               Fried Rice (620 cal). Updated April 2026.
             </p>

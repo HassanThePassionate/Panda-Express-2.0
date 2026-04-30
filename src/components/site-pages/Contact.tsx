@@ -1,4 +1,3 @@
-<<<<<<< HEAD:src/components/site-pages/Contact.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,20 +5,11 @@ import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Mail, MessageSquare, Send, Clock } from "lucide-react";
-=======
-import { motion } from "framer-motion";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { Mail, MessageSquare, Send, MapPin, Phone, Clock } from "lucide-react";
-import { useEffect } from "react";
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Contact.tsx
 import { useForm, ValidationError } from "@formspree/react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-<<<<<<< HEAD:src/components/site-pages/Contact.tsx
 import {
   Select,
   SelectContent,
@@ -35,12 +25,8 @@ const SUBJECT_OPTIONS = [
   "Partnership",
   "Bug Report",
 ] as const;
-=======
-import { useSEO } from "@/hooks/useSEO";
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Contact.tsx
 
 const Contact = () => {
-  const navigate = useNavigate();
   const [state, handleSubmit] = useForm("xojjavng");
   const router = useRouter();
   const [showSuccess, setShowSuccess] = useState(false);
@@ -55,19 +41,8 @@ const Contact = () => {
     return () => window.clearTimeout(t);
   }, [state.succeeded, router]);
 
-  useEffect(() => {
-    if (state.succeeded) {
-      navigate("/thank-you");
-    }
-  }, [state.succeeded, navigate]);
-
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {useSEO({
-        title: "Contact Us | Panda Express Nutrition Calculator",
-        description: "Have questions or feedback? Contact the Panda Express Nutrition Calculator team for support, suggestions, or inquiries.",
-        keywords: "contact panda express calculator, nutrition calculator support, feedback form",
-      })}
       <Navbar />
 
       <main className="flex-1">
@@ -91,7 +66,7 @@ const Contact = () => {
           <div
             className={cn(
               "bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-6 lg:p-8 relative",
-              showSuccess && "pointer-events-none opacity-60"
+              showSuccess && "pointer-events-none opacity-60",
             )}
           >
             {showSuccess && (
@@ -110,7 +85,6 @@ const Contact = () => {
               </div>
             )}
 
-<<<<<<< HEAD:src/components/site-pages/Contact.tsx
             <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6">
               <Send className="h-5 w-5 md:h-6 md:w-6 text-primary shrink-0" aria-hidden />
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground calculator-font">
@@ -140,29 +114,6 @@ const Contact = () => {
                   className="text-xs md:text-sm text-destructive mt-1 calculator-font"
                 />
               </div>
-=======
-                <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-                  <div>
-                    <Label htmlFor="name" className="text-sm md:text-base calculator-font">
-                      Name
-                    </Label>
-                    <Input
-                      id="name"
-                      type="text"
-                      name="name"
-                      required
-                      placeholder="Your name"
-                      className="mt-1.5 md:mt-2 h-10 md:h-11 text-sm md:text-base calculator-font"
-                      disabled={state.submitting}
-                    />
-                    <ValidationError
-                      prefix="Name"
-                      field="name"
-                      errors={state.errors}
-                      className="text-xs md:text-sm text-destructive mt-1 calculator-font"
-                    />
-                  </div>
->>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/Contact.tsx
 
               <div>
                 <Label htmlFor="email" className="text-sm md:text-base calculator-font">
@@ -200,7 +151,7 @@ const Contact = () => {
                     id="subject"
                     className={cn(
                       "mt-1.5 md:mt-2 h-10 md:h-11 w-full text-sm md:text-base calculator-font",
-                      "ring-offset-background focus:ring-offset-2"
+                      "ring-offset-background focus:ring-offset-2",
                     )}
                     aria-required="true"
                   >
