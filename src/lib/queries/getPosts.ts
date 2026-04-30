@@ -10,6 +10,8 @@ export const getPosts = async (): Promise<Post[]> => {
     slug,
     _createdAt,
     _updatedAt,
+    "publishedAt": coalesce(publishedAt, _createdAt),
+    _updatedAt,
     "author": author->name,
     "mainImage": {
       "asset": mainImage.asset->{

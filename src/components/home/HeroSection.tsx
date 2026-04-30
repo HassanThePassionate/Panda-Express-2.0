@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Check,
   Flame,
   Leaf,
   Shield,
@@ -52,15 +53,55 @@ export const HeroSection = () => {
               Panda Express{" "}
               <span className="relative inline-block">
                 <span className="relative z-10">Nutrition</span>
-                <div className="absolute -bottom-1 left-0 right-0 h-3 bg-gradient-to-r from-accent via-accent/80 to-accent rounded-full origin-left shadow-lg" />
-                <div className="absolute -bottom-3 left-0 right-0 h-3 bg-accent/40 rounded-full" />
               </span>{" "}
-              <span>Calculator</span>
+              <span>Calculator <span className="text-accent">2026</span></span>
             </h1>
 
-            <p className="text-[17px] text-pretty text-primary-foreground/90 mb-8 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
+            <p className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
               The Panda Express Nutrition Calculator helps you quickly check the calories, protein, fat, and sodium in your meal, including Panda Plate calories. Choose your menu items to see your nutrition totals right away. This easy tool can guide you to healthier choices before you order.
             </p>
+
+            <div
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 sm:gap-x-3 gap-y-2 text-sm sm:text-[15px] font-semibold text-primary-foreground/95 calculator-font mb-8 max-w-xl mx-auto lg:mx-0"
+              aria-label="Free to use, no sign-up required, official nutrition data"
+            >
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <Check
+                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-accent shrink-0"
+                  strokeWidth={2.5}
+                  aria-hidden
+                />
+                Free
+              </span>
+              <span
+                className="text-primary-foreground/35 select-none px-0.5"
+                aria-hidden
+              >
+                ·
+              </span>
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <Check
+                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-accent shrink-0"
+                  strokeWidth={2.5}
+                  aria-hidden
+                />
+                No Sign-Up
+              </span>
+              <span
+                className="text-primary-foreground/35 select-none px-0.5"
+                aria-hidden
+              >
+                ·
+              </span>
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <Check
+                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-accent shrink-0"
+                  strokeWidth={2.5}
+                  aria-hidden
+                />
+                Official Data
+              </span>
+            </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button

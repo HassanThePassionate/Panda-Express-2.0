@@ -156,7 +156,7 @@ export const Navbar = () => {
                   <ChevronDown className="h-4 w-4" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuContent align="end" className="w-64 sm:w-72">
                 <DropdownMenuItem asChild>
                   <Link to="/guides" className="cursor-pointer font-semibold">
                     View All Guides
@@ -176,6 +176,36 @@ export const Navbar = () => {
                 <DropdownMenuItem asChild>
                   <Link to="/guides/high-proteins-meals" className="cursor-pointer">
                     High Proteins Meals
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/guides/panda-express-healthy-options" className="cursor-pointer">
+                    Healthiest Panda Express Options
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/guides/panda-express-bowl-calories" className="cursor-pointer">
+                    Panda Express Bowl Calories
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/guides/panda-express-vs-chipotle-nutrition" className="cursor-pointer">
+                    Panda Express vs Chipotle Nutrition
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/guides/panda-express-keto-options" className="cursor-pointer">
+                    Panda Express Keto Options
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/guides/panda-express-high-protein-meals" className="cursor-pointer">
+                    Highest Protein Panda Express Meals
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/guides/lowest-calorie-panda-express-items" className="cursor-pointer">
+                    Lowest Calorie Panda Express Items
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -287,6 +317,78 @@ export const Navbar = () => {
                   )}
                 >
                   High Proteins Meals
+                </Link>
+                <Link
+                  href="/guides/panda-express-healthy-options"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    pathname === "/guides/panda-express-healthy-options"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Healthiest Panda Express Options
+                </Link>
+                <Link
+                  href="/guides/panda-express-bowl-calories"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    pathname === "/guides/panda-express-bowl-calories"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Panda Express Bowl Calories
+                </Link>
+                <Link
+                  href="/guides/panda-express-vs-chipotle-nutrition"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    pathname === "/guides/panda-express-vs-chipotle-nutrition"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Panda Express vs Chipotle Nutrition
+                </Link>
+                <Link
+                  href="/guides/panda-express-keto-options"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    pathname === "/guides/panda-express-keto-options"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Panda Express Keto Options
+                </Link>
+                <Link
+                  href="/guides/panda-express-high-protein-meals"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    pathname === "/guides/panda-express-high-protein-meals"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Highest Protein Panda Express Meals
+                </Link>
+                <Link
+                  href="/guides/lowest-calorie-panda-express-items"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
+                    pathname === "/guides/lowest-calorie-panda-express-items"
+                      ? "bg-primary-foreground/20 text-primary-foreground"
+                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  )}
+                >
+                  Lowest Calorie Panda Express Items
                 </Link>
               </div>
             </nav>

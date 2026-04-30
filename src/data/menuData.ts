@@ -107,6 +107,48 @@ export const allergens: Allergen[] = [
   "Shellfish",
 ];
 
+/** Entrée categories used for protein ranking (excludes sides-only SKUs). */
+const PROTEIN_RANKING_ENTREE_CATEGORIES = new Set<Category>([
+  "Chicken",
+  "Chicken Breast",
+  "Beef",
+  "Seafood",
+  "Specialty",
+  "Vegetables",
+]);
+
+/**
+ * All standard entrées from menu data, highest protein first.
+ * Cub Meal line items are excluded so the list matches typical plate/bowl portions.
+ */
+export const entreesRankedByProteinDesc: MenuItem[] = [...menuItems]
+  .filter(
+    (m) =>
+      PROTEIN_RANKING_ENTREE_CATEGORIES.has(m.category) &&
+      !m.name.includes("Cub Meal")
+  )
+  .sort((a, b) => b.protein - a.protein);
+
+/** Every menu line item under 300 kcal per published serving, lowest calories first. */
+export const itemsUnder300CaloriesAsc: MenuItem[] = [...menuItems]
+  .filter((m) => m.calories < 300)
+  .sort((a, b) => a.calories - b.calories || a.name.localeCompare(b.name));
+
+/** Standard entrées under 300 kcal (no Cub Meal SKUs), lowest first—handy for callouts. */
+export const lowestCalorieEntreesUnder300Asc: MenuItem[] = [...menuItems]
+  .filter(
+    (m) =>
+      PROTEIN_RANKING_ENTREE_CATEGORIES.has(m.category) &&
+      !m.name.includes("Cub Meal") &&
+      m.calories < 300
+  )
+  .sort((a, b) => a.calories - b.calories || a.name.localeCompare(b.name));
+
+/** Resolve a menu row by stable `id` (used by `/item/[id]`). */
+export function getItemById(id: string): MenuItem | undefined {
+  return menuItems.find((m) => m.id === id);
+}
+
 export const getCategoryColor = (category: Category): string => {
   const colors: Record<Category, string> = {
     "All": "bg-primary text-primary-foreground",

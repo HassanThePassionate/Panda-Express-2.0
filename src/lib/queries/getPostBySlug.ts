@@ -9,6 +9,8 @@ export const getPostBySlug = async (slug: string): Promise<Post | null> => {
     shortDescription,
     slug,
     _createdAt,
+    _updatedAt,
+    "publishedAt": coalesce(publishedAt, _createdAt),
     "author": author->name,
     "mainImage": {
       "asset": mainImage.asset->{

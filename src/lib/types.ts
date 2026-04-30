@@ -34,6 +34,9 @@ export interface Post {
   shortDescription?: string;
   slug: Slug;
   _createdAt: string;
+  /** Prefer display / schema when set in Sanity; falls back to _createdAt in queries. */
+  publishedAt?: string;
+  _updatedAt?: string;
   author?: string;
   mainImage?: SanityImage;
   categories?: Category[];

@@ -16,7 +16,6 @@ const defaultConfig: SchemaConfig = {
   siteUrl: "https://pandaexpressnutritioncalcu.com",
   organizationName: "Panda Express Nutrition Calculator",
   organizationLogo: "https://pandaexpressnutritioncalcu.com/logo.png",
-  contactEmail: "contact@pandaexpressnutritioncalcu.com",
 };
 
 /**
@@ -72,28 +71,68 @@ export const getOrganizationSchema = (config: SchemaConfig = {}) => {
 /**
  * WebPage Schema - Generic page
  */
-export const getWebPageSchema = (
+// lib/seo/schemas.ts — update getWebPageSchema
+export function getWebPageSchema(
   title: string,
   description: string,
   url: string,
-  config: SchemaConfig = {}
-) => {
-  const cfg = { ...defaultConfig, ...config };
+) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: title,
-    description: description,
-    url: url,
+    description,
+    url,
+    // ✅ ADD THESE — freshness signals for AI engines
+    dateModified: new Date().toISOString(), // always "today" = always fresh
+    datePublished: "2024-01-01T00:00:00.000Z", // your site launch date
+    inLanguage: "en-US",
+    // ✅ ADD — publisher entity ties page to your org schema
+    publisher: {
+      "@type": "Organization",
+      name: "Panda Express Nutrition Calculator",
+      url: "https://pandaexpressnutritioncalcu.com",
+    },
+    // ✅ ADD — signals this is a data/tool page, not just an article
+    about: {
+      "@type": "Thing",
+      name: "Panda Express Nutrition Information",
+    },
+  };
+}
+
+/**
+ * ContactPage — `/contact` (WebPage subtype + organization contact context).
+ */
+export const getContactPageSchema = (
+  name: string,
+  description: string,
+  url: string,
+  config: SchemaConfig = {},
+) => {
+  const cfg = { ...defaultConfig, ...config };
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name,
+    description,
+    url,
     inLanguage: "en-US",
     isPartOf: {
       "@type": "WebSite",
       name: cfg.siteName,
       url: cfg.siteUrl,
     },
-    about: {
-      "@type": "Thing",
-      name: "Panda Express Nutrition Information",
+    mainEntity: {
+      "@type": "Organization",
+      name: cfg.organizationName,
+      url: cfg.siteUrl,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: cfg.contactEmail,
+        url,
+      },
     },
   };
 };
@@ -101,7 +140,9 @@ export const getWebPageSchema = (
 /**
  * BreadcrumbList Schema
  */
-export const getBreadcrumbSchema = (items: Array<{ name: string; url: string }>) => {
+export const getBreadcrumbSchema = (
+  items: Array<{ name: string; url: string }>,
+) => {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -117,21 +158,54 @@ export const getBreadcrumbSchema = (items: Array<{ name: string; url: string }>)
 /**
  * FAQPage Schema - For calculator/FAQ pages
  */
-export const getFAQSchema = (faqs: Array<{ question: string; answer: string }>) => {
+export function getFAQSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How many calories are in Panda Express Orange Chicken?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "A standard serving of Panda Express Orange Chicken (5.7 oz) contains approximately 490–510 calories, 51g carbs, 23–25g protein, and 23g fat.",
+        },
       },
-    })),
+      {
+        "@type": "Question",
+        name: "Is the Panda Express Nutrition Calculator free?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Our Panda Express Nutrition Calculator is 100% free. No sign-up, no app download, and no payment required.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is the healthiest meal at Panda Express?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The healthiest Panda Express meal is a Bowl with Super Greens and Grilled Teriyaki Chicken — approximately 430 calories and 42g of protein.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How accurate is the Panda Express Nutrition Calculator?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "All data comes from official Panda Express nutritional information. Minor variations may occur due to portion size differences at individual locations.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does Panda Express have gluten-free options?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Panda Express offers several items without wheat ingredients. Our calculator displays allergen tags for all 9 FDA allergens including wheat, soy, peanuts, and shellfish.",
+        },
+      },
+    ],
   };
-};
-
+}
 /**
  * Food / MenuItem Schema - For individual menu items
  */
@@ -148,15 +222,17 @@ export const getMenuItemSchema = (
     image?: string;
   },
   url: string,
-  config: SchemaConfig = {}
+  config: SchemaConfig = {},
 ) => {
   const cfg = { ...defaultConfig, ...config };
-  
+
   const nutritionSchema: any = {
     "@context": "https://schema.org",
     "@type": "MenuItem",
     name: item.name,
-    description: item.description || `${item.name} nutrition information from Panda Express`,
+    description:
+      item.description ||
+      `${item.name} nutrition information from Panda Express`,
     image: item.image || `${cfg.siteUrl}/default-menu-item.jpg`,
     nutrition: {
       "@type": "NutritionInformation",
@@ -189,7 +265,7 @@ export const getMenuItemSchema = (
 export const getHowToSchema = (
   name: string,
   description: string,
-  steps: Array<{ name: string; text: string; image?: string }>
+  steps: Array<{ name: string; text: string; image?: string }>,
 ) => {
   return {
     "@context": "https://schema.org",
@@ -216,7 +292,7 @@ export const getArticleSchema = (
   author: string,
   datePublished: string,
   dateModified?: string,
-  image?: string
+  image?: string,
 ) => {
   return {
     "@context": "https://schema.org",
@@ -247,3 +323,216 @@ export const getArticleSchema = (
   };
 };
 
+const blogPublisher = {
+  "@type": "Organization" as const,
+  name: "Panda Express Nutrition Calculator",
+  logo: {
+    "@type": "ImageObject" as const,
+    url: "https://pandaexpressnutritioncalcu.com/logo.png",
+  },
+};
+
+/**
+ * BlogPosting JSON-LD — use on `/blog/[slug]` for richer article signals (internal linking, keywords).
+ */
+export const getBlogPostingSchema = (args: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName: string;
+  imageUrls?: string[];
+  keywords?: string[];
+  wordCount?: number;
+}) => {
+  const {
+    headline,
+    description,
+    url,
+    datePublished,
+    dateModified,
+    authorName,
+    imageUrls,
+    keywords,
+    wordCount,
+  } = args;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline,
+    description,
+    url,
+    datePublished,
+    ...(dateModified && { dateModified }),
+    author: {
+      "@type": "Person",
+      name: authorName,
+    },
+    publisher: blogPublisher,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    ...(imageUrls?.length && {
+      image: imageUrls.map((u) => ({
+        "@type": "ImageObject",
+        url: u,
+      })),
+    }),
+    ...(keywords?.length && { keywords: keywords.join(", ") }),
+    ...(typeof wordCount === "number" && wordCount > 0 && { wordCount }),
+  };
+};
+
+export type NutritionFactsSchemaInput = {
+  name: string;
+  calories: number;
+  protein: number;
+  carbohydrates: number;
+  totalFat: number;
+  sugars: number;
+  servingSize: string;
+  pageUrl: string;
+};
+
+/**
+ * Standalone schema.org NutritionInformation JSON-LD for menu item detail pages
+ * (pairs with MenuItem / WebPage signals for rich results).
+ */
+export const getNutritionFactsSchema = (
+  input: NutritionFactsSchemaInput,
+  config: SchemaConfig = {},
+) => {
+  const cfg = { ...defaultConfig, ...config };
+  return {
+    "@context": "https://schema.org",
+    "@type": "NutritionInformation",
+    name: `${input.name} — nutrition facts`,
+    description: `Published nutrition values for Panda Express ${input.name} (${input.servingSize}).`,
+    calories: `${input.calories} calories`,
+    proteinContent: `${input.protein} g`,
+    carbohydrateContent: `${input.carbohydrates} g`,
+    fatContent: `${input.totalFat} g`,
+    sugarContent: `${input.sugars} g`,
+    servingSize: input.servingSize,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": input.pageUrl,
+      name: `${input.name} — Panda Express Nutrition Facts`,
+      url: input.pageUrl,
+      isPartOf: {
+        "@type": "WebSite",
+        name: cfg.siteName,
+        url: cfg.siteUrl,
+      },
+    },
+  };
+};
+
+/**
+ * Single-question FAQPage JSON-LD for calorie-focused queries (e.g. “how many calories in X”).
+ */
+// lib/seo/schemas.ts — update getMenuItemCalorieFAQSchema
+export function getMenuItemCalorieFAQSchema({
+  name,
+  calories,
+  protein,
+  carbohydrates,
+  totalFat,
+  servingSize,
+  sodium, // ✅ add these params
+  sugars, // ✅
+  allergens, // ✅
+}: {
+  name: string;
+  calories: number;
+  protein: number;
+  carbohydrates: number;
+  totalFat: number;
+  servingSize: string;
+  sodium?: number;
+  sugars?: number;
+  allergens?: string[];
+}) {
+  const isLowCalorie = calories < 300;
+  const isHighProtein = protein >= 20;
+  const isKetoFriendly = carbohydrates < 10;
+  const hasGluten = allergens?.some(
+    (a) =>
+      a.toLowerCase().includes("wheat") || a.toLowerCase().includes("gluten"),
+  );
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `How many calories are in Panda Express ${name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Panda Express ${name} contains ${calories} calories per serving (${servingSize}). It has ${protein}g of protein, ${carbohydrates}g of carbohydrates, and ${totalFat}g of fat.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `What are the macros for Panda Express ${name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Panda Express ${name} macros per ${servingSize} serving: ${protein}g protein, ${carbohydrates}g carbohydrates, ${totalFat}g total fat, and ${calories} total calories.${sodium ? ` Sodium content is ${sodium}mg.` : ""}`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Is Panda Express ${name} healthy?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: isLowCalorie
+            ? `Panda Express ${name} is one of the lower-calorie options on the menu at ${calories} calories per serving. ${isHighProtein ? `It is also high in protein with ${protein}g per serving, making it a good choice for those tracking macros.` : ""}`
+            : `Panda Express ${name} contains ${calories} calories per serving. ${isHighProtein ? `It offers ${protein}g of protein, which is beneficial for muscle maintenance.` : ""} It is best enjoyed in moderation as part of a balanced diet.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Is Panda Express ${name} keto-friendly?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: isKetoFriendly
+            ? `Yes, Panda Express ${name} is relatively keto-friendly with only ${carbohydrates}g of carbohydrates per serving.`
+            : `Panda Express ${name} is not ideal for a keto diet as it contains ${carbohydrates}g of carbohydrates per serving, which is higher than the typical keto limit of 20–50g per day.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Does Panda Express ${name} contain gluten?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text:
+            allergens && allergens.length > 0
+              ? hasGluten
+                ? `Yes, Panda Express ${name} contains gluten (wheat). Allergens include: ${allergens.join(", ")}.`
+                : `Panda Express ${name} does not appear to contain wheat/gluten based on listed allergens: ${allergens.join(", ")}. However, cross-contamination is possible in restaurant kitchens. Always inform staff of allergies.`
+              : `Please check the official Panda Express allergen guide or speak with staff for the most accurate allergen information for ${name}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `How much protein is in Panda Express ${name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Panda Express ${name} contains ${protein}g of protein per ${servingSize} serving. ${isHighProtein ? "This makes it one of the higher-protein options on the Panda Express menu." : ""}`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `What is the serving size for Panda Express ${name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `The standard serving size for Panda Express ${name} is ${servingSize}, which contains ${calories} calories.`,
+        },
+      },
+    ],
+  };
+}

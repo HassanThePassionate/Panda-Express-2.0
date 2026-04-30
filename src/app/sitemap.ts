@@ -1,3 +1,10 @@
+<<<<<<< HEAD
+import type { MetadataRoute } from "next";
+import { generateFullSitemap } from "@/lib/seo/sitemap";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return generateFullSitemap();
+=======
 import { items } from "@/data/menu-data";
 import { getPosts } from "@/lib/queries/getPosts";
 
@@ -109,5 +116,6 @@ export default async function sitemap(): Promise<SitemapUrl[]> {
 
   // Convert back to array and sort by priority (highest first)
   return Array.from(uniqueUrls.values()).sort((a, b) => (b.priority || 0) - (a.priority || 0));
+>>>>>>> e837f73e4658d43e0ac642248ea23375e8724817
 }
 

@@ -1,0 +1,36 @@
+import { Calculator } from "lucide-react";
+
+type Props = {
+  children: React.ReactNode;
+};
+
+/**
+ * Server-rendered shell for #calculator: anchor target + headings/copy for crawlers.
+ * Interactive UI is passed as `children` (client component).
+ */
+export function HomeCalculatorSection({ children }: Props) {
+  return (
+    <section
+      id="calculator"
+      className="py-8 md:py-16 bg-gradient-to-br from-background via-muted/30 to-background scroll-mt-20 pb-20 md:pb-16"
+    >
+      <div className="container px-3 md:px-4 lg:px-6">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4 calculator-font">
+            <Calculator className="h-4 w-4" aria-hidden />
+            Nutrition Calculator
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3 calculator-font">
+            Build Your Meal & Calculate Calories
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto calculator-font">
+            Build your own meal by choosing your favorite ingredients and
+            instantly calculating the total calories. Stay on track with your
+            diet in a simple and fun way.
+          </p>
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}

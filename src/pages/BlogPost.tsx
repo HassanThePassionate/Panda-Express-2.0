@@ -1,3 +1,27 @@
+<<<<<<< HEAD:src/components/blog/BlogPostClient.tsx
+"use client";
+
+import { useCallback, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Link2, Check, Facebook } from "lucide-react";
+
+type BlogPostClientProps = {
+  /** Full URL for sharing and copy */
+  shareUrl: string;
+  shareTitle: string;
+};
+
+export default function BlogPostClient({ shareUrl, shareTitle }: BlogPostClientProps) {
+  const [copied, setCopied] = useState(false);
+
+  const onCopy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+=======
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -304,9 +328,59 @@ const BlogPost = () => {
     } else {
       setTableOfContents([]);
       setActiveHeading("");
+>>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/BlogPost.tsx
     }
-  }, [post?.body]);
+  }, [shareUrl]);
 
+<<<<<<< HEAD:src/components/blog/BlogPostClient.tsx
+  const encoded = encodeURIComponent(shareUrl);
+  const titleEnc = encodeURIComponent(shareTitle);
+  const twitterHref = `https://twitter.com/intent/tweet?url=${encoded}&text=${titleEnc}`;
+  const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encoded}`;
+
+  return (
+    <div className="container max-w-4xl pb-8">
+      <div
+        className="flex flex-col gap-3 rounded-xl border border-border bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between"
+        aria-label="Share this post"
+      >
+        <p className="text-sm font-medium text-foreground calculator-font">
+          Share this guide
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="calculator-font"
+            onClick={onCopy}
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4" aria-hidden />
+                Copied
+              </>
+            ) : (
+              <>
+                <Link2 className="h-4 w-4" aria-hidden />
+                Copy link
+              </>
+            )}
+          </Button>
+          <Button variant="outline" size="sm" className="calculator-font" asChild>
+            <a href={twitterHref} target="_blank" rel="noopener noreferrer">
+              Share on X
+            </a>
+          </Button>
+          <Button variant="outline" size="sm" className="calculator-font" asChild>
+            <a href={facebookHref} target="_blank" rel="noopener noreferrer">
+              <Facebook className="h-4 w-4" aria-hidden />
+              Facebook
+            </a>
+          </Button>
+        </div>
+      </div>
+=======
   // Helper to extract text from portable text children
   const extractText = (children: any): string => {
     if (typeof children === "string") return children;
@@ -1130,6 +1204,7 @@ const BlogPost = () => {
       </main>
 
       <Footer />
+>>>>>>> e837f73e4658d43e0ac642248ea23375e8724817:src/pages/BlogPost.tsx
     </div>
   );
 };
