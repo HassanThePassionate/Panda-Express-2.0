@@ -21,6 +21,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getCategoryColor } from "@/data/menuData";
+import { generateMenuItemArticle } from "@/lib/menu-item/generateMenuItemArticle";
+import { MenuItemArticle } from "@/components/marketing-pages/MenuItemArticle";
 
 type MenuItemClientProps = {
   id: string;
@@ -66,6 +68,8 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
   const relatedItems = menuItems
     .filter((m) => m.category === item.category && m.id !== item.id)
     .slice(0, 4);
+
+  const article = generateMenuItemArticle(item);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -381,6 +385,8 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
             </Card>
           </div>
 
+          <MenuItemArticle article={article} itemName={item.name} />
+
           {/* Related Items */}
           {relatedItems.length > 0 && (
             <motion.div
@@ -420,34 +426,6 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               </div>
             </motion.div>
           )}
-
-          {/* FAQ */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-12"
-            aria-labelledby="item-calorie-faq"
-          >
-            <Card className="p-6 md:p-8 border-border/60 shadow-soft">
-              <h2
-                id="item-calorie-faq"
-                className="text-xl md:text-2xl font-bold text-foreground mb-4 calculator-font"
-              >
-                How many calories in {item.name}?
-              </h2>
-              <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
-                A {item.servingOz} oz serving of {item.name} at Panda Express is listed
-                at <strong className="text-foreground">{item.calories} calories</strong> in
-                our nutrition data, with about{" "}
-                <strong className="text-foreground">{item.protein}g protein</strong>,{" "}
-                <strong className="text-foreground">{item.carbohydrates}g carbohydrates</strong>
-                , and <strong className="text-foreground">{item.totalFat}g total fat</strong>.
-                Use the nutrition table on this page for sugars and allergens, or add this
-                item in the meal calculator to stack it with sides and sauces.
-              </p>
-            </Card>
-          </motion.section>
 
           {/* CTA */}
           <motion.div
