@@ -32,7 +32,7 @@ export const getWebSiteSchema = (config: SchemaConfig = {}) => {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${cfg.siteUrl}/?search={search_term_string}`,
+        urlTemplate: `${cfg.siteUrl}/search?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
@@ -85,12 +85,15 @@ export const getOrganizationSchema = (config: SchemaConfig = {}) => {
   };
 
   // Only add sameAs if there are social media profiles
-  // For now, we'll omit it if empty to keep schema clean
-  // If you have social media profiles, add them here:
-  // const sameAs = ["https://www.facebook.com/...", "https://twitter.com/..."];
-  // if (sameAs.length > 0) {
-  //   schema.sameAs = sameAs;
-  // }
+  const sameAs = [
+    "https://www.facebook.com/people/Panda-Express-Nutrition/61586000114081/",
+    "https://www.instagram.com/pandaexpresscalculator/",
+    "https://www.linkedin.com/in/panda-express-calculator-b69b49377",
+    "https://www.pinterest.com/pandaexpresscalculator/",
+  ];
+  if (sameAs.length > 0) {
+    schema.sameAs = sameAs;
+  }
 
   return schema;
 };

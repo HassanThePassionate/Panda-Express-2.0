@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { LastUpdated } from "@/components/layout/LastUpdated";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -148,7 +151,16 @@ const Guides = () => {
 
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-20">
-          <div className="container">
+          <div className="container px-4">
+            <div className="mb-4 max-w-3xl mx-auto">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Nutrition Guides" },
+                ]}
+                tone="hero"
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -167,6 +179,12 @@ const Guides = () => {
             </motion.div>
           </div>
         </section>
+
+        <div className="border-b border-border bg-muted/40">
+          <div className="container px-4 py-4 flex justify-center">
+            <LastUpdated date={PAGE_LAST_UPDATED.guides} />
+          </div>
+        </div>
 
         {/* Guides Grid */}
         <section className="container py-12 md:py-16">
@@ -190,6 +208,7 @@ const Guides = () => {
                           <img
                             src={guide.image}
                             alt={guide.title}
+                            loading="lazy"
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

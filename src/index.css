@@ -170,6 +170,23 @@
 
   body {
     @apply bg-background text-foreground;
+    line-height: 1.65;
+  }
+
+  .article-content {
+    line-height: 1.75;
+  }
+
+  .article-content h2 {
+    @apply scroll-mt-24;
+  }
+
+  .article-content h3 {
+    @apply scroll-mt-24;
+  }
+
+  .article-content p + p {
+    margin-top: 0;
   }
 }
 
@@ -214,6 +231,14 @@
 
   .sticky-button-container {
     @apply fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background to-transparent md:hidden z-50;
+  }
+
+  .trust-page-content > article {
+    @apply rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft;
+  }
+
+  .trust-page-content > article + article {
+    @apply mt-0;
   }
 }
 

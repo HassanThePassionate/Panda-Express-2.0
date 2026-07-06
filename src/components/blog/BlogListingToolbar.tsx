@@ -21,7 +21,11 @@ function buildQuery(next: { q?: string; category?: BlogCategoryParam }) {
   return s ? `?${s}` : "";
 }
 
-export function BlogListingToolbar() {
+type BlogListingToolbarProps = {
+  basePath?: string;
+};
+
+export function BlogListingToolbar({ basePath = "/blog" }: BlogListingToolbarProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -40,10 +44,10 @@ export function BlogListingToolbar() {
     (q: string, category: BlogCategoryParam) => {
       const query = buildQuery({ q, category });
       startTransition(() => {
-        router.replace(`${pathname}${query}`, { scroll: false });
+        router.replace(`${basePath}${query}`, { scroll: false });
       });
     },
-    [pathname, router]
+    [basePath, router]
   );
 
   const onSearchChange = (value: string) => {

@@ -8,7 +8,6 @@ export async function generateMetadata(): Promise<Metadata> {
   description: "Terms and conditions for using the Panda Express Nutrition Calculator.",
     keywords: "terms and conditions, user agreement, terms of service",
     canonicalPath: "/terms",
-    noindex: true
   });
 }
 

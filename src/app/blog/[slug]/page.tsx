@@ -7,6 +7,7 @@ import BlogPostClient from "@/components/blog/BlogPostClient";
 import { getPosts } from "@/lib/queries/getPosts";
 import { getPostBySlug } from "@/lib/queries/getPostBySlug";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   getBlogPostingSchema,
   getBreadcrumbSchema,
@@ -60,19 +61,20 @@ export async function generateMetadata({
   }
 
   const excerpt = postExcerpt(post);
-  const canonical = `${BASE_URL}/blog/${params.slug}`;
+  const ogImage = pickImageUrl(
+    post.ogImage,
+    post.mainImage?.asset?.url,
+    `${BASE_URL}/panda-express-menu.webp`,
+  );
 
-  return {
-    title: `${post.title} | PandaExpressNutritionCalcu`,
+  return buildPageMetadata({
+    title: post.metaTitle || post.title,
     description: excerpt,
-    openGraph: {
-      title: post.title,
-      description: excerpt,
-      url: canonical,
-      type: "article",
-    },
-    alternates: { canonical },
-  };
+    keywords: post.categories?.map((c) => c.title),
+    canonicalPath: `/blog/${params.slug}`,
+    ogType: "article",
+    ogImage,
+  });
 }
 
 export default async function BlogPostPage({
@@ -86,8 +88,16 @@ export default async function BlogPostPage({
   }
 
   const allPosts = await getPosts();
+  const postCategoryIds = new Set(
+    post.categories?.map((c) => c._id).filter(Boolean) ?? [],
+  );
   const relatedPosts = allPosts
     .filter((p) => p._id !== post._id)
+    .sort((a, b) => {
+      const aMatch = a.categories?.some((c) => postCategoryIds.has(c._id)) ? 1 : 0;
+      const bMatch = b.categories?.some((c) => postCategoryIds.has(c._id)) ? 1 : 0;
+      return bMatch - aMatch;
+    })
     .slice(0, 3);
 
   const canonical = `${BASE_URL}/blog/${params.slug}`;
@@ -123,6 +133,22 @@ export default async function BlogPostPage({
     { name: post.title, url: canonical },
   ]);
 
+  const faqLd =
+    post.faqs && post.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <>
       <script
@@ -133,6 +159,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      {faqLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
+      )}
       <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <main className="flex-1">

@@ -9,9 +9,7 @@ import { HomeBelowCalculator } from "@/components/home/HomeBelowCalculator";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import {
-  getWebSiteSchema,
-  getWebApplicationSchema,
-  getFAQSchema,          // ✅ ADD: FAQ schema for rich snippets
+  getFAQSchema,
 } from "@/lib/seo/schemas";
 
 // ❌ REMOVE: export const dynamic = "force-dynamic";
@@ -34,22 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function HomePage() {
-  const websiteLd = getWebSiteSchema();
-  const appLd = getWebApplicationSchema();
-  const faqLd = getFAQSchema();  // ✅ ADD this
+  const faqLd = getFAQSchema();
 
   return (
     <>
-      {/* ✅ Schema scripts — keep these exactly like this */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
-      />
-      {/* ✅ ADD: FAQ schema — Google shows this as rich snippet in search */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}

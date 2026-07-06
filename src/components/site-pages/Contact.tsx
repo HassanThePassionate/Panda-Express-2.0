@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { LastUpdated } from "@/components/layout/LastUpdated";
 import { Mail, MessageSquare, Send, Clock } from "lucide-react";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "@/components/ui/button";
@@ -18,6 +21,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import {
+  PAGE_LAST_UPDATED,
+  SITE_CONTACT_EMAIL,
+  SITE_RESPONSE_TIME,
+} from "@/lib/site-config";
 
 const SUBJECT_OPTIONS = [
   "Data Correction",
@@ -47,22 +55,67 @@ const Contact = () => {
 
       <main className="flex-1">
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-12 md:py-16">
-          <div className="container px-4 md:px-6 max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-primary-foreground/15 backdrop-blur-sm text-xs md:text-sm font-medium mb-4 md:mb-6 calculator-font">
-              <MessageSquare className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden />
-              Get in Touch
+          <div className="container px-4 md:px-6 max-w-3xl mx-auto">
+            <div className="mb-4">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Contact" },
+                ]}
+                tone="hero"
+              />
             </div>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 calculator-font px-2 leading-tight">
-              Contact PandaExpressNutrition
-            </h1>
-            <p className="text-base md:text-lg text-primary-foreground/90 calculator-font leading-relaxed px-2">
-              Use the form below for data fixes, general questions, partnerships,
-              or bug reports. We read every message.
-            </p>
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-primary-foreground/15 backdrop-blur-sm text-xs md:text-sm font-medium mb-4 md:mb-6 calculator-font">
+                <MessageSquare className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden />
+                Get in Touch
+              </div>
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 calculator-font px-2 leading-tight">
+                Contact PandaExpressNutrition
+              </h1>
+              <p className="text-base md:text-lg text-primary-foreground/90 calculator-font leading-relaxed px-2">
+                Use the form below for data fixes, general questions, partnerships,
+                or bug reports. We read every message.
+              </p>
+            </div>
           </div>
         </section>
 
+        <div className="border-b border-border bg-muted/40">
+          <div className="container max-w-2xl px-4 py-4 flex justify-center">
+            <LastUpdated date={PAGE_LAST_UPDATED.contact} />
+          </div>
+        </div>
+
         <section className="container py-8 md:py-12 lg:py-16 px-4 md:px-6 max-w-2xl mx-auto">
+          <div className="grid gap-6 sm:grid-cols-2 mb-8">
+            <div className="rounded-2xl border border-border/60 bg-card p-5 shadow-soft">
+              <div className="flex items-center gap-3 mb-2">
+                <Mail className="h-5 w-5 text-primary shrink-0" aria-hidden />
+                <h2 className="font-semibold text-foreground calculator-font text-base">
+                  Email us
+                </h2>
+              </div>
+              <a
+                href={`mailto:${SITE_CONTACT_EMAIL}`}
+                className="text-sm text-primary font-medium hover:underline calculator-font break-all"
+              >
+                {SITE_CONTACT_EMAIL}
+              </a>
+            </div>
+            <div className="rounded-2xl border border-border/60 bg-card p-5 shadow-soft">
+              <div className="flex items-center gap-3 mb-2">
+                <Clock className="h-5 w-5 text-primary shrink-0" aria-hidden />
+                <h2 className="font-semibold text-foreground calculator-font text-base">
+                  Response time
+                </h2>
+              </div>
+              <p className="text-sm text-muted-foreground calculator-font leading-relaxed">
+                {SITE_RESPONSE_TIME}
+              </p>
+            </div>
+          </div>
+
           <div
             className={cn(
               "bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-6 lg:p-8 relative",
@@ -79,7 +132,7 @@ const Contact = () => {
                   Thank you!
                 </p>
                 <p className="text-muted-foreground calculator-font text-sm md:text-base max-w-sm">
-                  Your message was sent. We are redirecting you to our thank-you
+                  Your message was sent. We are redirecting you to our thank you
                   page…
                 </p>
               </div>
@@ -92,7 +145,7 @@ const Contact = () => {
               </h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6" noValidate>
               <div>
                 <Label htmlFor="name" className="text-sm md:text-base calculator-font">
                   Name
@@ -206,25 +259,21 @@ const Contact = () => {
             </form>
 
             <p className="mt-6 text-sm md:text-base text-muted-foreground calculator-font leading-relaxed border-t border-border/60 pt-6">
-              We typically respond within 24–48 hours. For urgent nutrition data
-              questions, please include the specific menu item name in your
-              message.
+              Prefer email? Write to{" "}
+              <a href={`mailto:${SITE_CONTACT_EMAIL}`} className="text-primary font-semibold hover:underline">
+                {SITE_CONTACT_EMAIL}
+              </a>
+              . For urgent nutrition data questions, include the specific menu item name.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-1">
-            <div className="rounded-2xl border border-border/60 bg-card p-5 shadow-soft">
-              <div className="flex items-center gap-3 mb-2">
-                <Clock className="h-5 w-5 text-primary shrink-0" aria-hidden />
-                <h3 className="font-semibold text-foreground calculator-font">
-                  Response time
-                </h3>
-              </div>
-              <p className="text-sm text-muted-foreground calculator-font">
-                We aim to reply within two business days for most inquiries.
-              </p>
-            </div>
-          </div>
+          <p className="mt-8 text-sm text-muted-foreground calculator-font text-center">
+            Read our{" "}
+            <Link href="/privacy" className="text-primary hover:underline">
+              Privacy Policy
+            </Link>{" "}
+            to learn how we handle contact form submissions.
+          </p>
         </section>
       </main>
 

@@ -18,17 +18,22 @@ import {
 
 type Props = {
   posts: Post[];
+  hideHeader?: boolean;
 };
 
-export function BlogPostGrid({ posts }: Props) {
+export function BlogPostGrid({ posts, hideHeader = false }: Props) {
   return (
     <>
-      <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 calculator-font text-center max-w-4xl mx-auto">
-        Panda Express Nutrition Guides & Blog
-      </h1>
-      <p className="text-lg md:text-xl text-muted-foreground calculator-font text-center max-w-3xl mx-auto mb-10 md:mb-12">
-        Discover nutrition insights, healthy eating tips, and menu guides
-      </p>
+      {!hideHeader && (
+        <>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 calculator-font text-center max-w-4xl mx-auto">
+            Panda Express Nutrition Guides & Blog
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground calculator-font text-center max-w-3xl mx-auto mb-10 md:mb-12">
+            Discover nutrition insights, healthy eating tips, and menu guides
+          </p>
+        </>
+      )}
 
       {posts.length > 0 ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -54,6 +59,7 @@ export function BlogPostGrid({ posts }: Props) {
                           alt={post.mainImage.alt || post.title}
                           width={800}
                           height={450}
+                          loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

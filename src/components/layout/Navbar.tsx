@@ -12,6 +12,8 @@ import {
   DollarSign,
   BookOpen,
   ChevronDown,
+  Search,
+  Info,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -39,6 +41,7 @@ const navLinks = [
     icon: AlertTriangle,
   },
   { href: "/blog", label: "Blog", icon: BookOpen },
+  { href: "/about", label: "About", icon: Info },
   { href: "/#faq", label: "FAQ", icon: HelpCircle },
 ];
 
@@ -107,9 +110,9 @@ export const Navbar = () => {
               </svg>
             </div>
             <div className="hidden sm:block">
-              <h1 className="text-lg font-bold text-primary-foreground tracking-tight">
+              <p className="text-lg font-bold text-primary-foreground tracking-tight">
                 Panda Nutrition
-              </h1>
+              </p>
               <p className="text-[10px] text-primary-foreground/60 -mt-0.5">
                 Nutrition Calculator
               </p>
@@ -122,7 +125,8 @@ export const Navbar = () => {
               const isActive =
                 pathname === link.href ||
                 (link.href === "/#faq" && pathname === "/") ||
-                (link.href === "/blog" && pathname.startsWith("/blog"));
+                (link.href === "/blog" && pathname.startsWith("/blog")) ||
+                (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/editorial") || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
               const isFAQ = link.href === "/#faq";
               return (
                 <Link
@@ -210,6 +214,19 @@ export const Navbar = () => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <Link
+              href="/search"
+              className={cn(
+                "px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                pathname === "/search"
+                  ? "bg-primary-foreground/20 text-primary-foreground"
+                  : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10",
+              )}
+              aria-label="Search articles"
+            >
+              <Search className="h-4 w-4" aria-hidden />
+              <span className="sr-only sm:not-sr-only">Search</span>
+            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -238,7 +255,8 @@ export const Navbar = () => {
                 const isActive =
                   pathname === link.href ||
                   (link.href === "/#faq" && pathname === "/") ||
-                  (link.href === "/blog" && pathname.startsWith("/blog"));
+                  (link.href === "/blog" && pathname.startsWith("/blog")) ||
+                  (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/editorial") || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
                 const Icon = link.icon;
                 const isFAQ = link.href === "/#faq";
                 return (
@@ -391,6 +409,19 @@ export const Navbar = () => {
                   Lowest Calorie Panda Express Items
                 </Link>
               </div>
+              <Link
+                href="/search"
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
+                  pathname === "/search"
+                    ? "bg-primary-foreground/20 text-primary-foreground"
+                    : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10",
+                )}
+              >
+                <Search className="h-4 w-4" />
+                Search articles
+              </Link>
             </nav>
           </motion.div>
         )}

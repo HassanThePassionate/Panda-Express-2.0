@@ -24,6 +24,7 @@ export default function ContactPage() {
     "Contact PandaExpressNutritionCalcu.com",
     "Send questions, data corrections, bug reports, or partnership inquiries to the Panda Express Nutrition Calculator team.",
     contactUrl,
+    { contactEmail: "contact@pandaexpressnutritioncalcu.com" },
   );
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },

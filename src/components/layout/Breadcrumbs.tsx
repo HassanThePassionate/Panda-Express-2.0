@@ -21,14 +21,30 @@ export interface BreadcrumbEntry {
 interface BreadcrumbsProps {
   items: BreadcrumbEntry[];
   className?: string;
+  /** Use "hero" on primary/red gradient headers for readable light text */
+  tone?: "default" | "hero";
 }
 
-export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
+export const Breadcrumbs = ({
+  items,
+  className,
+  tone = "default",
+}: BreadcrumbsProps) => {
   if (!items || items.length === 0) return null;
 
+  const isHero = tone === "hero";
+
   return (
-    <Breadcrumb className={cn("w-full ", className)} aria-label="Breadcrumb navigation">
-      <BreadcrumbList className="calculator-font">
+    <Breadcrumb
+      className={cn("w-full", className)}
+      aria-label="Breadcrumb navigation"
+    >
+      <BreadcrumbList
+        className={cn(
+          "calculator-font",
+          isHero && "text-primary-foreground/85",
+        )}
+      >
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
 
@@ -36,12 +52,24 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
             <React.Fragment key={`${item.label}-${index}`}>
               <BreadcrumbItem>
                 {isLast || !item.href ? (
-                  <BreadcrumbPage className="font-medium text-foreground">{item.label}</BreadcrumbPage>
+                  <BreadcrumbPage
+                    className={cn(
+                      "font-medium",
+                      isHero ? "text-primary-foreground" : "text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink asChild>
                     <Link
                       href={item.href}
-                      className="transition-colors hover:text-primary text-muted-foreground"
+                      className={cn(
+                        "transition-colors",
+                        isHero
+                          ? "text-primary-foreground/85 hover:text-primary-foreground"
+                          : "text-muted-foreground hover:text-primary",
+                      )}
                     >
                       {item.label}
                     </Link>
@@ -50,7 +78,13 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
               </BreadcrumbItem>
               {!isLast && (
                 <BreadcrumbSeparator>
-                  <ChevronRight className="h-4 w-4 text-white" />
+                  <ChevronRight
+                    className={cn(
+                      "h-4 w-4",
+                      isHero ? "text-primary-foreground/60" : "text-muted-foreground",
+                    )}
+                    aria-hidden
+                  />
                 </BreadcrumbSeparator>
               )}
             </React.Fragment>
@@ -60,5 +94,3 @@ export const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
     </Breadcrumb>
   );
 };
-
-

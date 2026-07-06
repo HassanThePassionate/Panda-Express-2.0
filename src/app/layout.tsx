@@ -78,11 +78,14 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Panda Express Nutrition Calculator",
   url: "https://pandaexpressnutritioncalcu.com",
+  email: "contact@pandaexpressnutritioncalcu.com",
   description:
     "A free nutrition calculator tool for Panda Express menu items, providing accurate calorie counts and macro breakdowns sourced from official Panda Express nutrition data.",
   sameAs: [
-    // ✅ ADD your social media URLs here when you create them
-    // "https://twitter.com/yourhandle",
+    "https://www.facebook.com/people/Panda-Express-Nutrition/61586000114081/",
+    "https://www.instagram.com/pandaexpresscalculator/",
+    "https://www.linkedin.com/in/panda-express-calculator-b69b49377",
+    "https://www.pinterest.com/pandaexpresscalculator/",
   ],
 };
 
@@ -157,7 +160,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen antialiased font-sans bg-background text-foreground">
         <Providers>{children}</Providers>
       </body>
     </html>

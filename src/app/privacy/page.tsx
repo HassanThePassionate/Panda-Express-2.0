@@ -8,7 +8,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: "Read our privacy policy to understand how PandaExpressNutritionCalcu.com collects, uses, and protects your information.",
     keywords: "privacy policy, data protection, user privacy",
     canonicalPath: "/privacy",
-    noindex: true,
   });
 }
 

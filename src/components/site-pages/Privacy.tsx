@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import {
   Shield,
   Info,
@@ -21,7 +22,17 @@ const Privacy = () => {
 
       <main className="flex-1">
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-14 md:py-16">
-          <div className="container max-w-3xl mx-auto text-center px-4">
+          <div className="container max-w-3xl mx-auto px-4">
+            <div className="mb-4">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Privacy Policy" },
+                ]}
+                tone="hero"
+              />
+            </div>
+            <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground/15 backdrop-blur-sm text-sm font-medium mb-6 calculator-font">
               <Shield className="h-4 w-4 shrink-0" aria-hidden />
               Privacy Information
@@ -40,6 +51,7 @@ const Privacy = () => {
               collects, uses, and protects information when you use our nutrition
               calculator, guides, and contact form.
             </p>
+            </div>
           </div>
         </section>
 

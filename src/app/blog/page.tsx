@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { ArticleWidgets } from "@/components/layout/ArticleWidgets";
 import { BlogPostGrid } from "@/components/blog/BlogPostGrid";
 import { BlogListingToolbar } from "@/components/blog/BlogListingToolbar";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -72,14 +73,23 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           </section>
 
           <section className="container px-4 md:px-6 pb-16 md:pb-24">
-            <Suspense
-              fallback={
-                <div className="mb-10 h-24 rounded-lg bg-muted/40 animate-pulse" />
-              }
-            >
-              <BlogListingToolbar />
-            </Suspense>
-            <BlogPostGrid posts={filtered} />
+            <div className="grid lg:grid-cols-[1fr_240px] gap-10">
+              <div>
+                <Suspense
+                  fallback={
+                    <div className="mb-10 h-24 rounded-lg bg-muted/40 animate-pulse" />
+                  }
+                >
+                  <BlogListingToolbar />
+                </Suspense>
+                <BlogPostGrid posts={filtered} />
+              </div>
+              <aside className="hidden lg:block">
+                <div className="sticky top-24 rounded-2xl border border-border/60 bg-card p-5 shadow-soft">
+                  <ArticleWidgets variant="sidebar" />
+                </div>
+              </aside>
+            </div>
           </section>
         </main>
         <Footer />
