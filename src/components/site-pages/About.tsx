@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { PAGE_LAST_UPDATED } from "@/lib/site-config";
+import { AuthorCard } from "@/components/layout/AuthorCard";
 
 const About = () => {
   return (
@@ -52,6 +53,17 @@ const About = () => {
         </div>
 
         <div className="container max-w-3xl py-12 md:py-16 px-4 space-y-12 md:space-y-16 article-content">
+          <section aria-labelledby="author-heading">
+            <h2
+              id="author-heading"
+              className="text-2xl md:text-3xl font-bold text-foreground calculator-font mb-4 flex items-center gap-2"
+            >
+              <Users className="h-7 w-7 text-primary shrink-0" aria-hidden />
+              Meet the author
+            </h2>
+            <AuthorCard variant="featured" />
+          </section>
+
           <section aria-labelledby="mission-heading">
             <h2
               id="mission-heading"

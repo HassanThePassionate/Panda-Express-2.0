@@ -4,9 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { format } from "date-fns";
 import { PortableText } from "@portabletext/react";
-import { Calendar, User, ArrowLeft } from "lucide-react";
+import { Calendar, ArrowLeft } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LastUpdated } from "@/components/layout/LastUpdated";
+import { AuthorCard } from "@/components/layout/AuthorCard";
 import { StickyTableOfContents } from "@/components/layout/StickyTableOfContents";
 import { CalculatorCTA } from "@/components/layout/CalculatorCTA";
 import { Badge } from "@/components/ui/badge";
@@ -119,6 +120,8 @@ export function BlogPostArticle({ post, relatedPosts }: Props) {
               <PortableText value={post.body} components={blogPortableTextComponents} />
             )}
 
+            <AuthorCard className="mt-10" />
+
             {post.embeddedVideo?.trim() && (
               <div className="my-10 not-prose aspect-video w-full rounded-xl overflow-hidden border border-border shadow-lg">
                 <iframe
@@ -175,14 +178,6 @@ export function BlogPostArticle({ post, relatedPosts }: Props) {
 
         <footer className="mt-14 border-t border-border pt-10 space-y-10 max-w-4xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2 text-muted-foreground calculator-font">
-              {post.author && (
-                <span className="inline-flex items-center gap-2 text-foreground">
-                  <User className="h-4 w-4 shrink-0" aria-hidden />
-                  <span className="font-medium">{post.author}</span>
-                </span>
-              )}
-            </div>
             {post.categories && post.categories.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 <span className="text-sm font-medium text-muted-foreground calculator-font w-full sm:w-auto sm:mr-2">

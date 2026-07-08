@@ -34,8 +34,9 @@ export const Footer = () => {
                 </svg>
               </div>
               <div>
-                <p className="text-lg font-bold">Panda Nutrition</p>
-                <p className="text-xs text-background/60">Nutrition Calculator</p>
+                <p className="text-base font-bold leading-tight">
+                  Panda Express Nutrition Calculator
+                </p>
               </div>
             </div>
 
@@ -197,12 +198,6 @@ export const Footer = () => {
               </a>
             </div>
           </div>
-
-          <p className="text-xs text-background/25 text-center mt-6 max-w-2xl mx-auto leading-relaxed">
-            Panda Express Nutrition Calculator provides calorie counts, macro
-            breakdowns, and allergen information for Panda Express menu items.
-            Independent tool not affiliated with Panda Restaurant Group, Inc.
-          </p>
         </div>
       </div>
     </footer>

@@ -12,6 +12,7 @@ import {
   getBlogPostingSchema,
   getBreadcrumbSchema,
 } from "@/lib/seo/schemas";
+import { SITE_AUTHOR } from "@/lib/author-config";
 import type { Post } from "@/lib/types";
 import {
   estimateWordCountFromBody,
@@ -121,7 +122,7 @@ export default async function BlogPostPage({
     url: canonical,
     datePublished: published,
     dateModified: post._updatedAt,
-    authorName: post.author || "Panda Express Nutrition Calculator",
+    authorName: SITE_AUTHOR.name,
     imageUrls,
     keywords,
     wordCount,

@@ -110,11 +110,8 @@ export const Navbar = () => {
               </svg>
             </div>
             <div className="hidden sm:block">
-              <p className="text-lg font-bold text-primary-foreground tracking-tight">
-                Panda Nutrition
-              </p>
-              <p className="text-[10px] text-primary-foreground/60 -mt-0.5">
-                Nutrition Calculator
+              <p className="text-base font-bold text-primary-foreground tracking-tight leading-tight max-w-[11rem] md:max-w-none">
+                Panda Express Nutrition Calculator
               </p>
             </div>
           </Link>
