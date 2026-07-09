@@ -15,7 +15,7 @@ const apiVersion =
 const token =
   process.env.NEXT_PUBLIC_SANITY_TOKEN || process.env.VITE_SANITY_TOKEN;
 
-if (!projectId) {
+if (!projectId && typeof window === "undefined") {
   console.warn(
     "NEXT_PUBLIC_SANITY_PROJECT_ID (or VITE_SANITY_PROJECT_ID) is not set",
   );

@@ -1,5 +1,6 @@
 import { client } from "@/lib/sanity.client";
 import { Post } from "@/lib/types";
+import { PORTABLE_TEXT_PROJECTION } from "@/lib/queries/portableTextProjection";
 
 export const getPosts = async (): Promise<Post[]> => {
   const posts = await client.fetch(
@@ -33,17 +34,8 @@ export const getPosts = async (): Promise<Post[]> => {
     ogImage,
     metaTitle,
     metaDescription,
-    table[]{
-      ...,
-      markDefs[]{
-        ...,
-        _type == "link" => {
-          "href": @.href,
-          "blank": @.blank
-        }
-      }
-    },
-    body,
+    table${PORTABLE_TEXT_PROJECTION},
+    body${PORTABLE_TEXT_PROJECTION},
   }`
   );
 
