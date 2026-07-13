@@ -31,20 +31,11 @@ import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
 const navLinks = [
   { href: "/", label: "Home", icon: Calculator },
-  {
-    href: "/panda-express-menu",
-    label: "Panda Express Menu",
-    icon: DollarSign,
-  },
-  {
-    href: "/panda-express-allergen-menu",
-    label: "Panda Allergy Menu",
-    icon: AlertTriangle,
-  },
+
+
   { href: "/locations", label: "Panda Express Locations", icon: MapPin },
   { href: "/blog", label: "Blog", icon: BookOpen },
-  { href: "/about", label: "About", icon: Info },
-  { href: "/#faq", label: "FAQ", icon: HelpCircle },
+ 
 ];
 
 export const Navbar = () => {
