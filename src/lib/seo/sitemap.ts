@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { menuItems } from "@/data/menuData";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getPosts } from "@/lib/queries/getPosts";
+import { getCityParams, getLocationParams, getStateParams } from "@/lib/queries/locations";
 import type { Post } from "@/lib/types";
 
 export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
@@ -178,5 +179,47 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
     blogPages = [];
   }
 
-  return [...staticPages, ...itemPages, ...guidePages, ...blogPages];
+  let locationPages: MetadataRoute.Sitemap = [];
+  try {
+    const [states, cities, locations] = (await Promise.all([
+      getStateParams(),
+      getCityParams(),
+      getLocationParams(),
+    ])) as [
+      Array<{ slug: string }>,
+      Array<{ stateSlug: string; citySlug: string }>,
+      Array<{ stateSlug: string; citySlug: string; locationId: string }>,
+    ];
+
+    locationPages = [
+      {
+        url: `${BASE_URL}/locations`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+      },
+      ...states.map((state) => ({
+        url: `${BASE_URL}/locations/${state.slug}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.85,
+      })),
+      ...cities.map((city) => ({
+        url: `${BASE_URL}/locations/${city.stateSlug}/${city.citySlug}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+      })),
+      ...locations.map((location) => ({
+        url: `${BASE_URL}/locations/${location.stateSlug}/${location.citySlug}/${location.locationId}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.75,
+      })),
+    ];
+  } catch {
+    locationPages = [];
+  }
+
+  return [...staticPages, ...itemPages, ...guidePages, ...blogPages, ...locationPages];
 }
