@@ -14,6 +14,7 @@ import {
   ChevronDown,
   Search,
   Info,
+  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -40,6 +41,7 @@ const navLinks = [
     label: "Panda Allergy Menu",
     icon: AlertTriangle,
   },
+  { href: "/locations", label: "Panda Express Locations", icon: MapPin },
   { href: "/blog", label: "Blog", icon: BookOpen },
   { href: "/about", label: "About", icon: Info },
   { href: "/#faq", label: "FAQ", icon: HelpCircle },
@@ -51,7 +53,7 @@ export const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-primary/95 backdrop-blur-md border-b border-primary-foreground/10">
-      <div className="container">
+      <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
@@ -117,7 +119,7 @@ export const Navbar = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1.5">
             {navLinks.map((link) => {
               const isActive =
                 pathname === link.href ||
@@ -247,7 +249,7 @@ export const Navbar = () => {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-primary border-t border-primary-foreground/10"
           >
-            <nav className="container py-4 flex flex-col gap-1">
+            <nav className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive =
                   pathname === link.href ||

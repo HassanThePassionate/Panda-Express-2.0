@@ -29,3 +29,10 @@ export const client = createClient({
   token: token || undefined,
   ignoreBrowserTokenWarning: true,
 });
+
+export async function sanityFetch<T = unknown>(
+  query: string,
+  params?: Record<string, unknown>,
+): Promise<T> {
+  return client.fetch<T>(query, params || {});
+}
