@@ -71,7 +71,7 @@ export default async function StateLocationsPage({
               Nutrition Locations in {state.name}
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Panda Express Nutrition Info — {state.name} Locations
+              Panda Express Nutrition Info  {state.name} Locations
             </h1>
             <p className="mt-4 text-lg leading-8 text-slate-600">
               Browse cities across {state.name} to find a nearby Panda Express location, review service availability, and plan your next visit with nutrition facts in mind.

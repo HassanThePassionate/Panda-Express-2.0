@@ -106,7 +106,7 @@ export default async function CityLocationsPage({
               City Locations
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Panda Express Nutrition Info — {city.name}, {city.state?.name}
+              Panda Express Nutrition Info  {city.name}, {city.state?.name}
             </h1>
             <p className="mt-4 text-lg leading-8 text-slate-600">
               Find detailed restaurant information for {city.name}, including hours, service options, and address details for the local Panda Express location{locations.length === 1 ? "" : "s"}.
