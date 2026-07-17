@@ -5,9 +5,19 @@ import {
   Shield,
   BarChart3,
   Smartphone,
+  UtensilsCrossed,
 } from "lucide-react";
 
 const features = [
+  {
+    icon: UtensilsCrossed,
+    title: "Meal Builder",
+    description: [
+      "Pick a bowl, plate, bigger plate, or family tray and add multiple sides and entrées in one place.",
+      "See the full nutritional breakdown for your whole tray — calories, protein, carbs, fat, and sugars rolled up together.",
+    ],
+    color: "bg-orange-500/10 text-orange-600",
+  },
   {
     icon: Calculator,
     title: "Instant Calculations",

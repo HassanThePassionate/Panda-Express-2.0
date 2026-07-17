@@ -56,11 +56,17 @@ export const HeroSection = () => {
               <span className="relative inline-block">
                 <span className="relative z-10">Nutrition</span>
               </span>{" "}
-              <span>Calculator <span className="text-accent">2026</span></span>
+              <span>
+                Calculator <span className="text-accent">2026</span>
+              </span>
             </h1>
 
             <p className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
-              The Panda Express Nutrition Calculator helps you quickly check the calories, protein, fat, and sodium in your meal, including Panda Plate calories. Choose your menu items to see your nutrition totals right away. This easy tool can guide you to healthier choices before you order.
+              The Panda Express Nutrition Calculator helps you quickly check the
+              calories, protein, fat, and sodium in your meal, including Panda
+              Plate calories. Choose your menu items to see your nutrition
+              totals right away. This easy tool can guide you to healthier
+              choices before you order.
             </p>
 
             <div
@@ -117,6 +123,7 @@ export const HeroSection = () => {
                   <ArrowRight className="h-5 w-5" />
                 </div>
               </Button>
+
               <Button
                 asChild
                 variant="outline"

@@ -8,7 +8,8 @@ import { MenuTable } from "@/components/calculator/MenuTable";
 import { NutritionSummary } from "@/components/calculator/NutritionSummary";
 import { useMenuData } from "@/hooks/useMenuData";
 import { Category, Allergen, MenuItem } from "@/data/menuData";
-import { ShoppingBag, ChevronUp } from "lucide-react";
+import { ShoppingBag, ChevronUp, UtensilsCrossed, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -96,6 +97,26 @@ export default function HomePageClient() {
     <>
       <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
         <div className="lg:col-span-2 space-y-4 md:space-y-6">
+          <Link
+            href="/meal-builder"
+            className="flex items-center justify-between gap-3 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/5 rounded-2xl border border-primary/20 shadow-soft p-4 md:p-5 hover:border-primary/40 transition-colors group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2.5 rounded-xl bg-primary/15 shrink-0">
+                <UtensilsCrossed className="h-5 w-5 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm md:text-base font-semibold text-foreground calculator-font">
+                  New: Meal Builder
+                </p>
+                <p className="text-xs md:text-sm text-muted-foreground calculator-font truncate">
+                  Combine sides + entrées for full tray nutrition
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+
           <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-5 space-y-4">
             <h3 className="text-lg md:text-xl font-semibold text-foreground calculator-font">
               Calculate Calories for Bowls, Plates & All Menu Items

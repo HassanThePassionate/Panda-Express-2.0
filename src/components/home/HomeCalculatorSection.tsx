@@ -1,4 +1,7 @@
-import { Calculator } from "lucide-react";
+import { Calculator, UtensilsCrossed } from "lucide-react";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type Props = {
   children: React.ReactNode;
@@ -23,11 +26,21 @@ export function HomeCalculatorSection({ children }: Props) {
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3 calculator-font">
             Build Your Meal & Calculate Calories
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto calculator-font">
+          <p className="text-muted-foreground max-w-xl mx-auto calculator-font mb-6">
             Build your own meal by choosing your favorite ingredients and
             instantly calculating the total calories. Stay on track with your
             diet in a simple and fun way.
           </p>
+          <Link
+            href="/meal-builder"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "calculator-font gap-2 rounded-full",
+            )}
+          >
+            <UtensilsCrossed className="h-4 w-4" />
+            Build a full tray — sides + entrées combined
+          </Link>
         </div>
         {children}
       </div>

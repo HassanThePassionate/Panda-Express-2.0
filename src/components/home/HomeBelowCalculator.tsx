@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { FeaturesSection } from "./FeaturesSection";
+import { UserTestimonials } from "./UserTestimonials";
 
 /** Server-rendered home content below the interactive calculator (SEO / crawlers). */
 export function HomeBelowCalculator() {
@@ -20,6 +21,12 @@ export function HomeBelowCalculator() {
       <div className="py-12 md:py-16 bg-muted/20 border-y border-border/50">
         <div className="container px-3 md:px-4 lg:px-6">
           <FeaturesSection />
+        </div>
+      </div>
+
+      <div className="py-12 md:py-16 bg-background">
+        <div className="container px-3 md:px-4 lg:px-6">
+          <UserTestimonials />
         </div>
       </div>
         {/* How to Use the Panda Express Nutrition Calculator Section */}
