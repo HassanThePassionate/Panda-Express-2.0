@@ -16,6 +16,12 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
+      url: `${BASE_URL}/meal-builder`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${BASE_URL}/panda-express-menu`,
       lastModified: now,
       changeFrequency: "weekly",

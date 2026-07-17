@@ -22,6 +22,7 @@ const sanityClient = createClient({
 // Main pages configuration
 const mainPages = [
   { path: "/", priority: 1.0, changefreq: "weekly" },
+  { path: "/meal-builder", priority: 0.95, changefreq: "weekly" },
   { path: "/panda-express-menu", priority: 0.9, changefreq: "weekly" },
   { path: "/panda-express-allergen-menu", priority: 0.8, changefreq: "monthly" },
   { path: "/guides", priority: 0.9, changefreq: "monthly" },
