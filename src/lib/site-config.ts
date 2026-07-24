@@ -2,6 +2,9 @@
  * Central site configuration for trust pages, contact info, and navigation.
  */
 
+/** Affiliate deep link for More Than Matcha. */
+export const MATCHA_AWIN_DEEP_LINK = "https://tidd.ly/4fQCDWF";
+
 export const SITE_CONTACT_EMAIL = "contact@pandaexpressnutritioncalcu.com";
 
 export const SITE_RESPONSE_TIME =

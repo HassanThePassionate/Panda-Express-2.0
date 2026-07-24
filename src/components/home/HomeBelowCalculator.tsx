@@ -2,6 +2,7 @@ import { HelpCircle, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { HomeScreensCarousel } from "@/components/home/HomeScreensCarousel";
+import { MatchaSwapCard } from "@/components/affiliate/MatchaSwapCard";
 import {
   Table,
   TableBody,
@@ -295,12 +296,7 @@ export function HomeBelowCalculator() {
                     <span className="text-primary font-semibold mt-1">•</span>
                     <span>Keep portion sizes small, especially sides.</span>
                   </li>
-                  <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
-                    <span className="text-primary font-semibold mt-1">•</span>
-                    <span>
-                      Pick water or low sugar drinks instead of sweet beverages.
-                    </span>
-                  </li>
+                  <MatchaSwapCard variant="compact" />
                   <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
                     <span className="text-primary font-semibold mt-1">•</span>
                     <span>Limit fried and specialty items.</span>
@@ -1549,6 +1545,7 @@ export function HomeBelowCalculator() {
                         </TableBody>
                       </Table>
                     </div>
+                    <MatchaSwapCard />
                   </div>
                     </div>
                   </div>
