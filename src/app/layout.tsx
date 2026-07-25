@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { Providers } from "@/components/Providers";
+import { ProductHuntBadge } from "@/components/layout/ProductHuntBadge";
 import { defaultMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -162,6 +163,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased font-sans bg-background text-foreground">
         <Providers>{children}</Providers>
+        <ProductHuntBadge />
       </body>
     </html>
   );
