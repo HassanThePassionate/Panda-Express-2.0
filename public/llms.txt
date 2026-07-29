@@ -1,0 +1,42 @@
+# Panda Express Nutrition Calculator
+
+> Free Panda Express nutrition calculator (2026) for calories, macros, allergens, and healthier meal building — bowls, plates, and trays.
+
+This site helps people look up Panda Express menu nutrition facts, compare options, and build lower-calorie or higher-protein meals. Data is based on publicly available Panda Express nutrition disclosures. Independent site — not affiliated with Panda Express or Panda Restaurant Group.
+
+## Core tools
+
+- [Nutrition Calculator](https://pandaexpressnutritioncalcu.com/): Interactive meal calculator for calories, fat, carbs, protein, sodium, and allergens
+- [Meal Builder](https://pandaexpressnutritioncalcu.com/meal-builder): Combine sides and entrées to see full tray nutrition for bowl, plate, bigger plate, or custom combos
+- [Full Menu Nutrition](https://pandaexpressnutritioncalcu.com/panda-express-menu): Browse complete Panda Express menu nutrition facts
+- [Allergen Menu](https://pandaexpressnutritioncalcu.com/panda-express-allergen-menu): Allergen information for Panda Express menu items
+- [Search](https://pandaexpressnutritioncalcu.com/search): Search articles and nutrition guides
+
+## Nutrition guides
+
+- [All Nutrition Guides](https://pandaexpressnutritioncalcu.com/guides): Index of Panda Express healthy eating and macro guides
+- [Healthy Ordering Guide](https://pandaexpressnutritioncalcu.com/guides/healthy-ordering-guide): Practical tips for ordering healthier Panda Express meals
+- [Low Calorie Options](https://pandaexpressnutritioncalcu.com/guides/low-calories-options): Lower-calorie Panda Express sides and entrées
+- [High Protein Meals](https://pandaexpressnutritioncalcu.com/guides/high-proteins-meals): Higher-protein meal ideas at Panda Express
+- [Healthiest Options](https://pandaexpressnutritioncalcu.com/guides/panda-express-healthy-options): Balanced, lower-calorie picks with better macros
+- [Bowl & Plate Calories](https://pandaexpressnutritioncalcu.com/guides/panda-express-bowl-calories): How bowl vs plate vs bigger plate changes calories
+- [Panda Express vs Chipotle Nutrition](https://pandaexpressnutritioncalcu.com/guides/panda-express-vs-chipotle-nutrition): Side-by-side nutrition comparison
+- [Keto Options](https://pandaexpressnutritioncalcu.com/guides/panda-express-keto-options): Lower-carb and keto-friendly ordering ideas
+- [Highest Protein Meals](https://pandaexpressnutritioncalcu.com/guides/panda-express-high-protein-meals): Highest-protein Panda Express meal combinations
+- [Lowest Calorie Items](https://pandaexpressnutritioncalcu.com/guides/lowest-calorie-panda-express-items): Lowest-calorie menu items ranked
+
+## Trust & policies
+
+- [About](https://pandaexpressnutritioncalcu.com/about): Who we are and how the calculator works
+- [Editorial Policy](https://pandaexpressnutritioncalcu.com/editorial-policy): How content is researched and updated
+- [Data Sources](https://pandaexpressnutritioncalcu.com/data-sources): Where nutrition data comes from
+- [Disclaimer](https://pandaexpressnutritioncalcu.com/disclaimer): Accuracy limits and non-affiliation notice
+- [Privacy Policy](https://pandaexpressnutritioncalcu.com/privacy): Privacy practices
+- [Terms of Service](https://pandaexpressnutritioncalcu.com/terms): Site terms
+- [Contact](https://pandaexpressnutritioncalcu.com/contact): Contact the team
+
+## Optional
+
+- [Blog](https://pandaexpressnutritioncalcu.com/blog): Nutrition articles and ordering tips
+- [Locations](https://pandaexpressnutritioncalcu.com/locations): Panda Express location pages
+- [Sitemap](https://pandaexpressnutritioncalcu.com/sitemap.xml): Full URL inventory for crawlers
