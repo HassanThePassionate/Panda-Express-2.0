@@ -1,9 +1,5 @@
 import type { MenuItem } from "@/data/menuData";
-import {
-  entreesRankedByProteinDesc,
-  itemsUnder300CaloriesAsc,
-  menuItems,
-} from "@/data/menuData";
+import { getItemById, menuItems } from "@/data/menuData";
 
 export type MenuItemFaq = {
   question: string;
@@ -20,17 +16,26 @@ export type MenuItemArticleSection = {
 export type MenuItemPairing = {
   id: string;
   name: string;
+  note?: string;
+};
+
+export type MenuItemResourceLink = {
+  href: string;
+  label: string;
 };
 
 export type MenuItemArticle = {
+  overview: string;
   sections: MenuItemArticleSection[];
   faqs: MenuItemFaq[];
+  mealCombos: MenuItemPairing[];
   pairings: MenuItemPairing[];
   pairingsHeading: string;
+  mealBuilderCta: string;
+  resourceLinks: MenuItemResourceLink[];
 };
 
-const SIDE_CATEGORIES = new Set(["Sides"]);
-const ENTREE_CATEGORIES = new Set([
+const ENTREE_CATEGORIES = new Set<MenuItem["category"]>([
   "Chicken",
   "Chicken Breast",
   "Beef",
@@ -38,331 +43,665 @@ const ENTREE_CATEGORIES = new Set([
   "Specialty",
   "Vegetables",
 ]);
-const LOW_CAL_SIDE_IDS = ["super-greens", "broccoli-beef", "super-greens-entree"];
 
-function isLowCalorie(item: MenuItem): boolean {
-  return item.calories < 300;
-}
+const STANDARD_SIDE_IDS = [
+  "super-greens",
+  "chow-mein",
+  "fried-rice",
+  "white-steamed-rice",
+  "chow-fun",
+] as const;
 
-function isHighProtein(item: MenuItem): boolean {
-  return item.protein >= 20;
-}
+const ENTREE_POOL_IDS = [
+  "grilled-teriyaki-chicken",
+  "orange-chicken",
+  "kung-pao-chicken",
+  "broccoli-beef",
+  "black-pepper-sirloin-steak",
+  "string-bean-chicken-breast",
+  "mushroom-chicken",
+  "honey-walnut-shrimp",
+  "beijing-beef",
+] as const;
 
-function isHighCarb(item: MenuItem): boolean {
-  return item.carbohydrates >= 40;
-}
+const FALLBACK_IDS = [
+  "grilled-teriyaki-chicken",
+  "orange-chicken",
+  "super-greens",
+  "chow-mein",
+  "fried-rice",
+  "broccoli-beef",
+] as const;
 
-function isKetoFriendly(item: MenuItem): boolean {
-  return item.carbohydrates < 15;
-}
-
-function hasWheat(item: MenuItem): boolean {
-  return item.allergens.some(
-    (a) => a.toLowerCase().includes("wheat") || a.toLowerCase().includes("gluten"),
+function isCubLine(item: MenuItem): boolean {
+  return (
+    item.category === "Cub Meals" ||
+    item.name.includes("Cub Meal") ||
+    item.id.includes("-cub-meal")
   );
 }
 
-function categoryLabel(category: MenuItem["category"]): string {
-  if (SIDE_CATEGORIES.has(category)) return "side dish";
-  if (ENTREE_CATEGORIES.has(category)) return "entrée";
-  if (category === "Appetizers") return "appetizer";
-  if (category === "Beverages") return "beverage";
-  if (category === "Soup") return "soup";
-  if (category === "Cub Meals") return "Cub Meal";
-  return "menu item";
+function isEntree(item: MenuItem): boolean {
+  return ENTREE_CATEGORIES.has(item.category);
 }
 
-function healthyChoiceParagraphs(item: MenuItem): string[] {
-  const serving = `${item.servingOz} oz`;
-  const type = categoryLabel(item.category);
-
-  const intro = `${item.name} is a popular ${type} at Panda Express. A single ${serving} serving contains **${item.calories} calories**, **${item.protein}g of protein**, **${item.carbohydrates}g of carbohydrates**, and **${item.totalFat}g of fat**.`;
-
-  const paragraphs = [intro];
-
-  if (SIDE_CATEGORIES.has(item.category)) {
-    const greens = menuItems.find((m) => m.id === "super-greens");
-    if (greens && item.calories > greens.calories) {
-      paragraphs.push(
-        `Because it provides more energy and carbohydrates than lighter sides such as Super Greens (${greens.calories} calories per serving), portion size matters when you are watching total meal calories.`,
-      );
-    } else if (isLowCalorie(item)) {
-      paragraphs.push(
-        `Compared with many other Panda Express sides, ${item.name} is on the lighter end of the calorie range, which can make it easier to fit into a balanced plate.`,
-      );
-    }
-    paragraphs.push(
-      `If you are trying to reduce your calorie intake, consider pairing a smaller portion of ${item.name} with a lean entrée instead of combining it with multiple high calorie dishes.`,
-    );
-  } else if (ENTREE_CATEGORIES.has(item.category)) {
-    if (isHighProtein(item)) {
-      paragraphs.push(
-        `With ${item.protein}g of protein per serving, ${item.name} can help increase satiety and support muscle maintenance when paired with sensible sides.`,
-      );
-    }
-    if (item.calories >= 400) {
-      paragraphs.push(
-        `This entrée is higher in calories than many grilled options on the menu. Choosing Super Greens or Mixed Vegetables as a side can help balance your overall meal.`,
-      );
-    } else if (isLowCalorie(item)) {
-      paragraphs.push(
-        `${item.name} is one of the lower calorie entrée options at Panda Express, making it a practical choice when you want flavor without a very heavy calorie load.`,
-      );
-    }
-  } else if (item.category === "Appetizers") {
-    paragraphs.push(
-      `Appetizers are often enjoyed before or alongside a main entrée, so it helps to account for their calories when planning your full meal.`,
-    );
-  } else if (item.category === "Beverages") {
-    paragraphs.push(
-      `Liquid calories can add up quickly across a full meal. Checking the serving size and sugar content helps you stay aligned with your daily goals.`,
-    );
-  } else if (item.category === "Cub Meals") {
-    paragraphs.push(
-      `Cub Meals combine multiple menu components into one serving, so the listed nutrition reflects the full combo rather than a single entrée alone.`,
-    );
-  }
-
-  return paragraphs;
+function isSide(item: MenuItem): boolean {
+  return item.category === "Sides";
 }
 
-function macroParagraphs(item: MenuItem): string[] {
-  const paragraphs: string[] = [];
-
-  if (item.carbohydrates >= item.protein && item.carbohydrates >= item.totalFat) {
-    paragraphs.push(
-      `Most of the calories in ${item.name} come from carbohydrates, making it a substantial source of energy. This can be useful for active days or when you want a more filling side or entrée.`,
-    );
-  } else if (item.protein >= item.carbohydrates && item.protein >= item.totalFat) {
-    paragraphs.push(
-      `Protein contributes a large share of the nutrition profile for ${item.name}, which may help you feel satisfied longer when this item is part of a balanced meal.`,
-    );
-  } else if (item.totalFat >= item.protein && item.totalFat >= item.carbohydrates) {
-    paragraphs.push(
-      `A meaningful portion of the calories in ${item.name} comes from fat, which adds richness and flavor typical of stir fried or sauced Panda Express recipes.`,
-    );
-  } else {
-    paragraphs.push(
-      `${item.name} provides a mix of protein (${item.protein}g), carbohydrates (${item.carbohydrates}g), and fat (${item.totalFat}g) per ${item.servingOz} oz serving.`,
-    );
-  }
-
-  if (isHighProtein(item) && ENTREE_CATEGORIES.has(item.category)) {
-    paragraphs.push(
-      `The protein content can pair well with lighter vegetable sides when you want a meal that feels substantial without stacking multiple heavy starches.`,
-    );
-  } else if (isHighCarb(item)) {
-    paragraphs.push(
-      `The moderate to higher carbohydrate level can support energy needs, especially when combined with a protein rich entrée such as Grilled Teriyaki Chicken.`,
-    );
-  }
-
-  if (item.totalFat >= 15) {
-    paragraphs.push(
-      `Cooking oil and sauce ingredients contribute to the fat content and the familiar Panda Express flavor profile.`,
-    );
-  }
-
-  return paragraphs;
+function existingById(ids: readonly string[]): MenuItem[] {
+  return ids
+    .map((id) => getItemById(id))
+    .filter((row): row is MenuItem => Boolean(row));
 }
 
-function weightLossBullets(item: MenuItem): string[] {
-  const bullets: string[] = [];
-
-  if (SIDE_CATEGORIES.has(item.category) || isHighCarb(item)) {
-    bullets.push("Pair it with Super Greens instead of Fried Rice when you want fewer carbohydrates.");
+function cubCounterpart(item: MenuItem): MenuItem | undefined {
+  if (isCubLine(item)) {
+    const baseId = item.id.endsWith("-cub-meal-entree")
+      ? item.id.replace(/-cub-meal-entree$/, "")
+      : item.id.replace(/-cub-meal$/, "");
+    if (baseId === item.id) return undefined;
+    const match = getItemById(baseId);
+    return match && match.id !== item.id ? match : undefined;
   }
-  if (ENTREE_CATEGORIES.has(item.category)) {
-    bullets.push("Choose grilled chicken or vegetable forward entrées when you want leaner protein.");
-  } else {
-    bullets.push("Choose grilled chicken instead of breaded entrées when building your plate.");
-  }
-  bullets.push("Skip extra sugary sauces to reduce additional calories.");
-  bullets.push("Keep your total meal under your daily calorie target using our nutrition calculator.");
-
-  if (item.calories >= 500) {
-    bullets.unshift(
-      `Consider a smaller portion of ${item.name} or balance it with a very light side.`,
-    );
-  }
-
-  return bullets;
+  return getItemById(`${item.id}-cub-meal`) || getItemById(`${item.id}-cub-meal-entree`);
 }
 
-function getPairings(item: MenuItem): { pairings: MenuItemPairing[]; heading: string } {
-  if (SIDE_CATEGORIES.has(item.category)) {
-    const pairings = entreesRankedByProteinDesc
-      .filter((m) => !m.name.includes("Cub Meal"))
-      .slice(0, 4)
-      .map((m) => ({ id: m.id, name: m.name }));
-    return {
-      pairings,
-      heading: `Best Entrées to Pair with ${item.name}`,
-    };
-  }
+function categoryPeers(item: MenuItem): MenuItem[] {
+  return menuItems.filter(
+    (other) =>
+      other.id !== item.id &&
+      other.category === item.category &&
+      isCubLine(other) === isCubLine(item),
+  );
+}
 
-  if (ENTREE_CATEGORIES.has(item.category)) {
-    const pairings = LOW_CAL_SIDE_IDS.map((id) => menuItems.find((m) => m.id === id))
-      .filter((m): m is MenuItem => Boolean(m))
-      .slice(0, 4)
-      .map((m) => ({ id: m.id, name: m.name }));
-    return {
-      pairings,
-      heading: `Best Sides to Pair with ${item.name}`,
-    };
-  }
+function comboTotals(...rows: MenuItem[]) {
+  return rows.reduce(
+    (sum, row) => ({
+      calories: sum.calories + row.calories,
+      protein: sum.protein + row.protein,
+      carbohydrates: sum.carbohydrates + row.carbohydrates,
+      totalFat: sum.totalFat + row.totalFat,
+    }),
+    { calories: 0, protein: 0, carbohydrates: 0, totalFat: 0 },
+  );
+}
 
+function comboNote(item: MenuItem, partner: MenuItem): string {
+  const total = comboTotals(item, partner);
+  return `${total.calories} calories and ${total.protein}g protein together`;
+}
+
+function rotateById<T>(id: string, items: T[]): T[] {
+  if (items.length === 0) return items;
+  let hash = 0;
+  for (let i = 0; i < id.length; i += 1) hash = (hash + id.charCodeAt(i) * (i + 1)) % items.length;
+  return [...items.slice(hash), ...items.slice(0, hash)];
+}
+
+function joinList(parts: string[]): string {
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0];
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`;
+  return `${parts.slice(0, -1).join(", ")}, and ${parts[parts.length - 1]}`;
+}
+
+function whatIsParagraphs(item: MenuItem): string[] {
+  if (isSide(item)) {
+    return [
+      `${item.name} is a Panda Express side in the published menu data. On a Bowl, Plate, or Bigger Plate it fills the side slot next to one or more entrées.`,
+    ];
+  }
+  if (isEntree(item) && item.category === "Chicken") {
+    return [
+      `${item.name} is a chicken entrée. It can be ordered as one of the proteins on a Bowl, Plate, or Bigger Plate.`,
+    ];
+  }
+  if (isEntree(item) && item.category === "Chicken Breast") {
+    return [`${item.name} is a chicken breast entrée in the published menu data.`];
+  }
+  if (isEntree(item) && item.category === "Beef") {
+    return [
+      `${item.name} is a beef entrée. It can be selected as a protein on a Bowl, Plate, or Bigger Plate.`,
+    ];
+  }
+  if (isEntree(item) && item.category === "Seafood") {
+    return [`${item.name} is a seafood entrée in the published menu data.`];
+  }
+  if (isEntree(item) && item.category === "Vegetables") {
+    return [
+      `${item.name} is listed in the vegetables entrée group and can fill a protein or vegetable slot on a tray.`,
+    ];
+  }
+  if (isEntree(item) && item.category === "Specialty") {
+    return [`${item.name} is listed as a specialty entrée.`];
+  }
   if (item.category === "Appetizers") {
-    const pairings = entreesRankedByProteinDesc
-      .filter((m) => m.calories < 350 && !m.name.includes("Cub Meal"))
-      .slice(0, 4)
-      .map((m) => ({ id: m.id, name: m.name }));
+    return [
+      `${item.name} is an appetizer. Its listed values are added on top of any side and entrée already on the tray.`,
+    ];
+  }
+  if (item.category === "Beverages") {
+    return [
+      `${item.name} is a beverage listing. Drink calories and sugar sit on top of the food items in an order.`,
+    ];
+  }
+  if (item.category === "Soup") {
+    return [
+      `${item.name} is a soup listing and is counted separately from sides and entrées in the calculator.`,
+    ];
+  }
+  if (item.category === "Cub Meals") {
+    return [
+      `${item.name} is a Cub Meal combo listing. The published values are for that combo serving, not a single à la carte entrée.`,
+    ];
+  }
+  if (item.category === "More") {
+    return [
+      `${item.name} is an extra or condiment listing. The calculator adds its published serving when you include it.`,
+    ];
+  }
+  return [`${item.name} is listed in the ${item.category} group on this site.`];
+}
+
+function servingParagraphs(item: MenuItem): string[] {
+  const cub = cubCounterpart(item);
+  const paragraphs: string[] = [
+    `The published serving size for ${item.name} is ${item.servingOz} oz. The nutrition table on this page is for that serving, not for an entire Bowl or Plate.`,
+  ];
+
+  if (cub && isCubLine(item)) {
+    paragraphs.push(
+      `The matching standard serving is ${cub.name} at ${cub.servingOz} oz and ${cub.calories} calories, compared with ${item.servingOz} oz and ${item.calories} calories here.`,
+    );
+  } else if (cub) {
+    paragraphs.push(
+      `A Cub Meal listing also exists: ${cub.name} is ${cub.servingOz} oz and ${cub.calories} calories, compared with ${item.servingOz} oz and ${item.calories} calories for this serving.`,
+    );
+  }
+
+  if (isSide(item) || isEntree(item)) {
+    paragraphs.push(
+      `A Bowl uses one side plus one entrée. A Plate uses one side plus two entrées. A Bigger Plate uses one side plus three entrées. Adding ${item.name} fills one of those slots.`,
+    );
+  } else if (item.category === "Appetizers" || item.category === "Beverages" || item.category === "Soup" || item.category === "More") {
+    paragraphs.push(
+      `${item.name} is counted in addition to the side and entrée slots on a Bowl, Plate, or Bigger Plate.`,
+    );
+  }
+
+  return paragraphs;
+}
+
+function nutritionBreakdownParagraphs(item: MenuItem): string[] {
+  const fromProtein = item.protein * 4;
+  const fromCarbs = item.carbohydrates * 4;
+  const fromFat = item.totalFat * 9;
+  const estimated = fromProtein + fromCarbs + fromFat;
+  const contributions = [
+    { label: "carbohydrates", grams: item.carbohydrates, calories: fromCarbs },
+    { label: "fat", grams: item.totalFat, calories: fromFat },
+    { label: "protein", grams: item.protein, calories: fromProtein },
+  ].sort((a, b) => b.calories - a.calories || b.grams - a.grams);
+
+  const top = contributions[0];
+  const rankedLine = joinList(
+    contributions.map((row) => `${row.label} about ${row.calories} calories from ${row.grams}g`),
+  );
+  const paragraphs: string[] = [
+    `Ranking the listed macros by estimated calories (4 calories per gram of protein or carbohydrate, 9 per gram of fat), ${rankedLine}. ${top.label === "carbohydrates" ? "Carbohydrates are" : `${top.label.charAt(0).toUpperCase()}${top.label.slice(1)} is`} the largest energy source in this serving.`,
+  ];
+
+  if (Math.abs(estimated - item.calories) >= 15) {
+    paragraphs.push(
+      `Those estimated macro calories add up to about ${estimated}, compared with the listed total of ${item.calories}. Gaps like that are usually rounding in the published values.`,
+    );
+  } else {
+    paragraphs.push(
+      `Those estimated macro calories add up to about ${estimated}, which is close to the listed total of ${item.calories}.`,
+    );
+  }
+
+  if (item.sugars > 0 && item.carbohydrates > 0) {
+    const share = Math.round((item.sugars / item.carbohydrates) * 100);
+    paragraphs.push(
+      `Sugar is listed at ${item.sugars}g, which is ${share}% of the ${item.carbohydrates}g of carbohydrates in this serving.`,
+    );
+  }
+
+  const dv = Math.round((item.calories / 2000) * 100);
+  if (dv > 0) {
+    paragraphs.push(
+      `This serving is ${dv}% of a 2,000 calorie daily reference used on nutrition labels. That reference is a labeling tool, not a personal calorie target.`,
+    );
+  }
+
+  return paragraphs;
+}
+
+function sideComparisonSet(item: MenuItem): MenuItem[] {
+  const ids = isCubLine(item)
+    ? STANDARD_SIDE_IDS.map((id) => `${id}-cub-meal`)
+    : [...STANDARD_SIDE_IDS];
+  return existingById(ids).filter((row) => row.id !== item.id);
+}
+
+function namedComparisonPeers(item: MenuItem): MenuItem[] {
+  if (isSide(item)) return sideComparisonSet(item);
+  const peers = categoryPeers(item);
+  if (peers.length <= 6) return peers;
+  const byCal = [...peers].sort((a, b) => a.calories - b.calories || a.name.localeCompare(b.name));
+  const closest = [...peers].sort(
+    (a, b) =>
+      Math.abs(a.calories - item.calories) - Math.abs(b.calories - item.calories) ||
+      a.name.localeCompare(b.name),
+  );
+  const picked = new Map<string, MenuItem>();
+  for (const row of [
+    byCal[0],
+    byCal[byCal.length - 1],
+    byCal[Math.floor(byCal.length / 2)],
+    ...closest.slice(0, 3),
+  ]) {
+    if (row) picked.set(row.id, row);
+  }
+  return [...picked.values()];
+}
+
+function comparisonSection(item: MenuItem, peers: MenuItem[]): MenuItemArticleSection {
+  if (peers.length === 0) {
     return {
-      pairings,
-      heading: `Entrées That Pair Well with ${item.name}`,
+      id: "compare",
+      title: `How ${item.name} compares with similar items`,
+      paragraphs: [
+        `There are not enough other ${item.category.toLowerCase()} listings in the same group to rank ${item.name} against close peers. Use the related items at the bottom of this page for calorie and protein numbers from other menu listings.`,
+      ],
     };
   }
 
-  const pairings = itemsUnder300CaloriesAsc
-    .filter((m) => m.id !== item.id && !m.name.includes("Cub Meal"))
+  const ranked = [...peers, item].sort((a, b) => a.calories - b.calories || a.name.localeCompare(b.name));
+  const others = ranked.filter((row) => row.id !== item.id);
+  const list = joinList(others.map((row) => `${row.name} at ${row.calories} calories`));
+  const index = ranked.findIndex((row) => row.id === item.id);
+  const ratio = ranked.length === 1 ? 0 : index / (ranked.length - 1);
+  const place =
+    index === 0
+      ? "the lowest calorie listing in this group"
+      : index === ranked.length - 1
+        ? "the highest calorie listing in this group"
+        : ratio >= 0.66
+          ? "toward the higher end of the listed calorie range for this group"
+          : ratio <= 0.33
+            ? "toward the lower end of the listed calorie range for this group"
+            : "near the middle of the listed calorie range for this group";
+
+  const proteinBits = others
     .slice(0, 4)
-    .map((m) => ({ id: m.id, name: m.name }));
+    .map((row) => `${row.name} at ${row.protein}g protein`);
 
   return {
-    pairings,
-    heading: `Related Lower Calorie Options`,
+    id: "compare",
+    title: `How ${item.name} compares with similar items`,
+    paragraphs: [
+      `${list}. That places ${item.name} as ${place}.`,
+      proteinBits.length > 0
+        ? `${item.name} lists ${item.protein}g of protein. For reference, ${joinList(proteinBits)}.`
+        : `${item.name} lists ${item.protein}g of protein in this serving.`,
+    ],
   };
 }
 
-function buildFaqs(item: MenuItem): MenuItemFaq[] {
-  const faqs: MenuItemFaq[] = [
-    {
-      question: `How many calories are in Panda Express ${item.name}?`,
-      answer: `One ${item.servingOz} oz serving of ${item.name} contains ${item.calories} calories, with ${item.protein}g of protein, ${item.carbohydrates}g of carbohydrates, and ${item.totalFat}g of fat according to official Panda Express nutrition data.`,
-    },
-    {
-      question: `Does ${item.name} contain a lot of carbohydrates?`,
-      answer: isHighCarb(item)
-        ? `Yes. One serving contains ${item.carbohydrates}g of carbohydrates, which is relatively high compared with lighter sides such as Super Greens.`
-        : `One serving contains ${item.carbohydrates}g of carbohydrates. This is moderate compared with noodle and rice sides on the menu.`,
-    },
-    {
-      question: `Can I include ${item.name} in a balanced diet?`,
-      answer: `Yes. It can fit into a balanced diet when paired with appropriate portions and complementary menu items based on your calorie and nutrition goals.`,
-    },
-  ];
-
-  if (hasWheat(item)) {
-    faqs.splice(2, 0, {
-      question: `Is ${item.name} gluten free?`,
-      answer: `No. ${item.name} contains wheat and is generally not considered gluten free. Always verify allergen information with Panda Express before ordering.`,
-    });
-  } else {
-    faqs.splice(2, 0, {
-      question: `Is ${item.name} gluten free?`,
-      answer: `Based on listed allergens, ${item.name} does not list wheat. Cross contact is still possible in restaurant kitchens, so confirm with staff if you have celiac disease or gluten sensitivity.`,
-    });
+function proteinComparisonParagraph(item: MenuItem, peers: MenuItem[]): string | undefined {
+  if (peers.length < 2) return undefined;
+  const ranked = [...peers, item].sort((a, b) => b.protein - a.protein || a.name.localeCompare(b.name));
+  const spread = ranked[0].protein - ranked[ranked.length - 1].protein;
+  if (spread < 8 && item.protein < 20) return undefined;
+  const top = ranked[0];
+  const index = ranked.findIndex((row) => row.id === item.id);
+  if (top.id === item.id) {
+    return `${item.name} has the highest listed protein in this group at ${item.protein}g. ${ranked[1].name} is next at ${ranked[1].protein}g.`;
   }
-
-  if (isKetoFriendly(item)) {
-    faqs.push({
-      question: `Is ${item.name} keto friendly?`,
-      answer: `With ${item.carbohydrates}g of carbohydrates per serving, ${item.name} may fit into a keto style meal plan more easily than higher carb rice or noodle sides, depending on your daily carb limit.`,
-    });
-  } else if (item.carbohydrates >= 25) {
-    faqs.push({
-      question: `Is ${item.name} keto friendly?`,
-      answer: `With ${item.carbohydrates}g of carbohydrates per serving, ${item.name} is generally not ideal for a strict keto diet. Consider Super Greens or grilled protein options instead.`,
-    });
+  if (item.protein >= 20 || index <= 2) {
+    return `${item.name} lists ${item.protein}g of protein. ${top.name} is the highest in this group at ${top.protein}g.`;
   }
-
-  if (ENTREE_CATEGORIES.has(item.category) && isHighProtein(item)) {
-    faqs.push({
-      question: `Is ${item.name} high in protein?`,
-      answer: `Yes. ${item.name} provides ${item.protein}g of protein per serving, which is among the stronger protein options on the Panda Express menu.`,
-    });
-  }
-
-  if (item.allergens.length === 0) {
-    faqs.push({
-      question: `What allergens are in ${item.name}?`,
-      answer: `According to published Panda Express allergen information, ${item.name} does not list major allergens. Shared cooking equipment may still cause cross contact.`,
-    });
-  }
-
-  return faqs;
+  return undefined;
 }
 
-function allergyParagraphs(item: MenuItem): string[] {
-  if (item.allergens.length === 0) {
-    return [
-      `According to official Panda Express allergen information, ${item.name} does not list major allergens on the published chart.`,
-      `Because Panda Express prepares food using shared cooking equipment, cross contact with other allergens may still occur. Customers with severe food allergies should always verify ingredients and preparation methods directly with their local restaurant before ordering.`,
-    ];
+function calorieShiftParagraph(item: MenuItem, peers: MenuItem[]): string | undefined {
+  if (peers.length < 2) return undefined;
+  const lowest = [...peers].sort((a, b) => a.calories - b.calories)[0];
+  const highest = [...peers].sort((a, b) => b.calories - a.calories)[0];
+  if (lowest.calories === highest.calories) return undefined;
+  if (item.calories <= lowest.calories) {
+    return `Choosing ${item.name} instead of ${highest.name} reduces the published calories for that slot by ${highest.calories - item.calories}.`;
+  }
+  return `Choosing ${item.name} instead of ${lowest.name} adds ${item.calories - lowest.calories} listed calories to that slot.`;
+}
+
+function ensurePartners(item: MenuItem, preferred: MenuItem[], count: number): MenuItem[] {
+  const seen = new Set<string>([item.id]);
+  const out: MenuItem[] = [];
+  for (const row of [...preferred, ...existingById(FALLBACK_IDS), ...categoryPeers(item)]) {
+    if (!row || seen.has(row.id)) continue;
+    seen.add(row.id);
+    out.push(row);
+    if (out.length >= count) break;
+  }
+  return out;
+}
+
+function comboPartners(item: MenuItem): MenuItem[] {
+  if (isSide(item)) {
+    const gtc = getItemById("grilled-teriyaki-chicken");
+    const rest = existingById([...ENTREE_POOL_IDS]).filter(
+      (row) => !isCubLine(row) && row.id !== "grilled-teriyaki-chicken",
+    );
+    return ensurePartners(item, [gtc, ...rotateById(item.id, rest)].filter((row): row is MenuItem => Boolean(row)), 3);
+  }
+  if (isEntree(item)) {
+    const sideIds = isCubLine(item)
+      ? (["super-greens-cub-meal", "chow-mein-cub-meal", "fried-rice-cub-meal"] as const)
+      : (["super-greens", "chow-mein", "fried-rice"] as const);
+    return ensurePartners(item, existingById(sideIds), 3);
+  }
+  if (item.category === "Appetizers") {
+    return ensurePartners(
+      item,
+      rotateById(
+        item.id,
+        existingById(["grilled-teriyaki-chicken", "broccoli-beef", "orange-chicken", "string-bean-chicken-breast"]),
+      ),
+      3,
+    );
+  }
+  if (item.category === "Beverages") {
+    return ensurePartners(item, existingById(["orange-chicken", "grilled-teriyaki-chicken", "chow-mein"]), 3);
+  }
+  return ensurePartners(item, existingById(["orange-chicken", "chow-mein", "super-greens"]), 3);
+}
+
+function pairingPartners(item: MenuItem, usedIds: Set<string>): MenuItem[] {
+  const pool = existingById([
+    "honey-walnut-shrimp",
+    "black-pepper-sirloin-steak",
+    "kung-pao-chicken",
+    "white-steamed-rice",
+    "chow-fun",
+    "mushroom-chicken",
+    "string-bean-chicken-breast",
+    "beijing-beef",
+  ]).filter((row) => row.id !== item.id && !usedIds.has(row.id));
+  return ensurePartners(item, rotateById(item.id, pool), 3);
+}
+
+function mealIntro(item: MenuItem): string {
+  if (isSide(item)) {
+    return `Each line is one listed entrée serving plus this ${item.servingOz} oz side. Totals add the published serving values only.`;
+  }
+  if (isEntree(item)) {
+    return `Each line is this entrée plus one listed side serving. A Plate with two entrées would add another entrée on top of these totals.`;
+  }
+  if (item.category === "Appetizers") {
+    return `Each line is this appetizer plus one listed entrée, before a side.`;
+  }
+  if (item.category === "Beverages") {
+    return `Each line is this drink plus one listed food item.`;
+  }
+  return `Each line adds the published serving of ${item.name} to one other menu item.`;
+}
+
+function dietaryParagraphs(item: MenuItem): string[] {
+  const paragraphs: string[] = [];
+  const fromProtein = item.protein * 4;
+  const fromCarbs = item.carbohydrates * 4;
+  const fromFat = item.totalFat * 9;
+
+  if (fromCarbs >= fromProtein && fromCarbs >= fromFat) {
+    paragraphs.push(
+      `Carbohydrates are the largest calorie source in the listed macros for ${item.name}. That is a description of this serving, not a diet recommendation.`,
+    );
+  } else if (fromFat >= fromProtein && fromFat >= fromCarbs) {
+    paragraphs.push(
+      `Fat is the largest calorie source in the listed macros for ${item.name}. That is a description of this serving, not a diet recommendation.`,
+    );
+  } else {
+    paragraphs.push(
+      `Protein is the largest calorie source in the listed macros for ${item.name}. That is a description of this serving, not a diet recommendation.`,
+    );
   }
 
-  const list = item.allergens.join(", ");
+  if (item.category === "Beverages" && item.sugars > 0) {
+    paragraphs.push(
+      `Sugar is listed at ${item.sugars}g for this ${item.servingOz} oz serving. That amount is in addition to sugar from food items on the same tray.`,
+    );
+  } else if (isSide(item) && item.carbohydrates >= 40) {
+    const greens = getItemById(isCubLine(item) ? "super-greens-cub-meal" : "super-greens");
+    if (greens && greens.id !== item.id) {
+      paragraphs.push(
+        `${greens.name} lists ${greens.carbohydrates}g of carbohydrates per ${greens.servingOz} oz, which is ${item.carbohydrates - greens.carbohydrates}g lower than this serving.`,
+      );
+    }
+  }
+
+  paragraphs.push(
+    `This page only uses the published fields for calories, protein, carbohydrates, total fat, sugar, serving size, and allergen tags. Sodium, fiber, and ingredients are not in the dataset used here, so they are not estimated.`,
+  );
+
+  return paragraphs;
+}
+
+function allergenParagraphs(item: MenuItem): string[] {
+  if (item.allergens.length > 0) {
+    return [
+      `Published allergen tags for ${item.name} list ${item.allergens.join(", ")}. Shared cooking surfaces can still cause cross contact. Confirm with Panda Express before ordering.`,
+    ];
+  }
   return [
-    `According to official Panda Express allergen information, ${item.name} contains **${list}**.`,
-    `Because Panda Express prepares food using shared cooking equipment, cross contact with other allergens may occur. Customers with severe food allergies should always verify ingredients and preparation methods directly with their local restaurant before ordering.`,
+    `The allergen tags used on this site do not list a major allergen for ${item.name}. Shared cooking surfaces can still cause cross contact. Confirm with Panda Express before ordering.`,
   ];
+}
+
+function buildFaqs(item: MenuItem, partners: MenuItem[], comparePeers: MenuItem[]): MenuItemFaq[] {
+  const faqs: MenuItemFaq[] = [
+    {
+      question: `How many calories are in ${item.name}?`,
+      answer: `${item.calories} calories are listed for the ${item.servingOz} oz serving.`,
+    },
+  ];
+
+  const partner = partners[0];
+  if (partner) {
+    const total = comboTotals(item, partner);
+    faqs.push({
+      question: `How many calories are ${item.name} and ${partner.name} together?`,
+      answer: `Using the listed servings, the combination is ${total.calories} calories and ${total.protein}g protein.`,
+    });
+  }
+
+  const lowest = [...comparePeers].sort((a, b) => a.calories - b.calories)[0];
+  if (lowest && lowest.id !== item.id) {
+    const diff = item.calories - lowest.calories;
+    faqs.push({
+      question: `How does ${item.name} compare with ${lowest.name}?`,
+      answer:
+        diff >= 0
+          ? `${item.name} is ${item.calories} calories per ${item.servingOz} oz. ${lowest.name} is ${lowest.calories} calories per ${lowest.servingOz} oz, which is ${diff} fewer listed calories.`
+          : `${item.name} is ${item.calories} calories per ${item.servingOz} oz. ${lowest.name} is ${lowest.calories} calories per ${lowest.servingOz} oz. ${item.name} is ${Math.abs(diff)} fewer listed calories.`,
+    });
+  }
+
+  const cub = cubCounterpart(item);
+  if (cub) {
+    faqs.push({
+      question: `How does this serving compare with ${cub.name}?`,
+      answer: `This serving is ${item.servingOz} oz and ${item.calories} calories. ${cub.name} is ${cub.servingOz} oz and ${cub.calories} calories.`,
+    });
+  }
+
+  if (item.allergens.length > 0) {
+    faqs.push({
+      question: `What allergens are listed for ${item.name}?`,
+      answer: `The menu data lists ${item.allergens.join(", ")}. Confirm with Panda Express because of possible cross contact.`,
+    });
+  }
+
+  if (item.category === "Beverages") {
+    faqs.push({
+      question: `How much sugar is in ${item.name}?`,
+      answer: `${item.sugars}g of sugar is listed for the ${item.servingOz} oz serving.`,
+    });
+  } else if (isEntree(item) && item.protein >= 15) {
+    const top = [...categoryPeers(item), item].sort((a, b) => b.protein - a.protein)[0];
+    if (top && top.id !== item.id) {
+      faqs.push({
+        question: `Does ${item.name} have more protein than ${top.name}?`,
+        answer: `No. ${top.name} lists ${top.protein}g of protein. ${item.name} lists ${item.protein}g.`,
+      });
+    } else if (top && top.id === item.id && categoryPeers(item)[0]) {
+      const next = [...categoryPeers(item)].sort((a, b) => b.protein - a.protein)[0];
+      faqs.push({
+        question: `Does ${item.name} have more protein than ${next.name}?`,
+        answer: `Yes, based on the listed values. ${item.name} has ${item.protein}g of protein. ${next.name} has ${next.protein}g.`,
+      });
+    }
+  } else if (isSide(item)) {
+    const greens = getItemById(isCubLine(item) ? "super-greens-cub-meal" : "super-greens");
+    if (greens && greens.id !== item.id) {
+      faqs.push({
+        question: `How many carbohydrates are in ${item.name} compared with ${greens.name}?`,
+        answer: `${item.name} lists ${item.carbohydrates}g of carbohydrates. ${greens.name} lists ${greens.carbohydrates}g per ${greens.servingOz} oz.`,
+      });
+    }
+  }
+
+  if (faqs.length < 4) {
+    faqs.push({
+      question: `What is the serving size of ${item.name}?`,
+      answer: `The listed serving size is ${item.servingOz} oz.`,
+    });
+  }
+
+  return faqs.slice(0, 6);
+}
+
+function resourceLinks(item: MenuItem): MenuItemResourceLink[] {
+  const links: MenuItemResourceLink[] = [
+    { href: "/", label: "Nutrition Calculator" },
+    { href: "/meal-builder", label: "Meal Builder" },
+    { href: "/panda-express-menu", label: "Full Menu Nutrition" },
+  ];
+  if (item.allergens.length > 0) {
+    links.push({ href: "/panda-express-allergen-menu", label: "Allergen Menu" });
+  }
+  if (item.protein >= 20 && isEntree(item)) {
+    links.push({ href: "/guides/high-proteins-meals", label: "High Protein Meals Guide" });
+  } else if (isSide(item) && item.calories >= 400) {
+    links.push({ href: "/guides/low-calories-options", label: "Low Calorie Options Guide" });
+  }
+  links.push({ href: "/data-sources", label: "Data Sources" });
+  return links;
+}
+
+export function getComparableItems(item: MenuItem, limit = 4): MenuItem[] {
+  const peers = categoryPeers(item);
+  const pool = peers.length > 0 ? peers : menuItems.filter((other) => other.id !== item.id);
+  return pool
+    .sort(
+      (a, b) =>
+        Math.abs(a.calories - item.calories) - Math.abs(b.calories - item.calories) ||
+        a.name.localeCompare(b.name),
+    )
+    .slice(0, limit);
 }
 
 export function generateMenuItemArticle(item: MenuItem): MenuItemArticle {
-  const { pairings, heading: pairingsHeading } = getPairings(item);
+  const comparePeers = namedComparisonPeers(item);
+  const mealPartners = comboPartners(item);
+  const mealCombos: MenuItemPairing[] = mealPartners.map((partner) => ({
+    id: partner.id,
+    name: partner.name,
+    note: comboNote(item, partner),
+  }));
+  const pairings: MenuItemPairing[] = pairingPartners(
+    item,
+    new Set(mealPartners.map((row) => row.id)),
+  ).map((partner) => ({
+    id: partner.id,
+    name: partner.name,
+    note: comboNote(item, partner),
+  }));
 
   const sections: MenuItemArticleSection[] = [
     {
-      id: "healthy-choice",
-      title: `Is ${item.name} a Healthy Choice?`,
-      paragraphs: healthyChoiceParagraphs(item),
+      id: "what-is",
+      title: `What is ${item.name}?`,
+      paragraphs: whatIsParagraphs(item),
     },
     {
-      id: "macro-breakdown",
-      title: "Protein, Carbs, and Fat Breakdown",
-      paragraphs: macroParagraphs(item),
+      id: "breakdown",
+      title: "Nutrition breakdown",
+      paragraphs: nutritionBreakdownParagraphs(item),
     },
     {
-      id: "weight-loss",
-      title: `Is ${item.name} Good for Weight Loss?`,
-      paragraphs: [
-        `Whether ${item.name} fits into a weight loss plan depends on your overall calorie intake and how it fits within the rest of your meal.`,
-        `If you are aiming to lose weight, you may want to:`,
-      ],
-      bullets: weightLossBullets(item),
+      id: "serving",
+      title: "Serving size and portion context",
+      paragraphs: servingParagraphs(item),
     },
+    comparisonSection(item, comparePeers),
     {
-      id: "pairings",
-      title: pairingsHeading,
-      paragraphs: pairings.length
-        ? [
-            SIDE_CATEGORIES.has(item.category)
-              ? `Many customers combine ${item.name} with protein rich entrées to create a more balanced meal. Popular combinations include:`
-              : ENTREE_CATEGORIES.has(item.category)
-                ? `Pairing ${item.name} with lighter sides can help keep your full plate within your calorie goals. Common pairings include:`
-                : `These menu items are often considered alongside ${item.name}:`,
-          ]
-        : [`Browse our full menu to find items that complement ${item.name} based on your goals.`],
-    },
-    {
-      id: "allergy-info",
-      title: "Allergy Information",
-      paragraphs: allergyParagraphs(item),
-    },
-    {
-      id: "final-thoughts",
-      title: "Final Thoughts",
-      paragraphs: [
-        `${item.name} remains a popular Panda Express ${categoryLabel(item.category)} for customers who want familiar flavors and straightforward nutrition information. While every item has a different calorie and macro profile, it can still be part of a balanced meal when paired thoughtfully and consumed in portions that match your goals.`,
-        `Use our Panda Express Nutrition Calculator to compare ${item.name} with other menu items and build a meal that matches your calorie and nutrition goals.`,
-      ],
+      id: "meal-combos",
+      title: `How ${item.name} changes a complete meal`,
+      paragraphs: [mealIntro(item)],
     },
   ];
 
+  const shift = calorieShiftParagraph(item, comparePeers);
+  if (shift) {
+    sections.push({
+      id: "calorie-shift",
+      title: "Lower and higher calorie comparisons",
+      paragraphs: [shift],
+    });
+  }
+
+  const proteinText = proteinComparisonParagraph(item, categoryPeers(item));
+  if (proteinText) {
+    sections.push({
+      id: "protein-compare",
+      title: "Protein comparison",
+      paragraphs: [proteinText],
+    });
+  }
+
+  sections.push({
+    id: "allergens",
+    title: "Allergen information",
+    paragraphs: allergenParagraphs(item),
+  });
+
+  sections.push({
+    id: "dietary",
+    title: "Dietary considerations",
+    paragraphs: dietaryParagraphs(item),
+  });
+
+  sections.push({
+    id: "pairings",
+    title: `Relevant pairings with ${item.name}`,
+    paragraphs: [
+      `These are other listed menu items added to ${item.name}. Each total uses published serving values.`,
+    ],
+  });
+
   return {
+    overview: `One ${item.servingOz} oz serving of ${item.name} contains ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbohydrates, and ${item.totalFat}g total fat.`,
     sections,
-    faqs: buildFaqs(item),
+    faqs: buildFaqs(item, mealPartners, comparePeers),
+    mealCombos,
     pairings,
-    pairingsHeading,
+    pairingsHeading: `Relevant pairings with ${item.name}`,
+    mealBuilderCta: `Add ${item.name} in Meal Builder or the nutrition calculator to see how extra sides, entrées, or a drink change the combined totals.`,
+    resourceLinks: resourceLinks(item),
   };
 }

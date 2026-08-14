@@ -19,7 +19,7 @@ function renderInlineBold(text: string) {
   );
 }
 
-export function MenuItemArticle({ article, itemName }: Props) {
+export function MenuItemArticle({ article }: Props) {
   return (
     <div className="max-w-3xl mx-auto mt-12 space-y-10 article-content">
       {article.sections.map((section) => (
@@ -36,6 +36,22 @@ export function MenuItemArticle({ article, itemName }: Props) {
               <p key={idx}>{renderInlineBold(paragraph)}</p>
             ))}
 
+            {section.id === "meal-combos" && article.mealCombos.length > 0 && (
+              <ul className="list-disc pl-6 space-y-2 marker:text-primary">
+                {article.mealCombos.map((combo) => (
+                  <li key={combo.id}>
+                    <Link
+                      href={`/item/${combo.id}`}
+                      className="text-primary font-semibold hover:underline"
+                    >
+                      {combo.name}
+                    </Link>
+                    {combo.note ? `: ${combo.note}` : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {section.id === "pairings" && article.pairings.length > 0 && (
               <ul className="list-disc pl-6 space-y-2 marker:text-primary">
                 {article.pairings.map((pairing) => (
@@ -46,21 +62,18 @@ export function MenuItemArticle({ article, itemName }: Props) {
                     >
                       {pairing.name}
                     </Link>
+                    {pairing.note ? `: ${pairing.note}` : null}
                   </li>
                 ))}
               </ul>
             )}
 
-            {section.bullets && section.bullets.length > 0 && (
+            {section.bullets && section.bullets.length > 0 && section.id !== "pairings" && (
               <ul className="list-disc pl-6 space-y-2 marker:text-primary">
                 {section.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
-            )}
-
-            {section.id === "weight-loss" && (
-              <p>Moderation is usually more important than eliminating a favorite menu item completely.</p>
             )}
           </div>
         </article>
@@ -98,18 +111,46 @@ export function MenuItemArticle({ article, itemName }: Props) {
         </div>
       </section>
 
-      <div className="rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8 text-center">
-        <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed mb-4">
-          Compare {itemName} with other Panda Express menu items and build a full
-          meal in seconds.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground calculator-font hover:bg-primary/90 transition-colors"
+      <section aria-labelledby="build-meal-heading">
+        <h2
+          id="build-meal-heading"
+          className="text-2xl md:text-3xl font-bold text-foreground calculator-font mb-4 pb-2 border-b border-border/50 scroll-mt-24"
         >
-          Open Nutrition Calculator
-        </Link>
-      </div>
+          Build this meal
+        </h2>
+        <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed mb-4">
+          {article.mealBuilderCta}
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/meal-builder#builder"
+            className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground calculator-font hover:bg-primary/90 transition-colors"
+          >
+            Open Meal Builder
+          </Link>
+          <Link
+            href="/#calculator"
+            className="inline-flex items-center justify-center rounded-lg border border-border px-6 py-3 text-sm font-semibold text-foreground calculator-font hover:bg-muted/50 transition-colors"
+          >
+            Open Nutrition Calculator
+          </Link>
+        </div>
+      </section>
+
+      {article.resourceLinks.length > 0 && (
+        <nav aria-label="Related pages" className="text-sm calculator-font">
+          <p className="text-muted-foreground mb-2">Related pages</p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+            {article.resourceLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-primary font-semibold hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </div>
   );
 }

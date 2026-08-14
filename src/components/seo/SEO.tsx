@@ -27,7 +27,6 @@ export interface SEOProps {
 export const SEO = ({
   title,
   description,
-  keywords,
   ogImage = `${BASE_URL}/panda-express-menu.webp`,
   ogType = "website",
   noindex = false,
@@ -78,7 +77,6 @@ export const SEO = ({
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robotsContent.join(", ")} />
       <link rel="canonical" href={currentUrl} />
 

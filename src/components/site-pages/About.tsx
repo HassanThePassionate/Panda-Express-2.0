@@ -373,19 +373,12 @@ const About = () => {
                 published nutrition information changes. Read our full process
                 on the{" "}
                 <Link
-                  href="/editorial-policy"
-                  className="text-primary font-semibold hover:underline"
-                >
-                  Editorial Policy
-                </Link>{" "}
-                and{" "}
-                <Link
                   href="/data-sources"
                   className="text-primary font-semibold hover:underline"
                 >
                   Data Sources
                 </Link>{" "}
-                pages.
+                page.
               </p>
               <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
                 Nutrition information can change because of recipe updates,

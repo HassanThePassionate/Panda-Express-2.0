@@ -64,15 +64,9 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
     typeof input.ogImage === "string" && input.ogImage.length > 0
       ? input.ogImage
       : defaultOgImage;
-  const keywords =
-    typeof input.keywords === "string"
-      ? input.keywords.split(",").map((k) => k.trim()).filter(Boolean)
-      : input.keywords;
-
   return {
     title,
     description: input.description,
-    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: { canonical },
     robots: robotsValue(input),
     openGraph: {

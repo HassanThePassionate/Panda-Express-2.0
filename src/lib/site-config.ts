@@ -14,7 +14,6 @@ export const SITE_RESPONSE_TIME =
 export const PAGE_LAST_UPDATED = {
   about: "2026-08-14",
   contact: "2026-04-29",
-  editorialPolicy: "2026-07-06",
   dataSources: "2026-07-06",
   disclaimer: "2026-07-06",
   privacy: "2026-04-29",
@@ -34,7 +33,6 @@ export const POPULAR_PAGES = [
 
 export const TRUST_LINKS = [
   { href: "/about", label: "About" },
-  { href: "/editorial-policy", label: "Editorial Policy" },
   { href: "/data-sources", label: "Data Sources" },
   { href: "/disclaimer", label: "Disclaimer" },
   { href: "/privacy", label: "Privacy Policy" },

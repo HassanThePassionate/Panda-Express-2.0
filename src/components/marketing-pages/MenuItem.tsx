@@ -1,18 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useMenuData } from "@/hooks/useMenuData";
 import {
-  ArrowLeft,
   Flame,
   Beef,
   Wheat,
   Droplets,
-  Cookie,
   AlertTriangle,
   TrendingUp,
   Info,
@@ -22,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { getCategoryColor } from "@/data/menuData";
-import { generateMenuItemArticle } from "@/lib/menu-item/generateMenuItemArticle";
+import { generateMenuItemArticle, getComparableItems } from "@/lib/menu-item/generateMenuItemArticle";
 import { MenuItemArticle } from "@/components/marketing-pages/MenuItemArticle";
 
 type MenuItemClientProps = {
@@ -30,7 +27,6 @@ type MenuItemClientProps = {
 };
 
 const MenuItem = ({ id }: MenuItemClientProps) => {
-  const router = useRouter();
   const { menuItems } = useMenuData();
 
   const item = menuItems.find((m) => m.id === id);
@@ -74,9 +70,7 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
   };
 
   // Find related items (same category, excluding current item)
-  const relatedItems = menuItems
-    .filter((m) => m.category === item.category && m.id !== item.id)
-    .slice(0, 4);
+  const relatedItems = getComparableItems(item, 4);
 
   const article = generateMenuItemArticle(item);
 
@@ -144,19 +138,10 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
                       >
                         {item.category}
                       </Badge>
-                      {item.allergens.length === 0 && (
-                        <Badge
-                          variant="outline"
-                          className="border-emerald-500/50 text-emerald-700 calculator-font"
-                        >
-                          <AlertTriangle className="h-3 w-3 mr-1" />
-                          Allergen Free
-                        </Badge>
-                      )}
                     </div>
 
                     <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-3 calculator-font">
-                      {item.name} — Panda Express Nutrition Facts
+                      Panda Express {item.name} Nutrition Facts
                     </h1>
 
                     <p className="text-base text-muted-foreground mb-4 calculator-font">
@@ -259,7 +244,7 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               <div className="flex items-center gap-2 mb-6">
                 <TrendingUp className="h-5 w-5 text-primary" />
                 <h2 className="text-xl font-bold text-foreground calculator-font">
-                  Nutrition table
+                  Nutrition Facts
                 </h2>
               </div>
 
@@ -353,15 +338,12 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               </div>
 
               {item.allergens.length === 0 ? (
-                <div className="text-center py-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 mb-4">
-                    <AlertTriangle className="h-8 w-8 text-emerald-600" />
-                  </div>
-                  <p className="font-semibold text-foreground calculator-font mb-1">
-                    Allergen Free
-                  </p>
+                <div className="space-y-3">
                   <p className="text-sm text-muted-foreground calculator-font">
-                    This item does not contain any common allergens.
+                    The published allergen tags used on this site do not list a
+                    major allergen for {item.name}. Shared cooking surfaces can
+                    still cause cross contact. Confirm with Panda Express before
+                    ordering.
                   </p>
                 </div>
               ) : (
@@ -396,7 +378,6 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
 
           <MenuItemArticle article={article} itemName={item.name} />
 
-          {/* Related Items */}
           {relatedItems.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -405,10 +386,10 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               className="mt-12"
             >
               <h2 className="text-2xl font-bold text-foreground mb-6 calculator-font">
-                Compare with similar items
+                Related Items
               </h2>
               <p className="text-sm text-muted-foreground calculator-font mb-6">
-                Same category ({item.category}) picks you can open in a new tab to compare calories and macros.
+                Other menu listings closest in calories to {item.name}.
               </p>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {relatedItems.map((relatedItem) => (
@@ -421,48 +402,15 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
                       <h3 className="font-semibold text-foreground mb-2 calculator-font line-clamp-2">
                         {relatedItem.name}
                       </h3>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground calculator-font">
-                          {relatedItem.calories} cal
-                        </span>
-                        <span className="text-sm font-semibold text-primary calculator-font">
-                          {relatedItem.protein}g protein
-                        </span>
-                      </div>
+                      <p className="text-sm text-muted-foreground calculator-font">
+                        {relatedItem.calories} cal · {relatedItem.protein}g protein · {relatedItem.carbohydrates}g carbs · {relatedItem.totalFat}g fat
+                      </p>
                     </Card>
                   </Link>
                 ))}
               </div>
             </motion.div>
           )}
-
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-12 text-center"
-          >
-            <Card className="p-8 bg-gradient-to-br from-primary/10 via-accent/5 to-primary/5 border-primary/20">
-              <h3 className="text-2xl font-bold text-foreground mb-4 calculator-font">
-                Build a full meal
-              </h3>
-              <p className="text-muted-foreground mb-6 calculator-font">
-                Add this item and more to the calculator to see combined calories,
-                protein, carbs, fat, and sodium.
-              </p>
-              <Button
-                onClick={() => {
-                  router.push("/#calculator");
-                }}
-                size="lg"
-                className="calculator-font"
-              >
-                Add to Calculator
-                <ArrowLeft className="ml-2 h-4 w-4 rotate-180" />
-              </Button>
-            </Card>
-          </motion.div>
         </section>
       </main>
 

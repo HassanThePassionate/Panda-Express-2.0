@@ -110,24 +110,6 @@ export const CONTACT_FAQS: PageFaq[] = [
   },
 ];
 
-export const EDITORIAL_FAQS: PageFaq[] = [
-  {
-    question: "How is nutrition content researched and published?",
-    answer:
-      "We research calculator entries, guides, and articles using official Panda Express nutrition disclosures, then review menu updates before publishing.",
-  },
-  {
-    question: "How often is the nutrition data reviewed?",
-    answer:
-      "We review published nutrition information regularly and update our calculator and related pages when official disclosures change.",
-  },
-  {
-    question: "Can I report an error in the nutrition data?",
-    answer:
-      "Yes. Use the Contact page. Reports are reviewed, and verified corrections are reflected in the calculator and related content.",
-  },
-];
-
 export const DATA_SOURCES_FAQS: PageFaq[] = [
   {
     question: "Where does the nutrition data come from?",
@@ -143,24 +125,6 @@ export const DATA_SOURCES_FAQS: PageFaq[] = [
     question: "Is this an official Panda Express website?",
     answer:
       "No. PandaExpressNutritionCalcu.com is an independent educational resource and is not affiliated with Panda Express or Panda Restaurant Group.",
-  },
-];
-
-export const LOCATIONS_FAQS: PageFaq[] = [
-  {
-    question: "How do I find a Panda Express location on this site?",
-    answer:
-      "Open the Locations directory, choose a state, then a city to see nearby restaurants with address, hours, and service details.",
-  },
-  {
-    question: "Do location pages include nutrition information?",
-    answer:
-      "Location pages help you find a nearby restaurant. Use the nutrition calculator or meal builder to check calories, macros, and allergens before you visit.",
-  },
-  {
-    question: "Are store hours always up to date?",
-    answer:
-      "Hours and services can change. Confirm current hours and availability with the restaurant before you go.",
   },
 ];
 

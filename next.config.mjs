@@ -19,6 +19,13 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/locations", destination: "/", permanent: true },
+      { source: "/locations/:path*", destination: "/", permanent: true },
+      { source: "/editorial-policy", destination: "/data-sources", permanent: true },
+    ];
+  },
   async headers() {
     const security = [
       { key: "X-Content-Type-Options", value: "nosniff" },

@@ -254,7 +254,7 @@ export function getFAQSchema() {
         name: "Does Panda Express nutrition information include sodium?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, nutrition information can include sodium along with calories, protein, carbohydrates, fat, and sugar. Checking sodium is especially useful when comparing different entrées, sides, and complete meal combinations.",
+          text: "Official Panda Express nutrition materials include sodium. This calculator uses the same published menu data for calories, protein, carbohydrates, fat, and sugar. For sodium milligrams, check the nutrition PDF or confirm with Panda Express before you order.",
         },
       },
       {
@@ -498,7 +498,7 @@ export const getNutritionFactsSchema = (
   return {
     "@context": "https://schema.org",
     "@type": "NutritionInformation",
-    name: `${input.name} — nutrition facts`,
+    name: `${input.name} nutrition facts`,
     description: `Published nutrition values for Panda Express ${input.name} (${input.servingSize}).`,
     calories: `${input.calories} calories`,
     proteinContent: `${input.protein} g`,
@@ -509,7 +509,7 @@ export const getNutritionFactsSchema = (
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": input.pageUrl,
-      name: `${input.name} — Panda Express Nutrition Facts`,
+      name: `${input.name} Panda Express Nutrition Facts`,
       url: input.pageUrl,
       isPartOf: {
         "@type": "WebSite",

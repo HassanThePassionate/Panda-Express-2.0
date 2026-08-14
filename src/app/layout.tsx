@@ -31,15 +31,6 @@ export const metadata: Metadata = {
   },
   description:
     "Use the Panda Express Nutrition Calculator 2026 to check calories, nutrition facts, and meal details to make smarter food choices easily.",
-  // ✅ ADD: Keywords help AI engines understand your topic
-  keywords: [
-    "panda express nutrition calculator",
-    "panda express calories",
-    "panda express nutrition facts",
-    "panda express menu calories 2026",
-    "panda express macros",
-    "panda express healthy options",
-  ],
   robots: {
     index: true,
     follow: true,

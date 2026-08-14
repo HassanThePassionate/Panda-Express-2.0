@@ -28,7 +28,6 @@ This site helps people look up Panda Express menu nutrition facts, compare optio
 ## Trust & policies
 
 - [About](https://pandaexpressnutritioncalcu.com/about): Who we are and how the calculator works
-- [Editorial Policy](https://pandaexpressnutritioncalcu.com/editorial-policy): How content is researched and updated
 - [Data Sources](https://pandaexpressnutritioncalcu.com/data-sources): Where nutrition data comes from
 - [Disclaimer](https://pandaexpressnutritioncalcu.com/disclaimer): Accuracy limits and non-affiliation notice
 - [Privacy Policy](https://pandaexpressnutritioncalcu.com/privacy): Privacy practices
@@ -38,5 +37,4 @@ This site helps people look up Panda Express menu nutrition facts, compare optio
 ## Optional
 
 - [Blog](https://pandaexpressnutritioncalcu.com/blog): Nutrition articles and ordering tips
-- [Locations](https://pandaexpressnutritioncalcu.com/locations): Panda Express location pages
 - [Sitemap](https://pandaexpressnutritioncalcu.com/sitemap.xml): Full URL inventory for crawlers

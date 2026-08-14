@@ -11,7 +11,6 @@ import {
   ChevronDown,
   Search,
   UtensilsCrossed,
-  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,7 +28,6 @@ import { scrollToFAQ } from "@/utils/scrollToFAQ";
 const navLinks = [
   { href: "/", label: "Home", icon: Calculator },
   { href: "/meal-builder", label: "Meal Builder", icon: UtensilsCrossed },
-  { href: "/locations", label: "Panda Express Locations", icon: MapPin },
   { href: "/blog", label: "Blog", icon: BookOpen },
 ];
 
@@ -116,8 +114,7 @@ export const Navbar = () => {
                 (link.href === "/#faq" && pathname === "/") ||
                 (link.href === "/blog" && pathname.startsWith("/blog")) ||
                 (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
-                (link.href === "/locations" && pathname.startsWith("/locations")) ||
-                (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/editorial") || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
+                (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
               const isFAQ = link.href === "/#faq";
               return (
                 <Link
@@ -253,8 +250,7 @@ export const Navbar = () => {
                   (link.href === "/#faq" && pathname === "/") ||
                   (link.href === "/blog" && pathname.startsWith("/blog")) ||
                   (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
-                  (link.href === "/locations" && pathname.startsWith("/locations")) ||
-                  (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/editorial") || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
+                  (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
                 const Icon = link.icon;
                 const isFAQ = link.href === "/#faq";
                 return (

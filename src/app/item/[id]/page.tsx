@@ -31,8 +31,8 @@ export async function generateMetadata({
       noindex: true,
     });
   }
-  const title = `How Many Calories in Panda Express ${item.name}? (${item.calories} Cal)`;
-  const description = `Panda Express ${item.name} has ${item.calories} calories per ${item.servingOz} oz serving, with ${item.protein}g protein, ${item.carbohydrates}g carbs, and ${item.totalFat}g fat. See the full nutrition breakdown, allergen info, and how it compares to other Panda Express menu items.`;
+  const title = `Panda Express ${item.name} Calories and Nutrition Facts (${item.calories} Cal)`;
+  const description = `Panda Express ${item.name} has ${item.calories} calories per ${item.servingOz} oz serving, with ${item.protein}g protein, ${item.carbohydrates}g carbs, and ${item.totalFat}g fat. See the nutrition table, allergens, and similar menu items.`;
   const ogImage =
     typeof item.image === "string" && item.image.length > 0
       ? item.image.startsWith("/")
@@ -43,16 +43,6 @@ export async function generateMetadata({
   return buildPageMetadata({
     title,
     description,
-    keywords: [
-      `how many calories in panda express ${item.name.toLowerCase()}`,
-      `panda express ${item.name.toLowerCase()} nutrition facts`,
-      `panda express ${item.name.toLowerCase()} protein`,
-      `panda express ${item.name.toLowerCase()} carbs`,
-      `is panda express ${item.name.toLowerCase()} healthy`,
-      `panda express ${item.name.toLowerCase()} allergens`,
-      `panda express ${item.name.toLowerCase()} serving size`,
-      `panda express ${item.name.toLowerCase()} macros`,
-    ].join(", "),
     canonicalPath: `/item/${item.id}`,
     ogImage,
     ogType: "article",
@@ -63,7 +53,7 @@ export default function MenuItemPage({ params }: { params: { id: string } }) {
   const item = getItemById(params.id);
   const currentUrl = `${BASE_URL}/item/${params.id}`;
   const pageTitle = item
-    ? `${item.name} — Panda Express Nutrition Facts`
+    ? `Panda Express ${item.name} Nutrition Facts`
     : "Menu Item Not Found | Panda Express Nutrition Calculator";
   const pageDescription = item
     ? `${item.name} at Panda Express: ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per ${item.servingOz} oz serving. Allergen and nutrition details.`

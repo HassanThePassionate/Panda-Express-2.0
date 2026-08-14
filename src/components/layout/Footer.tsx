@@ -109,11 +109,6 @@ export const Footer = () => {
             <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Explore</h2>
             <ul className="space-y-2 text-sm text-background/80">
               <li>
-                <Link href="/locations" className="hover:text-background transition-colors">
-                  Panda Express Locations
-                </Link>
-              </li>
-              <li>
                 <Link href="/search" className="hover:text-background transition-colors">
                   Search articles
                 </Link>

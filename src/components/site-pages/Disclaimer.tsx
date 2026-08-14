@@ -195,14 +195,10 @@ export default function Disclaimer() {
         <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
           To better understand how our content is created and maintained, please
           visit our{" "}
-          <Link href="/editorial-policy" className="text-primary font-semibold hover:underline">
-            Editorial Policy
-          </Link>{" "}
-          and{" "}
           <Link href="/data-sources" className="text-primary font-semibold hover:underline">
             Data Sources
           </Link>{" "}
-          pages.
+          page.
         </p>
         <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed mt-4">
           If you have questions, feedback, or believe any information should be

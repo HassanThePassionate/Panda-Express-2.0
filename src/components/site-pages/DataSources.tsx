@@ -118,12 +118,7 @@ export default function DataSources() {
             <Link href="/contact" className="text-primary font-semibold hover:underline">
               Contact page
             </Link>{" "}
-            and correct verified inaccuracies as quickly as possible. Our process
-            is outlined on the{" "}
-            <Link href="/editorial-policy" className="text-primary font-semibold hover:underline">
-              Editorial Policy
-            </Link>{" "}
-            page.
+            and correct verified inaccuracies as quickly as possible.
           </p>
         </div>
       </article>
