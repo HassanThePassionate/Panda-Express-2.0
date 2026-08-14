@@ -70,8 +70,7 @@ export const NutritionSummary = ({
           No items selected
         </p>
         <p className="text-sm">
-          Add dishes from the menu to see nutrition totals
-        </p>
+        Select the dishes you want from the menu to build your meal and see the combined nutrition totals. As you add or remove items, the calculator updates the information so you can easily understand the calories and other nutritional values of your complete order. This helps you compare different combinations and make choices based on your dietary preferences.        </p>
       </div>
     );
   }
@@ -317,11 +316,13 @@ export const NutritionSummary = ({
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => onRemove(item.id)}
-                  className="p-2 rounded-lg hover:bg-destructive/10 hover:text-destructive transition-all opacity-0 group-hover:opacity-100 ml-2"
-                  title="Remove item"
+                  aria-label={`Remove ${item.name}`}
+                  className="p-2 rounded-lg hover:bg-destructive/10 hover:text-destructive transition-all ml-2"
+                  title={`Remove ${item.name}`}
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-4 w-4" aria-hidden />
                 </button>
               </motion.div>
             ))}

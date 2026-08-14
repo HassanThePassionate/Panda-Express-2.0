@@ -2,6 +2,8 @@ import Link from "next/link";
 import { FileText, ExternalLink } from "lucide-react";
 import { TrustPageShell } from "@/components/layout/TrustPageShell";
 import { PAGE_LAST_UPDATED } from "@/lib/site-config";
+import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
+import { EDITORIAL_FAQS } from "@/lib/seo/page-faqs";
 
 const PANDA_OFFICIAL_URL = "https://www.pandaexpress.com/";
 
@@ -233,6 +235,8 @@ export default function EditorialPolicy() {
           .
         </p>
       </article>
+
+      <GuideHomeStyleFaq items={EDITORIAL_FAQS} />
     </TrustPageShell>
   );
 }

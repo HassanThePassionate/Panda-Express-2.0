@@ -2,6 +2,8 @@ import Link from "next/link";
 import { AlertTriangle, ExternalLink } from "lucide-react";
 import { TrustPageShell } from "@/components/layout/TrustPageShell";
 import { PAGE_LAST_UPDATED } from "@/lib/site-config";
+import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
+import { DISCLAIMER_FAQS } from "@/lib/seo/page-faqs";
 
 const PANDA_OFFICIAL_URL = "https://www.pandaexpress.com/";
 
@@ -211,6 +213,8 @@ export default function Disclaimer() {
           .
         </p>
       </article>
+
+      <GuideHomeStyleFaq items={DISCLAIMER_FAQS} />
     </TrustPageShell>
   );
 }

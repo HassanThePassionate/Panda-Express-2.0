@@ -10,8 +10,8 @@ import {
   BookOpen,
   ChevronDown,
   Search,
-  MapPin,
   UtensilsCrossed,
+  MapPin,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -42,7 +42,11 @@ export const Navbar = () => {
       <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link
+            href="/"
+            className="flex items-center gap-3 group"
+            aria-label="Panda Express Nutrition Calculator home"
+          >
             <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -112,6 +116,7 @@ export const Navbar = () => {
                 (link.href === "/#faq" && pathname === "/") ||
                 (link.href === "/blog" && pathname.startsWith("/blog")) ||
                 (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
+                (link.href === "/locations" && pathname.startsWith("/locations")) ||
                 (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/editorial") || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
               const isFAQ = link.href === "/#faq";
               return (
@@ -123,7 +128,7 @@ export const Navbar = () => {
                     "px-4 py-2 rounded-lg text-sm font-medium transition-all",
                     isActive
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   {link.label}
@@ -135,15 +140,18 @@ export const Navbar = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
+                  type="button"
+                  aria-label="Open nutrition guides menu"
+                  aria-haspopup="menu"
                   className={cn(
                     "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1",
                     pathname.startsWith("/guides")
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Nutrition Guides
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronDown className="h-4 w-4" aria-hidden />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 sm:w-72">
@@ -206,7 +214,7 @@ export const Navbar = () => {
                 "px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
                 pathname === "/search"
                   ? "bg-primary-foreground/20 text-primary-foreground"
-                  : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10",
+                  : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10",
               )}
               aria-label="Search articles"
             >
@@ -220,9 +228,11 @@ export const Navbar = () => {
             variant="ghost"
             size="icon"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             className="md:hidden text-primary-foreground hover:bg-primary-foreground/10"
           >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
           </Button>
         </div>
       </div>
@@ -242,6 +252,8 @@ export const Navbar = () => {
                   pathname === link.href ||
                   (link.href === "/#faq" && pathname === "/") ||
                   (link.href === "/blog" && pathname.startsWith("/blog")) ||
+                  (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
+                  (link.href === "/locations" && pathname.startsWith("/locations")) ||
                   (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/editorial") || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
                 const Icon = link.icon;
                 const isFAQ = link.href === "/#faq";
@@ -259,7 +271,7 @@ export const Navbar = () => {
                       "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                       isActive
                         ? "bg-primary-foreground/20 text-primary-foreground"
-                        : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                        : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -270,7 +282,7 @@ export const Navbar = () => {
               
               {/* Mobile Nutrition Guides */}
               <div className="px-4 py-2">
-                <div className="text-xs font-semibold text-primary-foreground/60 mb-1">
+                <div className="text-xs font-semibold text-primary-foreground/90 mb-1">
                   Nutrition Guides
                 </div>
                 <Link
@@ -280,7 +292,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   <BookOpen className="h-4 w-4" />
@@ -293,7 +305,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/healthy-ordering-guide"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Healthy Ordering Guide
@@ -305,7 +317,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/low-calories-options"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Low Calories Options
@@ -317,7 +329,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/high-proteins-meals"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   High Proteins Meals
@@ -329,7 +341,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/panda-express-healthy-options"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Healthiest Panda Express Options
@@ -341,7 +353,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/panda-express-bowl-calories"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Panda Express Bowl Calories
@@ -353,7 +365,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/panda-express-vs-chipotle-nutrition"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Panda Express vs Chipotle Nutrition
@@ -365,7 +377,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/panda-express-keto-options"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Panda Express Keto Options
@@ -377,7 +389,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/panda-express-high-protein-meals"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Highest Protein Panda Express Meals
@@ -389,7 +401,7 @@ export const Navbar = () => {
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
                     pathname === "/guides/lowest-calorie-panda-express-items"
                       ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Lowest Calorie Panda Express Items
@@ -402,7 +414,7 @@ export const Navbar = () => {
                   "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                   pathname === "/search"
                     ? "bg-primary-foreground/20 text-primary-foreground"
-                    : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10",
+                    : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10",
                 )}
               >
                 <Search className="h-4 w-4" />

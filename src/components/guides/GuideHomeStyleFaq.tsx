@@ -18,7 +18,10 @@ export function GuideHomeStyleFaq({ items }: GuideHomeStyleFaqProps) {
           <HelpCircle className="h-4 w-4" aria-hidden />
           Help Center
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-0 calculator-font">
+        <h2
+          id="faq-heading"
+          className="text-3xl md:text-4xl font-bold text-foreground mb-0 calculator-font"
+        >
           Frequently Asked Questions (FAQs)
         </h2>
       </div>
@@ -44,5 +47,23 @@ export function GuideHomeStyleFaq({ items }: GuideHomeStyleFaqProps) {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Full-width FAQ block with matching JSON-LD via getFaqPageSchema(items). */
+export function PageFaqSection({
+  items,
+  className,
+}: GuideHomeStyleFaqProps & { className?: string }) {
+  return (
+    <section
+      id="faq"
+      className={className ?? "py-12 md:py-16"}
+      aria-labelledby="faq-heading"
+    >
+      <div className="container max-w-4xl mx-auto px-4">
+        <GuideHomeStyleFaq items={items} />
+      </div>
+    </section>
   );
 }

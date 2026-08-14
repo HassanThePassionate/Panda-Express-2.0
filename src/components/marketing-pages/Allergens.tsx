@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { menuItems, allergens, categories, type Allergen, type Category } from "@/data/menuData";
 import {
   AlertTriangle,
@@ -34,6 +35,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { ALLERGEN_FAQS } from "@/lib/seo/page-faqs";
 
 const allergenInfo: Record<Allergen, { description: string; icon: string }> = {
   Wheat: {
@@ -105,6 +108,14 @@ const Allergens = () => {
         {/* Hero */}
         <section className="bg-gradient-to-br from-rose-500/10 via-background to-amber-500/5 py-16">
           <div className="container">
+            <div className="mb-6 max-w-3xl mx-auto">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Allergen Menu" },
+                ]}
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -662,6 +673,7 @@ const Allergens = () => {
             </div>
           </motion.div>
         </section>
+        <PageFaqSection items={ALLERGEN_FAQS} />
       </main>
 
       <Footer />

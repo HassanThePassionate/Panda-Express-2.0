@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { DISCLAIMER_FAQS } from "@/lib/seo/page-faqs";
 import Disclaimer from "@/components/site-pages/Disclaimer";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default function DisclaimerPage() {
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Disclaimer", url },
   ]);
+  const faqLd = getFaqPageSchema(DISCLAIMER_FAQS);
 
   return (
     <>
@@ -36,6 +38,10 @@ export default function DisclaimerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Disclaimer />
     </>

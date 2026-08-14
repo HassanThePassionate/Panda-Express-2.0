@@ -9,13 +9,17 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
   display: "swap",
+  preload: false,
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -113,20 +117,6 @@ const webAppSchema = {
   ],
 };
 
-// ✅ ADD: Breadcrumb for homepage (helps AI understand site structure)
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://pandaexpressnutritioncalcu.com",
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -154,14 +144,8 @@ export default function RootLayout({
             __html: JSON.stringify(webAppSchema),
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema),
-          }}
-        />
       </head>
-      <body className="min-h-screen antialiased font-sans bg-background text-foreground">
+      <body className={`${inter.variable} ${poppins.variable} min-h-screen antialiased font-sans bg-background text-foreground`}>
         <Providers>{children}</Providers>
         <ProductHuntBadge />
       </body>

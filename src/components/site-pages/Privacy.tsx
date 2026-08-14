@@ -12,6 +12,8 @@ import {
   Mail,
   Calendar,
 } from "lucide-react";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { PRIVACY_FAQS } from "@/lib/seo/page-faqs";
 
 const LAST_UPDATED = "April 29, 2026";
 
@@ -309,6 +311,7 @@ const Privacy = () => {
             </Link>
           </article>
         </section>
+        <PageFaqSection items={PRIVACY_FAQS} className="pb-16" />
       </main>
 
       <Footer />

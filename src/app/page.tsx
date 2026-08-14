@@ -8,9 +8,7 @@ import HomePageClient from "@/components/home/HomePageClient";
 import { HomeBelowCalculator } from "@/components/home/HomeBelowCalculator";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import {
-  getFAQSchema,
-} from "@/lib/seo/schemas";
+import { getFAQSchema } from "@/lib/seo/schemas";
 
 // ❌ REMOVE: export const dynamic = "force-dynamic";
 // ✅ Homepage should be statically generated — no dynamic export needed

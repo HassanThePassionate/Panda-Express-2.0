@@ -4,6 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { LOW_CALORIE_FAQS } from "@/lib/seo/page-faqs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   Utensils,
@@ -101,6 +104,16 @@ const LowCaloriesOptions = () => {
         {/* Hero */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-20">
           <div className="container">
+            <div className="mb-6 max-w-3xl mx-auto">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Guides", href: "/guides" },
+                  { label: "Low Calories Options" },
+                ]}
+                tone="hero"
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -600,6 +613,7 @@ const LowCaloriesOptions = () => {
             </motion.div>
           </div>
         </section>
+        <PageFaqSection items={LOW_CALORIE_FAQS} />
       </main>
 
       <Footer />

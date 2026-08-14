@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { SearchBar } from "@/components/calculator/SearchBar";
 import { AllergenFilter } from "@/components/calculator/AllergenFilter";
 import { MealFormatPicker } from "@/components/meal-builder/MealFormatPicker";
@@ -11,11 +11,13 @@ import { Allergen } from "@/data/menuData";
 import {
   getMealFormat,
   MealFormatId,
+  MEAL_FORMATS,
   trimItemMap,
 } from "@/lib/nutrition/mealFormats";
 import { filterEntrees, filterSides } from "@/lib/nutrition/menuFilters";
 import { mergeItemMaps, totalItemCount } from "@/lib/nutrition/sumMealNutrition";
-import { ShoppingBag, ChevronUp } from "lucide-react";
+import Link from "next/link";
+import { ShoppingBag, ChevronUp, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -41,6 +43,15 @@ export default function MealBuilderClient() {
     setSides((prev) => trimItemMap(prev, info.maxSides));
     setEntrees((prev) => trimItemMap(prev, info.maxEntrees));
   }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("format");
+    const match = MEAL_FORMATS.find((item) => item.id === requested);
+    if (match) {
+      handleFormatChange(match.id);
+    }
+  }, [handleFormatChange]);
 
   const filteredSides = useMemo(() => {
     let items = filterSides(menuItems);
@@ -144,6 +155,19 @@ export default function MealBuilderClient() {
                 Clear filters
               </button>
             </div>
+            <p className="text-xs text-muted-foreground calculator-font flex items-start gap-1.5">
+              <Shield className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" />
+              <span>
+                Filter items using available allergen information. Always{" "}
+                <Link
+                  href="/panda-express-allergen-menu"
+                  className="text-primary hover:underline"
+                >
+                  verify allergens
+                </Link>{" "}
+                with the restaurant if you have a serious food allergy.
+              </span>
+            </p>
           </div>
 
           <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-5 space-y-6">
@@ -175,10 +199,10 @@ export default function MealBuilderClient() {
 
         <div className="hidden lg:block">
           <div className="sticky top-24">
-            <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-5">
+            <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-5 max-h-[calc(100vh-7rem)] overflow-y-auto">
               <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2 calculator-font">
                 <ShoppingBag className="h-5 w-5 text-primary" />
-                Tray Nutrition
+                Your Complete Meal Nutrition
               </h3>
               <TrayNutritionSummary
                 format={format}
@@ -203,7 +227,7 @@ export default function MealBuilderClient() {
             >
               <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
                 <ShoppingBag className="h-4 w-4 md:h-5 md:w-5 flex-shrink-0" />
-                <span className="truncate">View Tray Nutrition</span>
+                <span className="truncate">View Meal Nutrition</span>
                 {totalItems > 0 && (
                   <span className="px-2 md:px-2.5 py-0.5 bg-primary-foreground/20 rounded-full text-xs md:text-sm flex-shrink-0">
                     {totalItems} items
@@ -222,7 +246,7 @@ export default function MealBuilderClient() {
             <SheetHeader className="pb-3 md:pb-4">
               <SheetTitle className="flex items-center gap-2 text-lg md:text-xl calculator-font">
                 <ShoppingBag className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-                Tray Nutrition Summary
+                Your Complete Meal Nutrition
               </SheetTitle>
             </SheetHeader>
             <div className="overflow-y-auto h-full pb-4 md:pb-8">

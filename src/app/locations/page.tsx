@@ -3,8 +3,13 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { BASE_URL } from "@/lib/seo/canonical";
+import { getBreadcrumbSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { LOCATIONS_FAQS } from "@/lib/seo/page-faqs";
 import { getLocationStates } from "@/lib/queries/locations";
 import { LocationCard } from "@/components/locations/LocationCard";
+import { Breadcrumbs } from "@/components/locations/Breadcrumbs";
+import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export const revalidate = 3600;
 
@@ -32,11 +37,27 @@ export default async function LocationsPage() {
     locationCount?: number;
   }>;
 
+  const url = `${BASE_URL}/locations`;
+  const breadcrumbLd = getBreadcrumbSchema([
+    { name: "Home", url: `${BASE_URL}/` },
+    { name: "Locations", url },
+  ]);
+  const faqLd = getFaqPageSchema(LOCATIONS_FAQS);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(200,16,46,0.08),_transparent_44%)] bg-background">
         <Navbar />
         <main className="mx-auto flex w-full max-w-7xl flex-col px-4 py-12 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Locations" }]} />
           <div className="mb-10 max-w-3xl">
             <div className="mb-4 inline-flex items-center rounded-full border border-[#C8102E]/20 bg-[#C8102E]/10 px-4 py-2 text-sm font-semibold text-[#C8102E]">
               Panda Express Nutrition Info Locations
@@ -75,6 +96,10 @@ export default async function LocationsPage() {
             >
               Go to Nutrition Calculator
             </Link>
+          </div>
+
+          <div className="mt-12">
+            <GuideHomeStyleFaq items={LOCATIONS_FAQS} />
           </div>
         </main>
         <Footer />

@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import MealBuilderClient from "@/components/meal-builder/MealBuilderClient";
+import {
+  MealBuilderBelow,
+  MEAL_BUILDER_FAQS,
+  HOW_TO_STEPS,
+} from "@/components/meal-builder/MealBuilderBelow";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { getHowToSchema, getBreadcrumbSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { UtensilsCrossed } from "lucide-react";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,19 +25,22 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Meal Builder",
-      item: `${BASE_URL}/meal-builder`,
-    },
-  ],
-};
+const breadcrumbSchema = getBreadcrumbSchema([
+  { name: "Home", url: `${BASE_URL}/` },
+  { name: "Meal Builder", url: `${BASE_URL}/meal-builder` },
+]);
+
+const faqSchema = getFaqPageSchema(MEAL_BUILDER_FAQS);
+
+const howToSchema = getHowToSchema(
+  "How to Use the Panda Express Meal Builder",
+  "Build a Bowl, Plate, Bigger Plate, Family Tray, or custom combo and review the full nutrition totals before you order.",
+  HOW_TO_STEPS.map((step) => ({
+    name: step.title,
+    text: step.text,
+    image: `${BASE_URL}${step.image.src}`,
+  })),
+);
 
 export default function MealBuilderPage() {
   return (
@@ -39,12 +49,31 @@ export default function MealBuilderPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+      />
 
       <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <main className="flex-1">
-          <section className="py-8 md:py-16 bg-gradient-to-br from-background via-muted/30 to-background pb-20 md:pb-16">
+          <section
+            id="builder"
+            className="py-8 md:py-16 bg-gradient-to-br from-background via-muted/30 to-background pb-20 md:pb-16 scroll-mt-20"
+          >
             <div className="container px-3 md:px-4 lg:px-6">
+              <div className="mb-6">
+                <Breadcrumbs
+                  items={[
+                    { label: "Home", href: "/" },
+                    { label: "Meal Builder" },
+                  ]}
+                />
+              </div>
               <div className="text-center mb-8">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4 calculator-font">
                   <UtensilsCrossed className="h-4 w-4" aria-hidden />
@@ -54,16 +83,15 @@ export default function MealBuilderPage() {
                   Build Your Tray & See Full Nutrition
                 </h1>
                 <p className="text-muted-foreground max-w-2xl mx-auto calculator-font">
-                  Add multiple sides and entrées together to see the complete
-                  nutritional breakdown for your whole tray — not just individual
-                  items. Choose a bowl, plate, bigger plate, family tray, or
-                  build a custom combo.
+                Add multiple sides and entrées to create your ideal Panda Express meal and see the complete nutrition breakdown in one place. Choose a Bowl, Plate, Bigger Plate, Family Tray, or create a custom combination. Your total calories, protein, carbohydrates, fat, sugar, and sodium update as you build your meal, making it easy to compare different combinations before you order.
                 </p>
               </div>
 
               <MealBuilderClient />
             </div>
           </section>
+
+          <MealBuilderBelow />
         </main>
         <Footer />
       </div>

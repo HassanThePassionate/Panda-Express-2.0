@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Database, ExternalLink } from "lucide-react";
 import { TrustPageShell } from "@/components/layout/TrustPageShell";
 import { PAGE_LAST_UPDATED } from "@/lib/site-config";
+import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
+import { DATA_SOURCES_FAQS } from "@/lib/seo/page-faqs";
 
 const PANDA_OFFICIAL_URL = "https://www.pandaexpress.com/";
 
@@ -214,6 +216,8 @@ export default function DataSources() {
           trust for educational purposes.
         </p>
       </article>
+
+      <GuideHomeStyleFaq items={DATA_SOURCES_FAQS} />
     </TrustPageShell>
   );
 }

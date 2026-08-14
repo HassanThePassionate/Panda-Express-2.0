@@ -1,7 +1,21 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 /**
- * Official Product Hunt “Featured” badge — fixed top-right on every page.
+ * Loads the Product Hunt badge after idle so it is not in the critical path
+ * and does not block back/forward cache on first paint.
  */
 export function ProductHuntBadge() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setReady(true), 2500);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  if (!ready) return null;
+
   return (
     <a
       href="https://www.producthunt.com/products/panda-express-nutrition-calculator?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-panda-express-nutrition-calculator"
@@ -18,6 +32,7 @@ export function ProductHuntBadge() {
         className="h-auto w-full rounded-md shadow-lg shadow-black/15"
         loading="lazy"
         decoding="async"
+        referrerPolicy="no-referrer"
       />
     </a>
   );

@@ -6,6 +6,10 @@ import { LocationCard } from "@/components/locations/LocationCard";
 import { Breadcrumbs } from "@/components/locations/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getCitiesByState, getStateBySlug, getStateParams } from "@/lib/queries/locations";
+import { BASE_URL } from "@/lib/seo/canonical";
+import { getBreadcrumbSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { LOCATIONS_FAQS } from "@/lib/seo/page-faqs";
+import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export const revalidate = 3600;
 
@@ -59,8 +63,24 @@ export default async function StateLocationsPage({
     locationCount?: number;
   }>;
 
+  const url = `${BASE_URL}/locations/${state.slug}`;
+  const breadcrumbLd = getBreadcrumbSchema([
+    { name: "Home", url: `${BASE_URL}/` },
+    { name: "Locations", url: `${BASE_URL}/locations` },
+    { name: state.name, url },
+  ]);
+  const faqLd = getFaqPageSchema(LOCATIONS_FAQS);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(200,16,46,0.08),_transparent_44%)] bg-background">
         <Navbar />
         <main className="mx-auto flex w-full max-w-7xl flex-col px-4 py-12 sm:px-6 lg:px-8">
@@ -96,6 +116,10 @@ export default async function StateLocationsPage({
               No cities are available for this state yet.
             </div>
           ) : null}
+
+          <div className="mt-12">
+            <GuideHomeStyleFaq items={LOCATIONS_FAQS} />
+          </div>
         </main>
         <Footer />
       </div>

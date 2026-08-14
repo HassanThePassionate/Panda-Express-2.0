@@ -11,6 +11,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   getBlogPostingSchema,
   getBreadcrumbSchema,
+  getFaqPageSchema,
 } from "@/lib/seo/schemas";
 import { SITE_AUTHOR } from "@/lib/author-config";
 import type { Post } from "@/lib/types";
@@ -136,18 +137,7 @@ export default async function BlogPostPage({
 
   const faqLd =
     post.faqs && post.faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: post.faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        }
+      ? getFaqPageSchema(post.faqs)
       : null;
 
   return (

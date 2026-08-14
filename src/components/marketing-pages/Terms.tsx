@@ -12,6 +12,8 @@ import {
   RefreshCw,
   Mail,
 } from "lucide-react";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { TERMS_FAQS } from "@/lib/seo/page-faqs";
 
 const Terms = () => {
   return (
@@ -251,6 +253,7 @@ const Terms = () => {
             </Link>
           </article>
         </section>
+        <PageFaqSection items={TERMS_FAQS} className="pb-16" />
       </main>
 
       <Footer />

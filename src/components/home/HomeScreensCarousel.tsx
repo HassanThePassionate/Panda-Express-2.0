@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -77,17 +78,10 @@ export function HomeScreensCarousel() {
       <div className="relative overflow-hidden rounded-2xl border border-border/40 bg-muted/30 shadow-lg">
         <div className="relative h-[min(72vh,640px)] w-full max-h-[min(85vh,920px)] sm:h-[min(74vh,680px)] md:h-[min(76vh,720px)]">
           <AnimatePresence initial={false} custom={dir} mode="sync">
-            <motion.img
+            <motion.div
               key={slide.src}
               custom={dir}
-              src={slide.src}
-              alt={slide.alt}
-              width={800}
-              height={450}
-              sizes="(max-width: 768px) 100vw, 400px"
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className="absolute inset-0 mx-auto h-full w-full object-contain object-center"
+              className="absolute inset-0"
               variants={{
                 enter: (d: number) => ({
                   x: d > 0 ? "85%" : d < 0 ? "-85%" : 0,
@@ -103,7 +97,17 @@ export function HomeScreensCarousel() {
               animate="center"
               exit="exit"
               transition={transition}
-            />
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                width={800}
+                height={450}
+                sizes="(max-width: 768px) 100vw, 400px"
+                priority={index === 0}
+                className="mx-auto h-full w-full object-contain object-center"
+              />
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>

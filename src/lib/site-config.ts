@@ -12,7 +12,7 @@ export const SITE_RESPONSE_TIME =
 
 /** ISO date strings for Last Updated displays */
 export const PAGE_LAST_UPDATED = {
-  about: "2026-04-29",
+  about: "2026-08-14",
   contact: "2026-04-29",
   editorialPolicy: "2026-07-06",
   dataSources: "2026-07-06",

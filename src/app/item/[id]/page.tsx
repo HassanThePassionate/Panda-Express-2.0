@@ -8,8 +8,9 @@ import {
   getBreadcrumbSchema,
   getWebPageSchema,
   getNutritionFactsSchema,
-  getMenuItemCalorieFAQSchema,
+  getFaqPageSchema,
 } from "@/lib/seo/schemas";
+import { generateMenuItemArticle } from "@/lib/menu-item/generateMenuItemArticle";
 
 /** Required for static export / SSG: every menu `id` from `menu-data`. */
 export async function generateStaticParams() {
@@ -105,14 +106,7 @@ export default function MenuItemPage({ params }: { params: { id: string } }) {
       servingSize,
       pageUrl: currentUrl,
     });
-    const faqLd = getMenuItemCalorieFAQSchema({
-      name: item.name,
-      calories: item.calories,
-      protein: item.protein,
-      carbohydrates: item.carbohydrates,
-      totalFat: item.totalFat,
-      servingSize,
-    });
+    const faqLd = getFaqPageSchema(generateMenuItemArticle(item).faqs);
 
     scripts.push({ key: "menuitem", json: menuItemLd });
     scripts.push({ key: "breadcrumb", json: breadcrumbLd });

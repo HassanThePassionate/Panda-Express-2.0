@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import Allergens from "@/components/marketing-pages/Allergens";
+import { getFaqPageSchema } from "@/lib/seo/schemas";
+import { ALLERGEN_FAQS } from "@/lib/seo/page-faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
@@ -57,68 +59,7 @@ const webPageSchema = {
 
 // ✅ ADD — this is what gets you cited when someone asks
 // "Does Panda Express have gluten free options?" in ChatGPT/Perplexity
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Does Panda Express have gluten-free options?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Panda Express does not have a dedicated gluten-free menu. Many items contain wheat or soy sauce (which contains wheat). However, some items may be lower in gluten — customers with celiac disease or gluten intolerance should check the full allergen chart and speak with staff before ordering.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does Panda Express have peanuts or tree nuts?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Some Panda Express menu items contain peanuts or tree nuts, and cross-contamination is possible in restaurant kitchens. Customers with nut allergies should review the full allergen menu and inform staff before ordering.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is Panda Express safe for dairy-free diets?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Many Panda Express entrees do not contain milk as a primary ingredient, but cross-contact with dairy is possible. Customers following a dairy-free diet should review the allergen chart for each specific menu item.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does Panda Express use soy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, soy is a common allergen in Panda Express food. Many entrees and sauces contain soy or soy sauce. Customers with soy allergies should carefully review the allergen information for each menu item.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does Panda Express Orange Chicken contain allergens?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Panda Express Orange Chicken contains wheat and soy allergens. It is not suitable for people with gluten intolerance or soy allergies. Always check the current allergen guide as recipes may change.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What are the top 9 allergens found in Panda Express food?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Panda Express menu items may contain the following major allergens: wheat (gluten), soy, eggs, milk (dairy), fish, shellfish, peanuts, tree nuts, and sesame. Always review the allergen menu for each specific item before ordering.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I eat at Panda Express if I have a shellfish allergy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Some Panda Express items contain shellfish or are prepared in environments where cross-contamination with shellfish is possible. Customers with shellfish allergies should review the allergen guide carefully and notify restaurant staff.",
-      },
-    },
-  ],
-};
+const faqSchema = getFaqPageSchema(ALLERGEN_FAQS);
 
 // ✅ ADD — SpecialAnnouncement/Dataset helps AI understand this is
 // structured reference data, not just a regular article

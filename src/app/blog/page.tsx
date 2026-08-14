@@ -6,10 +6,12 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ArticleWidgets } from "@/components/layout/ArticleWidgets";
 import { BlogPostGrid } from "@/components/blog/BlogPostGrid";
 import { BlogListingToolbar } from "@/components/blog/BlogListingToolbar";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { BLOG_FAQS } from "@/lib/seo/page-faqs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getPosts } from "@/lib/queries/getPosts";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
 import {
   filterBlogPosts,
   normalizeBlogCategoryParam,
@@ -47,6 +49,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     "Read articles about Panda Express nutrition, healthy eating tips, and menu insights.",
     currentUrl,
   );
+  const faqLd = getFaqPageSchema(BLOG_FAQS);
 
   return (
     <>
@@ -57,6 +60,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
@@ -91,6 +98,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               </aside>
             </div>
           </section>
+          <PageFaqSection items={BLOG_FAQS} />
         </main>
         <Footer />
       </div>

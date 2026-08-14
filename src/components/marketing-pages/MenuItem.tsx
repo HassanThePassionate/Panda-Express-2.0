@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { getCategoryColor } from "@/data/menuData";
 import { generateMenuItemArticle } from "@/lib/menu-item/generateMenuItemArticle";
 import { MenuItemArticle } from "@/components/marketing-pages/MenuItemArticle";
@@ -39,7 +40,15 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
       <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
         <main className="flex-1 flex items-center justify-center">
-          <div className="text-center">
+          <div className="text-center container">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Menu", href: "/panda-express-menu" },
+                { label: "Item not found" },
+              ]}
+              className="mb-8 text-left"
+            />
             <h1 className="text-3xl font-bold text-foreground mb-4 calculator-font">
               Item Not Found
             </h1>
@@ -84,14 +93,14 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               animate={{ opacity: 1, y: 0 }}
               className="max-w-4xl mx-auto"
             >
-              <Button
-                variant="ghost"
-                onClick={() => router.back()}
-                className="mb-6 calculator-font"
-              >
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Back
-              </Button>
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Menu", href: "/panda-express-menu" },
+                  { label: item.name },
+                ]}
+                className="mb-6"
+              />
 
               <div className="flex flex-col md:flex-row gap-8 items-start">
                 {/* Image */}

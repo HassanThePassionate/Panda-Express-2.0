@@ -6,9 +6,11 @@ import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BlogPostGrid } from "@/components/blog/BlogPostGrid";
 import { BlogListingToolbar } from "@/components/blog/BlogListingToolbar";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { SEARCH_FAQS } from "@/lib/seo/page-faqs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
 import { getPosts } from "@/lib/queries/getPosts";
 import {
   filterBlogPosts,
@@ -45,6 +47,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     "Search Panda Express nutrition guides and blog articles.",
     currentUrl,
   );
+  const faqLd = getFaqPageSchema(SEARCH_FAQS);
 
   return (
     <>
@@ -55,6 +58,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <div className="min-h-screen flex flex-col bg-background">
         <Navbar />
@@ -102,6 +109,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               </p>
             )}
           </section>
+          <PageFaqSection items={SEARCH_FAQS} />
         </main>
         <Footer />
       </div>

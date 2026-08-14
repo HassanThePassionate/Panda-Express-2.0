@@ -36,6 +36,7 @@ const SelectScrollUpButton = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.ScrollUpButton
     ref={ref}
+    aria-label="Scroll up"
     className={cn("flex cursor-default items-center justify-center py-1", className)}
     {...props}
   >
@@ -50,6 +51,7 @@ const SelectScrollDownButton = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.ScrollDownButton
     ref={ref}
+    aria-label="Scroll down"
     className={cn("flex cursor-default items-center justify-center py-1", className)}
     {...props}
   >

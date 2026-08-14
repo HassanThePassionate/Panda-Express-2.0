@@ -146,7 +146,7 @@ export const HeroSection = () => {
                 <p className="text-4xl md:text-5xl font-extrabold calculator-font bg-gradient-to-br from-primary-foreground to-primary-foreground/70 bg-clip-text text-transparent">
                   100+
                 </p>
-                <p className="text-sm md:text-base text-primary-foreground/70 calculator-font font-medium mt-1">
+                <p className="text-sm md:text-base text-primary-foreground/90 calculator-font font-medium mt-1">
                   Menu Items
                 </p>
               </div>
@@ -154,7 +154,7 @@ export const HeroSection = () => {
                 <p className="text-4xl md:text-5xl font-extrabold calculator-font bg-gradient-to-br from-primary-foreground to-primary-foreground/70 bg-clip-text text-transparent">
                   9
                 </p>
-                <p className="text-sm md:text-base text-primary-foreground/70 calculator-font font-medium mt-1">
+                <p className="text-sm md:text-base text-primary-foreground/90 calculator-font font-medium mt-1">
                   Allergen Types
                 </p>
               </div>
@@ -162,7 +162,7 @@ export const HeroSection = () => {
                 <p className="text-4xl md:text-5xl font-extrabold calculator-font bg-gradient-to-br from-accent to-accent/70 bg-clip-text text-transparent">
                   100%
                 </p>
-                <p className="text-sm md:text-base text-primary-foreground/70 calculator-font font-medium mt-1">
+                <p className="text-sm md:text-base text-primary-foreground/90 calculator-font font-medium mt-1">
                   Accurate Data
                 </p>
               </div>
@@ -184,20 +184,10 @@ export const HeroSection = () => {
                 animate={{
                   opacity: 1,
                   x: 0,
-                  y: [0, -10, 0],
+                  y: 0,
                   scale: 1,
                 }}
-                transition={{
-                  opacity: { duration: 0.6, delay: 0.2 },
-                  x: { duration: 0.6, delay: 0.2 },
-                  scale: { duration: 0.6, delay: 0.2 },
-                  y: {
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 0.8,
-                  },
-                }}
+                transition={{ duration: 0.5, delay: 0.2 }}
                 whileHover={{
                   scale: 1.05,
                   y: -5,
@@ -238,20 +228,10 @@ export const HeroSection = () => {
                 animate={{
                   opacity: 1,
                   x: 0,
-                  y: [0, -8, 0],
+                  y: 0,
                   scale: 1,
                 }}
-                transition={{
-                  opacity: { duration: 0.6, delay: 0.4 },
-                  x: { duration: 0.6, delay: 0.4 },
-                  scale: { duration: 0.6, delay: 0.4 },
-                  y: {
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1.1,
-                  },
-                }}
+                transition={{ duration: 0.5, delay: 0.3 }}
                 whileHover={{
                   scale: 1.05,
                   y: -5,
@@ -292,20 +272,10 @@ export const HeroSection = () => {
                 animate={{
                   opacity: 1,
                   x: 0,
-                  y: [0, -12, 0],
+                  y: 0,
                   scale: 1,
                 }}
-                transition={{
-                  opacity: { duration: 0.6, delay: 0.6 },
-                  x: { duration: 0.6, delay: 0.6 },
-                  scale: { duration: 0.6, delay: 0.6 },
-                  y: {
-                    duration: 3.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1.6,
-                  },
-                }}
+                transition={{ duration: 0.5, delay: 0.4 }}
                 whileHover={{
                   scale: 1.05,
                   y: -5,
@@ -348,17 +318,9 @@ export const HeroSection = () => {
                 }}
               >
                 {/* Card background decoration */}
-                <motion.div
+                <div
                   className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16"
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.3, 0.5, 0.3],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
+                  aria-hidden
                 />
 
                 <div className="relative z-10 space-y-4">

@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { HEALTHY_ORDERING_FAQS } from "@/lib/seo/page-faqs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   BookOpen,
@@ -35,6 +37,16 @@ const HealthyOrderingGuide = () => {
         {/* Hero */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-20">
           <div className="container">
+            <div className="mb-6 max-w-3xl mx-auto">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Guides", href: "/guides" },
+                  { label: "Healthy Ordering Guide" },
+                ]}
+                tone="hero"
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -932,6 +944,7 @@ const HealthyOrderingGuide = () => {
             </motion.div>
           </div>
         </section>
+        <PageFaqSection items={HEALTHY_ORDERING_FAQS} />
       </main>
 
       <Footer />

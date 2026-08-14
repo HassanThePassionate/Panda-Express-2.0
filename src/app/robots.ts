@@ -1,63 +1,19 @@
-const BASE_URL = "https://pandaexpressnutritioncalcu.com";
+import type { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/seo/canonical";
 
-/** Paths closed to all crawlers (private / app internals). */
-const DISALLOW = ["/api/", "/_next/", "/admin/", "/thank-you"];
-
-/** Explicit allow for major AI / LLM crawlers and search bots. */
-const AI_USER_AGENTS = [
-  // OpenAI
-  "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
-  // Anthropic
-  "ClaudeBot",
-  "Claude-User",
-  "Claude-SearchBot",
-  "anthropic-ai",
-  // Google AI
-  "Google-Extended",
-  "GoogleOther",
-  // Perplexity
-  "PerplexityBot",
-  "Perplexity-User",
-  // Meta
-  "meta-externalagent",
-  "FacebookBot",
-  // Apple
-  "Applebot",
-  "Applebot-Extended",
-  // Microsoft
-  "bingbot",
-  "msnbot",
-  // Others commonly used for AI / training / answer engines
-  "CCBot",
-  "cohere-ai",
-  "Diffbot",
-  "Bytespider",
-  "Amazonbot",
-  "YouBot",
-  "DuckAssistBot",
-  "AI2Bot",
-  "ImagesiftBot",
-  "omgili",
-  "PetalBot",
-] as const;
-
-export default function robots() {
+/**
+ * Keep this file small and Google-valid. Unknown directives (Host) and
+ * dozens of duplicate user-agent blocks cause Lighthouse to fail parsing.
+ */
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/llms.txt"],
-        disallow: DISALLOW,
+        allow: "/",
+        disallow: ["/api/", "/thank-you"],
       },
-      ...AI_USER_AGENTS.map((userAgent) => ({
-        userAgent,
-        allow: ["/", "/llms.txt"],
-        disallow: DISALLOW,
-      })),
     ],
-    sitemap: [`${BASE_URL}/sitemap.xml`],
-    host: BASE_URL,
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }

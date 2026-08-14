@@ -40,7 +40,7 @@ export const Footer = () => {
               </div>
             </div>
 
-            <p className="text-sm text-background/70 max-w-sm mb-3 leading-relaxed">
+            <p className="text-sm text-background/80 max-w-sm mb-3 leading-relaxed">
               Free Panda Express nutrition calculator. Check calories, protein,
               carbs, fat, and allergen information for every menu item. Data
               sourced from official Panda Express nutrition disclosures.
@@ -56,7 +56,7 @@ export const Footer = () => {
               ].map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs px-2 py-1 rounded-full bg-background/10 text-background/50"
+                  className="text-xs px-2 py-1 rounded-full bg-background/15 text-background/80"
                 >
                   {tag}
                 </span>
@@ -66,7 +66,7 @@ export const Footer = () => {
 
           <div>
             <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Popular pages</h2>
-            <ul className="space-y-2 text-sm text-background/70">
+            <ul className="space-y-2 text-sm text-background/80">
               {POPULAR_PAGES.map((page) => (
                 <li key={page.href}>
                   <Link href={page.href} className="hover:text-background transition-colors">
@@ -89,7 +89,7 @@ export const Footer = () => {
 
           <div>
             <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Trust & legal</h2>
-            <ul className="space-y-2 text-sm text-background/70">
+            <ul className="space-y-2 text-sm text-background/80">
               {TRUST_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="hover:text-background transition-colors">
@@ -107,7 +107,12 @@ export const Footer = () => {
 
           <div>
             <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Explore</h2>
-            <ul className="space-y-2 text-sm text-background/70">
+            <ul className="space-y-2 text-sm text-background/80">
+              <li>
+                <Link href="/locations" className="hover:text-background transition-colors">
+                  Panda Express Locations
+                </Link>
+              </li>
               <li>
                 <Link href="/search" className="hover:text-background transition-colors">
                   Search articles
@@ -122,14 +127,9 @@ export const Footer = () => {
                   FAQs
                 </Link>
               </li>
-              <li>
-                <Link href="/data-sources" className="hover:text-background transition-colors">
-                  Data sources
-                </Link>
-              </li>
             </ul>
 
-            <p className="text-xs text-background/50 mt-6 leading-relaxed">
+            <p className="text-xs text-background/75 mt-6 leading-relaxed">
               Nutrition data from official Panda Express disclosures. Always
               verify with restaurant staff for the most current information.
             </p>
@@ -139,11 +139,11 @@ export const Footer = () => {
         <div className="border-t border-background/10 mt-8 pt-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-col gap-1 text-center sm:text-left">
-              <p className="text-sm text-background/50">
+              <p className="text-sm text-background/80">
                 © {new Date().getFullYear()} Panda Express Nutrition Calculator.
                 All rights reserved.
               </p>
-              <p className="text-xs text-background/30">
+              <p className="text-xs text-background/70">
                 Not affiliated with Panda Express or Panda Restaurant Group, Inc.
               </p>
             </div>

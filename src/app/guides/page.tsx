@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { GUIDES_INDEX_FAQS } from "@/lib/seo/page-faqs";
 import Guides from "@/components/marketing-pages/Guides";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default function GuidesPage() {
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Nutrition Guides", url: currentUrl },
   ]);
+  const faqLd = getFaqPageSchema(GUIDES_INDEX_FAQS);
 
   return (
     <>
@@ -36,6 +38,10 @@ export default function GuidesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Guides />
     </>

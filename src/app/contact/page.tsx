@@ -4,7 +4,9 @@ import { BASE_URL } from "@/lib/seo/canonical";
 import {
   getContactPageSchema,
   getBreadcrumbSchema,
+  getFaqPageSchema,
 } from "@/lib/seo/schemas";
+import { CONTACT_FAQS } from "@/lib/seo/page-faqs";
 import Contact from "@/components/site-pages/Contact";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,6 +32,7 @@ export default function ContactPage() {
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Contact", url: contactUrl },
   ]);
+  const faqLd = getFaqPageSchema(CONTACT_FAQS);
 
   return (
     <>
@@ -40,6 +43,10 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Contact />
     </>

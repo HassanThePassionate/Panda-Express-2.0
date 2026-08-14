@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { DATA_SOURCES_FAQS } from "@/lib/seo/page-faqs";
 import DataSources from "@/components/site-pages/DataSources";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export default function DataSourcesPage() {
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Data Sources", url },
   ]);
+  const faqLd = getFaqPageSchema(DATA_SOURCES_FAQS);
 
   return (
     <>
@@ -36,6 +38,10 @@ export default function DataSourcesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <DataSources />
     </>

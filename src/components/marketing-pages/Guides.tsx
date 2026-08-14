@@ -7,6 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LastUpdated } from "@/components/layout/LastUpdated";
 import { PAGE_LAST_UPDATED } from "@/lib/site-config";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { GUIDES_INDEX_FAQS } from "@/lib/seo/page-faqs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -324,6 +326,7 @@ const Guides = () => {
             </div>
           </div>
         </section>
+        <PageFaqSection items={GUIDES_INDEX_FAQS} />
       </main>
 
       <Footer />

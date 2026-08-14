@@ -14,7 +14,16 @@ import {
   Salad,
   Drumstick,
 } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import {
   getDailyValuePercentages,
   mergeItemMaps,
@@ -59,8 +68,7 @@ function MacroCard({
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay }}
-      whileHover={{ scale: 1.05 }}
-      className={`bg-gradient-to-br ${bgClass} rounded-xl p-3 md:p-4 text-center border ${borderClass} shadow-sm hover:shadow-md transition-shadow`}
+      className={`bg-gradient-to-br ${bgClass} rounded-xl p-3 md:p-4 text-center border ${borderClass} shadow-sm`}
     >
       <Icon className={`h-4 w-4 md:h-5 md:w-5 mx-auto ${colorClass} mb-1.5 md:mb-2`} />
       <p className={`text-xl md:text-2xl font-bold ${colorClass} calculator-font`}>
@@ -78,81 +86,16 @@ function MacroCard({
   );
 }
 
-function ItemGroup({
-  title,
-  icon: Icon,
-  items,
-  menuItems,
-  onRemove,
-}: {
-  title: string;
-  icon: typeof Salad;
-  items: Map<string, number>;
-  menuItems: MenuItem[];
-  onRemove: (id: string) => void;
-}) {
-  const list = Array.from(items.entries())
+function selectedRows(
+  items: Map<string, number>,
+  menuItems: MenuItem[],
+): Array<{ item: MenuItem; quantity: number }> {
+  return Array.from(items.entries())
     .map(([id, quantity]) => ({
       item: menuItems.find((m) => m.id === id)!,
       quantity,
     }))
     .filter((e) => e.item);
-
-  if (list.length === 0) return null;
-
-  const groupTotals = sumNutritionFromMap(items, menuItems);
-
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Icon className="h-4 w-4 text-primary" />
-          <h5 className="text-xs font-semibold text-foreground uppercase tracking-wide calculator-font">
-            {title}
-          </h5>
-        </div>
-        <span className="text-xs text-muted-foreground calculator-font">
-          {groupTotals.calories} cal
-        </span>
-      </div>
-      <div className="space-y-1.5">
-        <AnimatePresence mode="popLayout">
-          {list.map(({ item, quantity }) => (
-            <motion.div
-              key={item.id}
-              layout
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 10 }}
-              className="flex items-center justify-between py-2 px-3 bg-muted/40 rounded-lg group"
-            >
-              <div className="flex items-center gap-2 flex-1 min-w-0">
-                <span className="w-6 h-6 rounded-full bg-primary/15 text-primary text-xs font-bold flex items-center justify-center calculator-font">
-                  {quantity}
-                </span>
-                <span className="text-sm text-foreground truncate calculator-font">
-                  {item.name}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground calculator-font">
-                  {item.calories * quantity} cal
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onRemove(item.id)}
-                  className="p-1 rounded hover:bg-destructive/10 hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
-                  aria-label={`Remove ${item.name}`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
-    </div>
-  );
 }
 
 export function TrayNutritionSummary({
@@ -180,10 +123,18 @@ export function TrayNutritionSummary({
   };
 
   const dailyValues = getDailyValuePercentages(totals);
+  const sideRows = selectedRows(sides, menuItems);
+  const entreeRows = selectedRows(entrees, menuItems);
+  const breakdownRows = [...sideRows, ...entreeRows];
+  const comboLabel = breakdownRows
+    .map(({ item, quantity }) =>
+      quantity > 1 ? `${item.name} ×${quantity}` : item.name,
+    )
+    .join(" + ");
 
   if (totalItems === 0) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
+      <div className="text-center py-10 text-muted-foreground">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -192,10 +143,11 @@ export function TrayNutritionSummary({
           <Sparkles className="h-8 w-8 text-primary/40" />
         </motion.div>
         <p className="text-lg font-semibold calculator-font text-foreground mb-1">
-          Build your tray
+          Your Complete Meal Nutrition
         </p>
-        <p className="text-sm">
-          Add sides and entrées to see the full nutritional breakdown
+        <p className="text-sm leading-relaxed">
+          Add sides and entrées to see total calories, protein, carbs, fat, and
+          sugar for your whole tray.
         </p>
       </div>
     );
@@ -218,7 +170,7 @@ export function TrayNutritionSummary({
               </div>
               <div>
                 <h4 className="text-xs font-semibold text-foreground calculator-font">
-                  {formatInfo.label} — Full Tray Nutrition
+                  {formatInfo.label} — Complete Meal Nutrition
                 </h4>
                 <p className="text-[10px] text-muted-foreground calculator-font">
                   {totalItemCount(sides)} side{totalItemCount(sides) !== 1 ? "s" : ""} ·{" "}
@@ -230,6 +182,12 @@ export function TrayNutritionSummary({
               {totalItems} items
             </span>
           </div>
+
+          {comboLabel && (
+            <p className="text-xs md:text-sm text-foreground/80 calculator-font text-center mb-3 leading-relaxed">
+              {comboLabel}
+            </p>
+          )}
 
           <div className="text-center">
             <p className="text-3xl md:text-5xl font-extrabold text-primary calculator-font mb-1">
@@ -247,38 +205,10 @@ export function TrayNutritionSummary({
         </div>
       </motion.div>
 
-      {/* Sides vs Entrées breakdown */}
-      {(sidesTotals.calories > 0 || entreesTotals.calories > 0) && (
-        <div className="grid grid-cols-2 gap-2">
-          {sidesTotals.calories > 0 && (
-            <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-center">
-              <Salad className="h-4 w-4 mx-auto text-amber-600 mb-1" />
-              <p className="text-lg font-bold text-amber-700 calculator-font">
-                {sidesTotals.calories}
-              </p>
-              <p className="text-[10px] text-muted-foreground uppercase calculator-font">
-                Sides cal
-              </p>
-            </div>
-          )}
-          {entreesTotals.calories > 0 && (
-            <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-3 text-center">
-              <Drumstick className="h-4 w-4 mx-auto text-rose-600 mb-1" />
-              <p className="text-lg font-bold text-rose-700 calculator-font">
-                {entreesTotals.calories}
-              </p>
-              <p className="text-[10px] text-muted-foreground uppercase calculator-font">
-                Entrées cal
-              </p>
-            </div>
-          )}
-        </div>
-      )}
-
       <div className="grid grid-cols-3 gap-2">
         <MacroCard
           icon={Flame}
-          value={String(totals.calories)}
+          value={String(totals.calories.toLocaleString())}
           label="Calories"
           colorClass="text-primary"
           borderClass="border-primary/20"
@@ -286,7 +216,7 @@ export function TrayNutritionSummary({
         />
         <MacroCard
           icon={Beef}
-          value={`${totals.protein}g`}
+          value={`${Math.round(totals.protein)}g`}
           label="Protein"
           subLabel={dailyValues.protein > 0 ? `${dailyValues.protein.toFixed(0)}% DV` : undefined}
           colorClass="text-rose-600"
@@ -296,7 +226,7 @@ export function TrayNutritionSummary({
         />
         <MacroCard
           icon={Wheat}
-          value={`${totals.carbohydrates}g`}
+          value={`${Math.round(totals.carbohydrates)}g`}
           label="Carbs"
           subLabel={
             dailyValues.carbohydrates > 0
@@ -310,7 +240,7 @@ export function TrayNutritionSummary({
         />
         <MacroCard
           icon={Droplets}
-          value={`${totals.totalFat}g`}
+          value={`${Math.round(totals.totalFat)}g`}
           label="Fat"
           subLabel={
             dailyValues.totalFat > 0 ? `${dailyValues.totalFat.toFixed(0)}% DV` : undefined
@@ -322,8 +252,8 @@ export function TrayNutritionSummary({
         />
         <MacroCard
           icon={Cookie}
-          value={`${totals.sugars}g`}
-          label="Sugars"
+          value={`${Math.round(totals.sugars)}g`}
+          label="Sugar"
           colorClass="text-pink-600"
           borderClass="border-pink-500/20"
           bgClass="from-pink-500/10 to-pink-500/5"
@@ -334,7 +264,7 @@ export function TrayNutritionSummary({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-foreground calculator-font">
-            Your Tray
+            Selected items
           </h4>
           <Button
             variant="ghost"
@@ -347,22 +277,160 @@ export function TrayNutritionSummary({
           </Button>
         </div>
 
-        <div className="space-y-4 max-h-64 overflow-y-auto pr-1 custom-scrollbar">
-          <ItemGroup
-            title="Sides"
-            icon={Salad}
-            items={sides}
-            menuItems={menuItems}
-            onRemove={onRemoveSide}
-          />
-          <ItemGroup
-            title="Entrées"
-            icon={Drumstick}
-            items={entrees}
-            menuItems={menuItems}
-            onRemove={onRemoveEntree}
-          />
+        <div className="space-y-4 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
+          {sideRows.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <Salad className="h-4 w-4 text-primary" />
+                <h5 className="text-xs font-semibold text-foreground uppercase tracking-wide calculator-font">
+                  Sides
+                </h5>
+              </div>
+              <AnimatePresence mode="popLayout">
+                {sideRows.map(({ item, quantity }) => (
+                  <motion.div
+                    key={item.id}
+                    layout
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 10 }}
+                    className="flex items-center justify-between py-2 px-3 bg-muted/40 rounded-lg group"
+                  >
+                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                      <span className="w-6 h-6 rounded-full bg-primary/15 text-primary text-xs font-bold flex items-center justify-center calculator-font">
+                        {quantity}
+                      </span>
+                      <span className="text-sm text-foreground truncate calculator-font">
+                        {item.name}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-muted-foreground calculator-font">
+                        {item.calories * quantity} cal
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onRemoveSide(item.id)}
+                        className="p-1 rounded hover:bg-destructive/10 hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+                        aria-label={`Remove ${item.name}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+          )}
+          {entreeRows.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <Drumstick className="h-4 w-4 text-primary" />
+                <h5 className="text-xs font-semibold text-foreground uppercase tracking-wide calculator-font">
+                  Entrées
+                </h5>
+              </div>
+              <AnimatePresence mode="popLayout">
+                {entreeRows.map(({ item, quantity }) => (
+                  <motion.div
+                    key={item.id}
+                    layout
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 10 }}
+                    className="flex items-center justify-between py-2 px-3 bg-muted/40 rounded-lg group"
+                  >
+                    <div className="flex items-center gap-2 flex-1 min-w-0">
+                      <span className="w-6 h-6 rounded-full bg-primary/15 text-primary text-xs font-bold flex items-center justify-center calculator-font">
+                        {quantity}
+                      </span>
+                      <span className="text-sm text-foreground truncate calculator-font">
+                        {item.name}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-muted-foreground calculator-font">
+                        {item.calories * quantity} cal
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onRemoveEntree(item.id)}
+                        className="p-1 rounded hover:bg-destructive/10 hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+                        aria-label={`Remove ${item.name}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
+      </div>
+
+      <div>
+        <h4 className="text-sm font-semibold text-foreground calculator-font mb-3">
+          Nutrition Breakdown
+        </h4>
+        <div className="rounded-xl border border-border/60 overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="calculator-font">Item</TableHead>
+                <TableHead className="calculator-font text-right">Calories</TableHead>
+                <TableHead className="calculator-font text-right">Protein</TableHead>
+                <TableHead className="calculator-font text-right">Carbs</TableHead>
+                <TableHead className="calculator-font text-right">Fat</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {breakdownRows.map(({ item, quantity }) => (
+                <TableRow key={item.id}>
+                  <TableCell className="calculator-font font-medium">
+                    <Link
+                      href={`/item/${item.id}`}
+                      className="hover:text-primary hover:underline"
+                    >
+                      {item.name}
+                      {quantity > 1 ? ` ×${quantity}` : ""}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="calculator-font text-right">
+                    {item.calories * quantity}
+                  </TableCell>
+                  <TableCell className="calculator-font text-right">
+                    {Math.round(item.protein * quantity)}g
+                  </TableCell>
+                  <TableCell className="calculator-font text-right">
+                    {Math.round(item.carbohydrates * quantity)}g
+                  </TableCell>
+                  <TableCell className="calculator-font text-right">
+                    {Math.round(item.totalFat * quantity)}g
+                  </TableCell>
+                </TableRow>
+              ))}
+              <TableRow className="bg-muted/40 font-semibold">
+                <TableCell className="calculator-font">Total</TableCell>
+                <TableCell className="calculator-font text-right">
+                  {totals.calories.toLocaleString()}
+                </TableCell>
+                <TableCell className="calculator-font text-right">
+                  {Math.round(totals.protein)}g
+                </TableCell>
+                <TableCell className="calculator-font text-right">
+                  {Math.round(totals.carbohydrates)}g
+                </TableCell>
+                <TableCell className="calculator-font text-right">
+                  {Math.round(totals.totalFat)}g
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+        <p className="mt-2 text-center text-sm font-semibold text-foreground calculator-font">
+          Total: {totals.calories.toLocaleString()} Calories
+        </p>
       </div>
     </div>
   );

@@ -3,7 +3,10 @@
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { DollarSign, Utensils, Flame, Users, Gift, Award } from "lucide-react";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { MENU_FAQS } from "@/lib/seo/page-faqs";
 
 const MenuPrices = () => {
   return (
@@ -14,6 +17,15 @@ const MenuPrices = () => {
         {/* Hero Header */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-16">
           <div className="container">
+            <div className="mb-6 max-w-3xl mx-auto">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Menu" },
+                ]}
+                tone="hero"
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1070,6 +1082,7 @@ const MenuPrices = () => {
             </div>
           </motion.div>
         </section>
+        <PageFaqSection items={MENU_FAQS} />
       </main>
 
       <Footer />

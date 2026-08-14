@@ -43,8 +43,8 @@ export function UserTestimonials() {
           Real Feedback From Our Community
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto calculator-font">
-          We listen to what you need. Recent requests for a full tray meal builder
-          are now live — try it below.
+        We listen to what you need. Based on recent requests, our full tray meal builder is now available to make meal planning easier. Build your order by combining sides and entrées, then view the complete nutrition totals in one place. Try the meal builder below and create a combination that works for you.
+
         </p>
       </div>
 
@@ -99,8 +99,8 @@ export function UserTestimonials() {
           Try the Meal Builder
           <ArrowRight className="h-4 w-4" />
         </Link>
-        <p className="text-xs text-muted-foreground mt-3 calculator-font">
-          Combine sides + entrées · Bowl, plate, family tray & more · No sign-up
+        <p className="text-xs text-muted-foreground mt-3 calculator-font max-w-[600px] mx-auto">
+        Combine your favorite sides and entrées to create a bowl, plate, bigger plate, family tray, or another meal combination that fits your preferences. See the combined nutrition information for your selections in one place, including calories, protein, carbs, fat, and sugar. No sign-up or account is required, so you can build and compare different meals quickly and easily.
         </p>
       </div>
     </section>

@@ -195,47 +195,106 @@ export function getFAQSchema() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "How many calories are in Panda Express Orange Chicken?",
+        name: "How many calories are in a Panda Express Plate?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "A standard serving of Panda Express Orange Chicken (5.7 oz) contains approximately 490–510 calories, 51g carbs, 23–25g protein, and 23g fat.",
+          text: "The total calories in a Panda Express Plate depend on the side and entrées you choose. Calorie counts can vary significantly between combinations, so using the nutrition calculator is the easiest way to check the total for your specific order.",
         },
       },
       {
         "@type": "Question",
-        name: "Is the Panda Express Nutrition Calculator free?",
+        name: "What is the lowest calorie meal at Panda Express?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Our Panda Express Nutrition Calculator is 100% free. No sign-up, no app download, and no payment required.",
+          text: "A lower calorie meal can be created by pairing a lighter side, such as Super Greens, with an entrée that fits your calorie preferences. Use the calculator to compare different combinations and find an option that works for your goals.",
         },
       },
       {
         "@type": "Question",
-        name: "What is the healthiest meal at Panda Express?",
+        name: "Does Panda Express use MSG?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The healthiest Panda Express meal is a Bowl with Super Greens and Grilled Teriyaki Chicken — approximately 430 calories and 42g of protein.",
+          text: "Panda Express states that it does not add MSG to its food, although naturally occurring glutamates can be present in some ingredients. If you have a specific dietary concern, check the latest official ingredient and allergen information before ordering.",
         },
       },
       {
         "@type": "Question",
-        name: "How accurate is the Panda Express Nutrition Calculator?",
+        name: "What is the best Panda Express meal for weight loss?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "All data comes from official Panda Express nutritional information. Minor variations may occur due to portion size differences at individual locations.",
+          text: "There is no single meal that is best for everyone. A meal with a moderate calorie count, a good source of protein, and a lighter side can be a practical choice when managing overall calorie intake.",
         },
       },
       {
         "@type": "Question",
-        name: "Does Panda Express have gluten-free options?",
+        name: "How much protein is in a Panda Express meal?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Panda Express offers several items without wheat ingredients. Our calculator displays allergen tags for all 9 FDA allergens including wheat, soy, peanuts, and shellfish.",
+          text: "Protein varies depending on the entrées and sides you select. Chicken, steak, and other protein based entrées can contribute significantly to your total protein intake. Use the meal builder to see the combined protein for your complete order.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which Panda Express side has the fewest calories?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Side calories vary by menu item and serving size. Lighter vegetable based options can be lower in calories than fried or noodle based sides. Check the current nutrition information to compare the available choices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I calculate the calories in my Panda Express order?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Select your meal size, then add the sides and entrées you want. The calculator combines the nutrition information for your selections and displays the total calories along with other available nutritional values.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does Panda Express nutrition information include sodium?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, nutrition information can include sodium along with calories, protein, carbohydrates, fat, and sugar. Checking sodium is especially useful when comparing different entrées, sides, and complete meal combinations.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I build a Panda Express family meal with the calculator?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. You can use the meal builder to combine multiple sides and entrées and review the nutrition totals for your selected combination. This makes it easier to compare different family meal options before ordering.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is the Panda Express Nutrition Calculator free to use?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, you can use the calculator to explore menu items, build meals, and review nutrition information without needing to create an account or sign up for a subscription.",
         },
       },
     ],
   };
 }
+
+/** FAQPage JSON-LD from visible on-page Q&A pairs. */
+export function getFaqPageSchema(
+  faqs: ReadonlyArray<{ question: string; answer: string }>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
 /**
  * Food / MenuItem Schema - For individual menu items
  */

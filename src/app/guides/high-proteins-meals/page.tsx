@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { HIGH_PROTEIN_FAQS } from "@/lib/seo/page-faqs";
 import HighProteinsMeals from "@/components/marketing-pages/HighProteinsMeals";
 
 const title =
@@ -28,6 +29,7 @@ export default function HighProteinsMealsPage() {
     { name: "Nutrition Guides", url: `${BASE_URL}/guides` },
     { name: "High Proteins Meals", url: currentUrl },
   ]);
+  const faqLd = getFaqPageSchema(HIGH_PROTEIN_FAQS);
 
   return (
     <>
@@ -38,6 +40,10 @@ export default function HighProteinsMealsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <HighProteinsMeals />
     </>

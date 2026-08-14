@@ -110,8 +110,7 @@ export default function HomePageClient() {
                   New: Meal Builder
                 </p>
                 <p className="text-xs md:text-sm text-muted-foreground calculator-font truncate">
-                  Combine sides + entrées for full tray nutrition
-                </p>
+                Combine your favorite sides and entrées to create a complete meal and see the estimated nutrition for the entire tray. Select the foods you want, adjust your choices as needed, and quickly understand the total calories and nutritional information before you order. This makes it easier to compare different combinations and choose a meal that fits your preferences.                </p>
               </div>
             </div>
             <ArrowRight className="h-5 w-5 text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />

@@ -8,10 +8,12 @@ import { HoursTable } from "@/components/locations/HoursTable";
 import { MapEmbed } from "@/components/locations/MapEmbed";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getLocationByLocationId, getLocationParams } from "@/lib/queries/locations";
-import { getBreadcrumbSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getFaqPageSchema } from "@/lib/seo/schemas";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { LOCATIONS_FAQS } from "@/lib/seo/page-faqs";
 import { getLocationOpenStatus } from "@/lib/locations/openStatus";
 import { geocodeAddress } from "@/lib/locations/geocode";
+import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export const revalidate = 3600;
 
@@ -139,11 +141,13 @@ export default async function LocationDetailPage({
     url: canonicalUrl,
     description: `Panda Express nutrition info location in ${location.city?.name}, ${location.state?.name}.`,
   };
+  const faqLd = getFaqPageSchema(LOCATIONS_FAQS);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(200,16,46,0.08),_transparent_44%)] bg-background">
         <Navbar />
         <main className="mx-auto flex w-full max-w-7xl flex-col px-4 py-12 sm:px-6 lg:px-8">
@@ -229,6 +233,10 @@ export default async function LocationDetailPage({
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-12">
+            <GuideHomeStyleFaq items={LOCATIONS_FAQS} />
           </div>
         </main>
         <Footer />

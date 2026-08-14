@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { LOW_CALORIE_FAQS } from "@/lib/seo/page-faqs";
 import LowCaloriesOptions from "@/components/marketing-pages/LowCaloriesOptions";
 
 const title =
@@ -28,6 +29,7 @@ export default function LowCaloriesOptionsPage() {
     { name: "Nutrition Guides", url: `${BASE_URL}/guides` },
     { name: "Low Calories Options", url: currentUrl },
   ]);
+  const faqLd = getFaqPageSchema(LOW_CALORIE_FAQS);
 
   return (
     <>
@@ -38,6 +40,10 @@ export default function LowCaloriesOptionsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <LowCaloriesOptions />
     </>

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { HIGH_PROTEIN_FAQS } from "@/lib/seo/page-faqs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   Utensils,
@@ -105,6 +108,16 @@ const HighProteinsMeals = () => {
         {/* Hero */}
         <section className="bg-gradient-to-br from-primary via-primary/95 to-primary/90 text-primary-foreground py-20">
           <div className="container">
+            <div className="mb-6 max-w-3xl mx-auto">
+              <Breadcrumbs
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Guides", href: "/guides" },
+                  { label: "High Protein Meals" },
+                ]}
+                tone="hero"
+              />
+            </div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -742,6 +755,7 @@ const HighProteinsMeals = () => {
             </motion.div>
           </div>
         </section>
+        <PageFaqSection items={HIGH_PROTEIN_FAQS} />
       </main>
 
       <Footer />

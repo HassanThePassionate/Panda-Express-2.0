@@ -1,7 +1,6 @@
 import { HelpCircle, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { HomeScreensCarousel } from "@/components/home/HomeScreensCarousel";
 import { MatchaSwapCard } from "@/components/affiliate/MatchaSwapCard";
 import {
   Table,
@@ -30,50 +29,6 @@ export function HomeBelowCalculator() {
           <UserTestimonials />
         </div>
       </div>
-        {/* How to Use the Panda Express Nutrition Calculator Section */}
-        <section className="py-12 bg-background">
-          <div className="container">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                How to Use the Panda Express Meal Calculator
-              </h2>
-              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
-                <p>
-                  Whether you are ordering a Bowl, Plate, or Bigger Plate, our tool helps you stay within your daily goals.
-                </p>
-                <div className="space-y-4 mt-6">
-                  <div className="bg-card rounded-xl border border-border/60 p-6">
-                    <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
-                      Select Your Meal Size:
-                    </h3>
-                    <p className="text-muted-foreground calculator-font">
-                      Choose between a Bowl (1 side, 1 entree), Plate (1 side, 2 entrees), or the Bigger Plate.
-                    </p>
-                  </div>
-                  <div className="bg-card rounded-xl border border-border/60 p-6">
-                    <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
-                      Add Your Items:
-                    </h3>
-                    <p className="text-muted-foreground calculator-font">
-                      Select favorites like Orange Chicken, Beijing Beef, or Super Greens.
-                    </p>
-                  </div>
-                  <div className="bg-card rounded-xl border border-border/60 p-6">
-                    <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
-                      Check Your Totals:
-                    </h3>
-                    <p className="text-muted-foreground calculator-font">
-                      View your total Panda Express calories, protein, carbs, and sodium in real-time.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* App screenshots: one at a time, arrows only (no autoplay) */}
-              <HomeScreensCarousel />
-            </div>
-          </div>
-        </section>
 
         {/* Panda Express Nutrition PDF Section */}
         <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
@@ -83,7 +38,7 @@ export function HomeBelowCalculator() {
                 Panda Express Nutrition Guide
               </h2>
               <p className="text-muted-foreground text-center calculator-font text-base md:text-lg mb-6">
-                Download or view the complete Panda Express Nutrition PDF guide for detailed nutrition information.
+              Access the complete Panda Express nutrition guide to explore detailed information about the menu items. Review calories, protein, carbohydrates, fat, sugar, and other available nutritional values for individual dishes before building your meal. The guide makes it easier to compare options and understand the nutrition information behind your selections.
               </p>
               <div
                 className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-6"
@@ -107,16 +62,14 @@ export function HomeBelowCalculator() {
 
   
 
-        {/* Popular Panda Express Meal Combos Section */}
+        {/* Popular Panda Express Meal Combinations Section */}
         <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                Popular Panda Express Meal Combos
+                Popular Panda Express Meal Combinations
               </h2>
-              <div
-                className="mb-6 cursor-pointer"
-              >
+              <div className="mb-6">
                 <img
                   src="/popular-panda-express-meal-combos.webp"
                   alt="Popular Panda Express meal combos showing delicious combination meals with entrees, sides, and complete meal options - Best Panda Express combo deals and nutrition information"
@@ -126,7 +79,7 @@ export function HomeBelowCalculator() {
                   height={800}
                 />
               </div>
-              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed">
+              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
                   Panda Express meal combos are a simple, filling option for
                   people who want a quick, tasty meal. Most popular combos
@@ -137,54 +90,33 @@ export function HomeBelowCalculator() {
                   or dinner.
                 </p>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Popular Combinations Section */}
-        <section className="py-12 bg-background">
-          <div className="container">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center calculator-font">
-                Popular Combinations
-              </h2>
-              <div className="space-y-8">
-                {/* Low-Calorie Meal */}
-                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
-                  <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
-                    Low Calorie Meal
-                  </h3>
-                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
-                    A low calorie Panda Express meal usually includes lighter
-                    options like steamed vegetables with a small portion of lean
-                    entrée. This combination is good for people who want to
-                    enjoy the taste while keeping calories under control.
-                  </p>
-                </div>
-
-                {/* Balanced Meal */}
+              <div className="space-y-6">
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
                   <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
                     Balanced Meal
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
-                    A balanced meal combines one flavorful entrée with chow mein
-                    or fried rice and adds vegetables for better nutrition. This
-                    type of combo gives a good mix of carbs, protein, and fats
-                    for daily energy.
+                    A balanced meal can combine a protein-rich entrée with a
+                    side and vegetables for added variety. This type of
+                    combination can provide a mix of carbohydrates, protein, and
+                    fats while giving you flexibility to choose portions that
+                    match your preferences. Use the meal builder to compare
+                    different combinations and review their overall nutrition
+                    before ordering.
                   </p>
                 </div>
-
-                {/* High Protein Meal */}
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
                   <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
-                    High Protein Meal
+                    Lower Calorie Meal
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
-                    A high protein meal focuses on protein rich entrées paired
-                    with a simple side. This combination is popular among people
-                    who want to feel fuller for longer and support a muscle- or
-                    active lifestyle.
+                    A lower calorie meal at Panda Express can be built by
+                    choosing lighter sides and pairing them with a more moderate
+                    portion of your preferred entrée. Steamed vegetables can be
+                    a simple option when you want to add more volume without
+                    significantly increasing calories. Using the meal builder,
+                    you can compare different combinations and check the total
+                    calories and nutrition before deciding what to order.
                   </p>
                 </div>
               </div>
@@ -201,7 +133,7 @@ export function HomeBelowCalculator() {
               </h2>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  Knowing the base nutrition for different Panda Express sizes is the first step to a healthy meal.
+                  Knowing the base nutrition for different Panda Express sizes Knowing the nutrition information for different Panda Express meal sizes can make it easier to plan your order. Bowl, Plate, Bigger Plate, and family style options can contain different combinations and portions, so the total calories and nutrients can vary depending on your selections. Understanding the nutrition for each option gives you a better starting point for comparing meals and building an order that fits your preferences.
                 </p>
               </div>
 
@@ -270,11 +202,7 @@ export function HomeBelowCalculator() {
               </div>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  Making healthier choices at Panda Express starts with small
-                  decisions. Choose items with more protein and vegetables, and
-                  limit dishes with heavy sauces. Picking smaller portions can
-                  also help control calories without skipping your favorite
-                  foods.
+                Making a more balanced choice at Panda Express can start with simple adjustments to your order. Consider adding vegetables, choosing options that provide more protein, and being mindful of dishes with heavier sauces when you want to manage calories. You can also choose a smaller meal size or adjust your combination rather than giving up the foods you enjoy. Reviewing the nutrition information before ordering makes it easier to compare options and build a meal that fits your preferences.
                 </p>
               </div>
 
@@ -283,33 +211,43 @@ export function HomeBelowCalculator() {
                   <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
                     <span className="text-primary font-semibold mt-1">•</span>
                     <span>
-                      Choose grilled or lightly sauced items when possible.
+                      Choose grilled or lightly sauced dishes when you want a
+                      lighter option.
                     </span>
                   </li>
                   <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
                     <span className="text-primary font-semibold mt-1">•</span>
                     <span>
-                      Add vegetables to balance higher calorie dishes.
+                      Add vegetables to bring more variety to meals with higher
+                      calorie items.
                     </span>
-                  </li>
-                  <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
-                    <span className="text-primary font-semibold mt-1">•</span>
-                    <span>Keep portion sizes small, especially sides.</span>
-                  </li>
-                  <MatchaSwapCard variant="compact" />
-                  <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
-                    <span className="text-primary font-semibold mt-1">•</span>
-                    <span>Limit fried and specialty items.</span>
                   </li>
                   <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
                     <span className="text-primary font-semibold mt-1">•</span>
                     <span>
-                      Mix protein + vegetables for a more balanced meal.
+                      Watch portion sizes, especially when choosing calorie dense
+                      sides.
                     </span>
                   </li>
                   <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
                     <span className="text-primary font-semibold mt-1">•</span>
-                    <span>Check calories and sodium before ordering. </span>
+                    <span>
+                      Limit fried or specialty dishes if you are trying to reduce
+                      your overall calorie intake.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
+                    <span className="text-primary font-semibold mt-1">•</span>
+                    <span>
+                      Combine protein with vegetables for a more balanced meal.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 text-muted-foreground text-base md:text-lg">
+                    <span className="text-primary font-semibold mt-1">•</span>
+                    <span>
+                      Check calories and sodium before ordering so you can
+                      compare different options more easily.
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -326,15 +264,35 @@ export function HomeBelowCalculator() {
               </h2>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  Many users on Reddit and fitness forums look for the "Healthiest Panda Express Meal." Based on 2026 nutritional data, here are the top picks for your macro goals:
+                Finding a meal that is both higher in protein and lower in calories comes down to choosing your entrées and sides carefully. Look for dishes that provide a good amount of protein without adding excessive calories, and consider pairing them with lighter sides such as vegetables. Since nutrition can vary significantly between combinations and portion sizes, use the meal builder to compare calories, protein, carbs, fat, and other nutritional values before ordering. This makes it easier to create a meal that fits your personal preferences and nutrition goals without giving up the flavors you enjoy.
                 </p>
               </div>
 
               <div className="space-y-6 mb-8">
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
                   <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
+                    High Protein Meal
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    A higher protein meal can be built by choosing a protein
+                    rich entrée and pairing it with a simple side. This
+                    combination can be a practical choice for people who want to
+                    include more protein in their meals, stay satisfied for
+                    longer, or support an active lifestyle. Use the meal builder
+                    to compare different entrées and sides and check the total
+                    protein and calorie content before ordering.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
                     The Best High Protein Choices
                   </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed mb-4">
+                    If you&apos;re looking to add more protein without making your
+                    meal unnecessarily large, these entrées can be useful options
+                    to compare:
+                  </p>
                   <div className="space-y-4">
                     <div className="flex items-start gap-4 p-4 bg-primary/5 rounded-xl">
                       <div className="flex-1">
@@ -342,7 +300,8 @@ export function HomeBelowCalculator() {
                           Grilled Teriyaki Chicken: 33g Protein | 275 Calories
                         </p>
                         <p className="text-muted-foreground calculator-font text-sm mt-1">
-                          (Best for muscle building)
+                          A protein focused choice that works well for an active
+                          lifestyle or anyone looking to increase protein intake.
                         </p>
                       </div>
                     </div>
@@ -351,12 +310,20 @@ export function HomeBelowCalculator() {
                         <p className="font-semibold text-foreground calculator-font text-lg">
                           Black Pepper Sirloin Steak: 19g Protein | 210 Calories
                         </p>
+                        <p className="text-muted-foreground calculator-font text-sm mt-1">
+                          A moderate calorie option that provides a solid amount
+                          of protein in a flavorful entrée.
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4 p-4 bg-primary/5 rounded-xl">
                       <div className="flex-1">
                         <p className="font-semibold text-foreground calculator-font text-lg">
                           Kung Pao Chicken: 17g Protein | 320 Calories
+                        </p>
+                        <p className="text-muted-foreground calculator-font text-sm mt-1">
+                          A flavorful option that provides protein while adding
+                          more calories to your overall meal.
                         </p>
                       </div>
                     </div>
@@ -365,30 +332,44 @@ export function HomeBelowCalculator() {
 
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
                   <h3 className="text-2xl font-semibold text-foreground mb-4 calculator-font">
-                    The Best Low Calorie "Weight Loss" Sides
+                    Lower Calorie Side Options
                   </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed mb-4">
+                    Your choice of side can make a significant difference to the
+                    total nutrition of your order. Consider these options when
+                    you want to keep the overall calorie count more moderate:
+                  </p>
                   <div className="space-y-4">
                     <div className="flex items-start gap-4 p-4 bg-emerald-500/5 rounded-xl">
                       <div className="flex-1">
                         <p className="font-semibold text-foreground calculator-font text-lg">
-                          Super Greens: Only 90 Calories
+                          Super Greens: 90 Calories
                         </p>
                         <p className="text-muted-foreground calculator-font text-sm mt-1">
-                          (The best alternative to Chow Mein)
+                          A vegetable based side that can be a lighter
+                          alternative to some of the more calorie dense choices.
                         </p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4 p-4 bg-emerald-500/5 rounded-xl">
                       <div className="flex-1">
                         <p className="font-semibold text-foreground calculator-font text-lg">
-                          Steamed White Rice (Cub Size): 390 Calories
+                          Steamed White Rice: 390 Calories
+                        </p>
+                        <p className="text-muted-foreground calculator-font text-sm mt-1">
+                          A filling side that provides carbohydrates and can be
+                          paired with a protein rich entrée.
                         </p>
                       </div>
                     </div>
                   </div>
                   <div className="mt-4 p-4 bg-amber-500/10 rounded-xl border border-amber-500/20">
                     <p className="text-foreground calculator-font font-medium">
-                      <span className="font-semibold">Senior Tip:</span> Swap your side of Fried Rice for Super Greens to save over 400 calories instantly.
+                      <span className="font-semibold">Helpful Tip:</span> If
+                      you&apos;re trying to reduce calories, compare your preferred
+                      side with Super Greens before ordering. A simple side swap
+                      can make a noticeable difference in the overall nutrition of
+                      your meal.
                     </p>
                   </div>
                 </div>
@@ -406,7 +387,7 @@ export function HomeBelowCalculator() {
               </h2>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  We update our database frequently to ensure accuracy for those with dietary restrictions. Our calculator includes:
+                We regularly review and update our nutrition database to make it easier to compare menu items and make informed choices. Our calculator provides several useful details beyond calories, helping you understand what is included in your meal and identify options that may better match your dietary preferences.
                 </p>
               </div>
 
@@ -416,7 +397,9 @@ export function HomeBelowCalculator() {
                     Sodium Tracking
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Essential for heart health and blood pressure management.
+                    Check the sodium content of individual dishes and your
+                    complete meal. This makes it easier to compare options when
+                    sodium intake is an important part of your food choices.
                   </p>
                 </div>
 
@@ -425,36 +408,135 @@ export function HomeBelowCalculator() {
                     Sugar Content
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Monitor the hidden sugars in popular sauces like Sweet & Sour or Orange Chicken.
+                    Review the sugar content of different menu items and see how
+                    sauces and prepared dishes can contribute to the total amount
+                    in your meal. Comparing these values can help you make more
+                    informed selections.
                   </p>
                 </div>
 
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:col-span-2">
                   <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
-                    Allergen Filters
+                    Allergen Information
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Quickly filter out dishes containing Peanuts, Sesame, Soy, or Gluten.
+                    Use available allergen information to identify dishes that
+                    may contain common ingredients such as peanuts, sesame, soy,
+                    or gluten. Always verify ingredient and allergen information
+                    with Panda Express directly if you have a serious food
+                    allergy or dietary restriction.
                   </p>
                 </div>
               </div>
 
               <div className="bg-primary/5 rounded-xl border border-primary/20 p-6 text-center">
                 <p className="text-foreground calculator-font text-base md:text-lg">
-                  <span className="font-semibold">Note:</span> For a full offline breakdown, you can{" "}
+                  <span className="font-semibold">Note:</span> For a complete offline reference, you can download the {" "}
                   <a
                     href="/Panda-Express-Nutrition.pdf"
                     download
                     className="text-primary hover:underline font-semibold"
                   >
-                    Download the Panda Express Nutrition PDF (2026) Here
-                  </a>
-                  .
+                    Download the Panda Express Nutrition PDF (2026)
+                  </a> {" "}
+                  and keep the detailed nutrition information available on your device.
                 </p>
               </div>
             </div>
           </div>
         </section>
+        {/* Panda Express Nutrition by Menu Category */}
+        <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
+                Panda Express Nutrition by Menu Category
+              </h2>
+              <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
+                <p>
+                  Explore nutrition information across different Panda Express
+                  menu categories in one place. Compare individual dishes and
+                  see how each option contributes to your overall meal,
+                  including calories, protein, carbohydrates, fat, sugar, and
+                  sodium. Whether you are checking a single entrée or planning a
+                  complete order, browsing by category makes it easier to find
+                  and compare the foods you want.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Entrées
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Explore nutrition facts for popular Panda Express entrées,
+                    including Orange Chicken, Grilled Teriyaki Chicken, Kung Pao
+                    Chicken, Black Pepper Sirloin Steak, and other available
+                    dishes. Compare calories, protein, carbs, fat, sugar, and
+                    sodium to understand how each entrée fits into your meal.
+                  </p>
+                </div>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Sides
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Check the nutrition information for popular sides such as
+                    Chow Mein, Fried Rice, White Rice, Super Greens, and more.
+                    Comparing sides can help you understand how your choice
+                    affects the total calories and nutritional values of your
+                    complete order.
+                  </p>
+                </div>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Appetizers
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Browse nutrition facts for Panda Express appetizers,
+                    including Spring Rolls, Chicken Egg Roll, Cream Cheese
+                    Rangoon, and other available options. Review the nutritional
+                    information before adding an appetizer to your meal.
+                  </p>
+                </div>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Beverages
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                    Explore nutrition information for available soft drinks,
+                    teas, lemonades, and other beverages. Check calories, sugar,
+                    and other available nutritional values to see how your drink
+                    contributes to your total order.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 mb-6">
+                <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                  Compare Individual Menu Items
+                </h3>
+                <p className="text-muted-foreground calculator-font text-base leading-relaxed">
+                  Looking for nutrition information for a specific Panda Express
+                  item? Browse the categories above to quickly find individual
+                  dishes and compare their nutritional values. You can also add
+                  multiple items to the meal builder to see the combined
+                  nutrition totals for your complete order.
+                </p>
+              </div>
+
+              <div className="bg-amber-500/10 rounded-xl border border-amber-500/20 p-6">
+                <p className="text-foreground calculator-font text-base md:text-lg">
+                  <span className="font-semibold">Tip:</span> Nutrition
+                  information and menu availability can change, so use the
+                  latest available data when comparing individual items.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
       {/* Complete Nutrition Information Tables Section */}
       <section className="py-12 bg-background">
           <div className="container">
@@ -463,7 +545,7 @@ export function HomeBelowCalculator() {
                 Complete Panda Express Nutrition Information
               </h2>
               <p className="text-muted-foreground text-center calculator-font text-base md:text-lg mb-8">
-                Browse detailed nutrition facts for all Panda Express menu items, including entrees, sides, appetizers, beverages, and more.
+              Browse detailed nutrition information for Panda Express menu items, including entrées, sides, appetizers, beverages, and other available options. Compare calories, protein, carbohydrates, fat, sugar, sodium, and other nutritional details to better understand what you're ordering. Whether you're building a complete meal or checking a single menu item, the nutrition information makes it easier to compare choices and plan your order.
               </p>
               
               <div className="space-y-4">
@@ -1559,11 +1641,17 @@ export function HomeBelowCalculator() {
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                Why Use Our Panda Express Nutrition Tool?
+                Why Choose Our Panda Express Nutrition Tool?
               </h2>
               <div className="prose prose-lg max-w-none text-muted-foreground calculator-font space-y-4 text-base md:text-lg leading-relaxed mb-8">
                 <p>
-                  In 2026, transparency in fast food is more important than ever. Our tool is designed for:
+                  Understanding the nutrition of your order can make meal
+                  planning much easier. Our Panda Express nutrition tool brings
+                  key information into one place, so you can compare menu items,
+                  build different meal combinations, and review the overall
+                  nutrition before ordering. It can be useful for anyone who
+                  wants a clearer picture of calories and macros without
+                  manually calculating each item.
                 </p>
               </div>
               <div className="grid md:grid-cols-2 gap-6 mb-10">
@@ -1572,15 +1660,21 @@ export function HomeBelowCalculator() {
                     Fitness Enthusiasts
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Track your Macros (Protein/Carbs/Fats) for MyFitnessPal or Cronometer.
+                    Track calories and macros such as protein, carbohydrates, and
+                    fat to make it easier to plan meals around your fitness and
+                    nutrition goals. Compare different entrées and sides to find
+                    combinations that fit your preferred nutrition targets.
                   </p>
                 </div>
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
                   <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
-                    Diabetics
+                    People Monitoring Carbohydrates
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Monitor sugar and carbohydrate intake accurately.
+                    Review carbohydrate and sugar information for individual
+                    dishes and complete meal combinations. This can help you
+                    make more informed food choices when keeping track of
+                    carbohydrate intake is important to you.
                   </p>
                 </div>
                 <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:col-span-2">
@@ -1588,7 +1682,11 @@ export function HomeBelowCalculator() {
                     Families
                   </h3>
                   <p className="text-muted-foreground calculator-font text-base leading-relaxed">
-                    Ensure your kids are getting a balanced meal with our Cub Meal calculator.
+                    Build family meals and compare the nutrition of different
+                    combinations in one place. The tool can help parents review
+                    calories, protein, carbohydrates, fat, and other available
+                    nutrition information when choosing meals for the whole
+                    family.
                   </p>
                 </div>
               </div>
@@ -1617,68 +1715,126 @@ export function HomeBelowCalculator() {
               </div>
 
               <div className="space-y-4">
-                <div>
-                  <details className="group details-animate bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow">
-                    <summary className="list-none cursor-pointer flex w-full items-center justify-between gap-2 text-left font-medium text-foreground hover:no-underline py-4 calculator-font [&::-webkit-details-marker]:hidden">
-                    <span>How many calories are in a Panda Express Plate?</span>
-                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-open:rotate-180" aria-hidden />
-                  </summary>
-                    <div className="details-animate-panel">
-                      <div className="details-animate-panel-inner">
-                    <div className="text-muted-foreground pb-4 calculator-font">
-                      A typical Panda Express Plate averages between 800 and 1,300 calories, depending on whether you choose calorie dense sides like Chow Mein or lighter options like Super Greens.
-                    </div>
-                    </div>
-                  </div>
-                  </details>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    How many calories are in a Panda Express Plate?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    The total calories in a Panda Express Plate depend on the
+                    side and entrées you choose. Calorie counts can vary
+                    significantly between combinations, so using the nutrition
+                    calculator is the easiest way to check the total for your
+                    specific order.
+                  </p>
                 </div>
 
-                <div>
-                  <details className="group details-animate bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow">
-                    <summary className="list-none cursor-pointer flex w-full items-center justify-between gap-2 text-left font-medium text-foreground hover:no-underline py-4 calculator-font [&::-webkit-details-marker]:hidden">
-                    <span>What is the lowest calorie meal at Panda Express?</span>
-                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-open:rotate-180" aria-hidden />
-                  </summary>
-                    <div className="details-animate-panel">
-                      <div className="details-animate-panel-inner">
-                    <div className="text-muted-foreground pb-4 calculator-font">
-                      The lowest calorie combination is a Bowl with Super Greens and Black Pepper Sirloin Steak, totaling approximately 300 calories.
-                    </div>
-                    </div>
-                  </div>
-                  </details>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    What is the lowest calorie meal at Panda Express?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    A lower calorie meal can be created by pairing a lighter
+                    side, such as Super Greens, with an entrée that fits your
+                    calorie preferences. Use the calculator to compare different
+                    combinations and find an option that works for your goals.
+                  </p>
                 </div>
 
-                <div>
-                  <details className="group details-animate bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow">
-                    <summary className="list-none cursor-pointer flex w-full items-center justify-between gap-2 text-left font-medium text-foreground hover:no-underline py-4 calculator-font [&::-webkit-details-marker]:hidden">
-                    <span>Does Panda Express use MSG?</span>
-                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-open:rotate-180" aria-hidden />
-                  </summary>
-                    <div className="details-animate-panel">
-                      <div className="details-animate-panel-inner">
-                    <div className="text-muted-foreground pb-4 calculator-font">
-                      Panda Express does not add MSG to its ingredients, though it may occur naturally in some components like soy sauce.
-                    </div>
-                    </div>
-                  </div>
-                  </details>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Does Panda Express use MSG?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Panda Express states that it does not add MSG to its food,
+                    although naturally occurring glutamates can be present in
+                    some ingredients. If you have a specific dietary concern,
+                    check the latest official ingredient and allergen
+                    information before ordering.
+                  </p>
                 </div>
 
-                <div>
-                  <details className="group details-animate bg-card border border-border/60 rounded-xl px-5 data-[state=open]:shadow-md transition-shadow">
-                    <summary className="list-none cursor-pointer flex w-full items-center justify-between gap-2 text-left font-medium text-foreground hover:no-underline py-4 calculator-font [&::-webkit-details-marker]:hidden">
-                    <span>What is the best Panda Express meal for weight loss?</span>
-                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-open:rotate-180" aria-hidden />
-                  </summary>
-                    <div className="details-animate-panel">
-                      <div className="details-animate-panel-inner">
-                    <div className="text-muted-foreground pb-4 calculator-font">
-                      Reddit fitness communities highly recommend the "Power Bowl": Grilled Teriyaki Chicken with Super Greens (No Sauce). It provides high protein with minimal refined carbs.
-                    </div>
-                    </div>
-                  </div>
-                  </details>
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    What is the best Panda Express meal for weight loss?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    There is no single meal that is best for everyone. A meal
+                    with a moderate calorie count, a good source of protein, and
+                    a lighter side can be a practical choice when managing
+                    overall calorie intake.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    How much protein is in a Panda Express meal?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Protein varies depending on the entrées and sides you
+                    select. Chicken, steak, and other protein based entrées can
+                    contribute significantly to your total protein intake. Use
+                    the meal builder to see the combined protein for your
+                    complete order.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Which Panda Express side has the fewest calories?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Side calories vary by menu item and serving size. Lighter
+                    vegetable based options can be lower in calories than fried
+                    or noodle based sides. Check the current nutrition
+                    information to compare the available choices.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    How can I calculate the calories in my Panda Express order?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Select your meal size, then add the sides and entrées you
+                    want. The calculator combines the nutrition information for
+                    your selections and displays the total calories along with
+                    other available nutritional values.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Does Panda Express nutrition information include sodium?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Yes, nutrition information can include sodium along with
+                    calories, protein, carbohydrates, fat, and sugar. Checking
+                    sodium is especially useful when comparing different
+                    entrées, sides, and complete meal combinations.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Can I build a Panda Express family meal with the calculator?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Yes. You can use the meal builder to combine multiple sides
+                    and entrées and review the nutrition totals for your
+                    selected combination. This makes it easier to compare
+                    different family meal options before ordering.
+                  </p>
+                </div>
+
+                <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6">
+                  <h3 className="text-xl font-semibold text-foreground mb-3 calculator-font">
+                    Is the Panda Express Nutrition Calculator free to use?
+                  </h3>
+                  <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                    Yes, you can use the calculator to explore menu items, build
+                    meals, and review nutrition information without needing to
+                    create an account or sign up for a subscription.
+                  </p>
                 </div>
               </div>
             </div>
@@ -1690,10 +1846,10 @@ export function HomeBelowCalculator() {
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-                How to Use the Panda Express Nutrition Calculator
+              How to Use Our Panda Express Nutrition Calculator
               </h2>
               <p className="text-muted-foreground text-center calculator-font text-base md:text-lg mb-8">
-                Watch this video to learn how to use our nutrition calculator to track your meal calories and nutrition information.
+              Watch the video below to see how our nutrition calculator works and how you can use it to check the calories and nutritional information for your meal. Follow along to learn how to select menu items, build your order, and quickly view the total calories, protein, carbohydrates, fat, and other available nutrition details.
               </p>
               <div
                 className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-6 overflow-hidden"
@@ -1702,9 +1858,17 @@ export function HomeBelowCalculator() {
                   <video
                     src="/panda-express-calculator.mp4"
                     controls
+                    preload="none"
                     className="w-full h-full object-cover"
                     poster="/panda-express-calculator.png"
                   >
+                    <track
+                      kind="captions"
+                      src="/panda-express-calculator-captions.vtt"
+                      srcLang="en"
+                      label="English captions"
+                      default
+                    />
                     Your browser does not support the video tag.
                   </video>
                 </div>

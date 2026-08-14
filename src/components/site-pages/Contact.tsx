@@ -26,6 +26,8 @@ import {
   SITE_CONTACT_EMAIL,
   SITE_RESPONSE_TIME,
 } from "@/lib/site-config";
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { CONTACT_FAQS } from "@/lib/seo/page-faqs";
 
 const SUBJECT_OPTIONS = [
   "Data Correction",
@@ -275,6 +277,7 @@ const Contact = () => {
             to learn how we handle contact form submissions.
           </p>
         </section>
+        <PageFaqSection items={CONTACT_FAQS} className="pb-16" />
       </main>
 
       <Footer />

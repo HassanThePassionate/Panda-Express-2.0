@@ -27,9 +27,7 @@ export function HomeCalculatorSection({ children }: Props) {
             Build Your Meal & Calculate Calories
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto calculator-font mb-6">
-            Build your own meal by choosing your favorite ingredients and
-            instantly calculating the total calories. Stay on track with your
-            diet in a simple and fun way.
+            Build your own meal by selecting the ingredients you enjoy and instantly see the total calorie count. Choose individual foods, adjust the portions, and understand how each ingredient contributes to your meal. This makes it easier to plan balanced meals, keep track of what you eat, and make more informed food choices without complicated calculations.
           </p>
           <Link
             href="/meal-builder"

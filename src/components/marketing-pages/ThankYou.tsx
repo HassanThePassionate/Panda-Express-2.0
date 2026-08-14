@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Heart, Facebook, Instagram, Linkedin } from "lucide-react";
+
+import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
+import { THANK_YOU_FAQS } from "@/lib/seo/page-faqs";
 
 const PINTEREST_ICON = (
   <svg
@@ -23,6 +27,14 @@ const ThankYou = () => {
 
       <main className="flex-1 flex items-center justify-center py-14 md:py-20 px-4">
         <div className="container max-w-xl text-center">
+          <div className="mb-8 text-left">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Thank You" },
+              ]}
+            />
+          </div>
           <div className="flex justify-center mb-6">
             <div className="relative">
               <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl" aria-hidden />
@@ -111,6 +123,7 @@ const ThankYou = () => {
             We appreciate your feedback and support!
           </p>
         </div>
+        <PageFaqSection items={THANK_YOU_FAQS} className="pt-4 pb-16" />
       </main>
 
       <Footer />
