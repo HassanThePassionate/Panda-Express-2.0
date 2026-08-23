@@ -147,7 +147,7 @@ export default function HomePageClient() {
             <CategoryFilter selected={category} onChange={setCategory} />
           </div>
 
-          <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-3 md:p-4 lg:p-5 overflow-hidden max-sm:max-w-[450px] max-[460px]:max-w-[400px] max-[400px]:max-w-[280px]">
+          <div className="min-w-0 bg-card rounded-2xl border border-border/60 shadow-soft p-3 md:p-4 lg:p-5 overflow-hidden">
             <div className="flex items-center justify-between mb-3 md:mb-4 px-1">
               <h2 className="text-base md:text-lg lg:text-xl font-semibold text-foreground calculator-font">
                 {category === "All" ? "All Dishes" : category}
