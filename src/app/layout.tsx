@@ -116,6 +116,20 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-17FSKKJ5WK"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-17FSKKJ5WK');
+            `,
+          }}
+        />
         {/* ✅ ADD: Inject all JSON-LD schemas */}
         <script
           type="application/ld+json"
