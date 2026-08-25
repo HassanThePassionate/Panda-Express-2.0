@@ -34,7 +34,7 @@ const nextConfig = {
       { key: "X-DNS-Prefetch-Control", value: "on" },
       {
         key: "Permissions-Policy",
-        value: "camera=(), microphone=(), geolocation=()",
+        value: "camera=(), microphone=(), geolocation=(), unload=()",
       },
       {
         key: "Strict-Transport-Security",
@@ -47,21 +47,17 @@ const nextConfig = {
       {
         key: "Content-Security-Policy",
         value: [
-          "default-src 'self'",
-          // Scripts: Google AdSense, GTM, Analytics, Funding Choices, Ad Traffic Quality
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googlesyndication.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
-          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-          // Images: AdSense, Analytics, DoubleClick
-          "img-src 'self' data: blob: https://cdn.sanity.io https://api.producthunt.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google-analytics.com https://*.google.com https://*.googleadservices.com https://*.gstatic.com",
-          "font-src 'self' data: https://fonts.gstatic.com",
-          "media-src 'self'",
-          // Connect: Analytics beacons, AdSense config, Ad Traffic Quality
-          "connect-src 'self' https://cdn.sanity.io https://*.sanity.io https://*.api.sanity.io https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.doubleclick.net https://*.googlesyndication.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
-          // Frames: AdSense ad iframes, YouTube, Vimeo
-          "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://*.doubleclick.net https://*.googlesyndication.com https://*.google.com",
+          "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'",
+          "script-src 'self' https: 'unsafe-inline' 'unsafe-eval'",
+          "style-src 'self' https: 'unsafe-inline'",
+          "img-src 'self' https: data: blob:",
+          "font-src 'self' https: data:",
+          "media-src 'self' https: blob:",
+          "connect-src 'self' https: wss:",
+          "frame-src 'self' https:",
           "frame-ancestors 'self'",
           "base-uri 'self'",
-          "form-action 'self' https://formspree.io",
+          "form-action 'self' https:",
         ].join("; "),
       },
     ];
