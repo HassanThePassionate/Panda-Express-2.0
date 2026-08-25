@@ -48,13 +48,17 @@ const nextConfig = {
         key: "Content-Security-Policy",
         value: [
           "default-src 'self'",
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://adservice.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google",
+          // Scripts: Google AdSense, GTM, Analytics, Funding Choices, Ad Traffic Quality
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.googlesyndication.com https://*.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-          "img-src 'self' data: blob: https://cdn.sanity.io https://api.producthunt.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://www.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net",
+          // Images: AdSense, Analytics, DoubleClick
+          "img-src 'self' data: blob: https://cdn.sanity.io https://api.producthunt.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google-analytics.com https://*.google.com https://*.googleadservices.com https://*.gstatic.com",
           "font-src 'self' data: https://fonts.gstatic.com",
           "media-src 'self'",
-          "connect-src 'self' https://cdn.sanity.io https://*.sanity.io https://*.api.sanity.io https://formspree.io https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://pagead2.googlesyndication.com",
-          "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com",
+          // Connect: Analytics beacons, AdSense config, Ad Traffic Quality
+          "connect-src 'self' https://cdn.sanity.io https://*.sanity.io https://*.api.sanity.io https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.doubleclick.net https://*.googlesyndication.com https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
+          // Frames: AdSense ad iframes, YouTube, Vimeo
+          "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://*.doubleclick.net https://*.googlesyndication.com https://*.google.com",
           "frame-ancestors 'self'",
           "base-uri 'self'",
           "form-action 'self' https://formspree.io",
