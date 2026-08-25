@@ -116,6 +116,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <head>
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6381696598176699"
+          crossOrigin="anonymous"
+        />
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-17FSKKJ5WK"
