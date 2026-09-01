@@ -24,6 +24,8 @@ export const PAGE_LAST_UPDATED = {
 
 export const POPULAR_PAGES = [
   { href: "/", label: "Nutrition Calculator" },
+  { href: "/meal-builder", label: "Meal Builder" },
+  { href: "/dinner-calendar-planner", label: "Weekly Dinner Planner" },
   { href: "/panda-express-menu", label: "Full Menu Nutrition" },
   { href: "/guides/lowest-calorie-panda-express-items", label: "Lowest Calorie Items" },
   { href: "/guides/panda-express-high-protein-meals", label: "High Protein Meals" },

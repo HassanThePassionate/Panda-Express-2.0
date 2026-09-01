@@ -21,6 +21,12 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
+      url: `${BASE_URL}/dinner-calendar-planner`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${BASE_URL}/panda-express-menu`,
       lastModified: now,
       changeFrequency: "weekly",

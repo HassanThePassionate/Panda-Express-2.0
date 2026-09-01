@@ -11,6 +11,7 @@ import {
   ChevronDown,
   Search,
   UtensilsCrossed,
+  CalendarDays,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,6 +29,7 @@ import { scrollToFAQ } from "@/utils/scrollToFAQ";
 const navLinks = [
   { href: "/", label: "Home", icon: Calculator },
   { href: "/meal-builder", label: "Meal Builder", icon: UtensilsCrossed },
+  { href: "/dinner-calendar-planner", label: "Dinner Planner", icon: CalendarDays },
   { href: "/blog", label: "Blog", icon: BookOpen },
 ];
 
