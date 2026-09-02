@@ -1,3 +1,41 @@
+const additionalBeverageItems = [
+  ["diet-coke", "Diet Coke", [["kids", 12, 0, 0, 0], ["large", 42, 0, 0, 0], ["medium", 30, 0, 0, 0], ["small", 22, 0, 0, 0]]],
+  ["dr-pepper", "Dr Pepper", [["kids", 12, 140, 39, 38], ["large", 42, 500, 137, 137], ["medium", 30, 360, 98, 98], ["small", 22, 260, 72, 70]]],
+  ["fanta-fruit-punch", "Fanta Fruit Punch", [["kids", 12, 150, 42, 41], ["large", 42, 530, 145, 143], ["medium", 30, 380, 104, 102], ["small", 22, 280, 76, 75]]],
+  ["fanta-orange", "Fanta Orange", [["kids", 12, 150, 40, 40], ["large", 42, 520, 142, 139], ["medium", 30, 370, 101, 99], ["small", 22, 270, 74, 73]]],
+  ["fanta-orange-pr-only", "Fanta Orange (PR Only)", [["kids", 12, 160, 42, 42], ["large", 42, 570, 147, 147], ["medium", 30, 410, 105, 105], ["small", 22, 300, 77, 77]]],
+  ["fanta-strawberry", "Fanta Strawberry", [["kids", 12, 160, 43, 43], ["large", 42, 550, 150, 149], ["medium", 30, 390, 107, 106], ["small", 22, 290, 79, 78]]],
+  ["fanta-strawberry-tx-only", "Fanta Strawberry (TX Only)", [["kids", 12, 160, 44, 44], ["large", 42, 570, 155, 154], ["medium", 30, 410, 111, 110], ["small", 22, 300, 81, 81]]],
+  ["fuze-lemon-black-tea", "Fuze Lemon Black Tea", [["kids", 12, 80, 22, 22], ["large", 42, 300, 78, 77], ["medium", 30, 210, 55, 55], ["small", 22, 150, 41, 40]]],
+  ["fuze-raspberry-tea", "Fuze Raspberry Tea", [["kids", 12, 80, 22, 22], ["large", 42, 300, 78, 78], ["medium", 30, 210, 55, 55], ["small", 22, 150, 41, 41]]],
+  ["glaceau-vitaminwater-squeezed-zero", "Glaceau Vitaminwater Squeezed Zero", [["kids", 12, 0, 0, 0], ["large", 42, 10, 3, 0], ["medium", 30, 5, 1, 0], ["small", 22, 5, 1, 0]]],
+  ["gold-peak-premium-unsweetened-tea", "Gold Peak Premium Unsweetened Tea", [["kids", 12, 0, 0, 0], ["large", 42, 0, 0, 0], ["medium", 30, 0, 0, 0], ["small", 22, 0, 0, 0]]],
+  ["hi-c-flashin-fruit-punch", "Hi-C Flashin' Fruit Punch", [["kids", 12, 150, 42, 41], ["large", 42, 540, 148, 145], ["medium", 30, 390, 106, 103], ["small", 22, 280, 78, 76]]],
+  ["lemon-green-tea", "Lemon Green Tea", [["large", 40, 150, 0, 0], ["medium", 32, 100, 0, 0], ["small", 22, 100, 0, 0]]],
+  ["mango-guava-tea", "Mango Guava Tea", [["regular", 24, 195, 46, 42]]],
+  ["passionfruit-mango-black-tea", "Passionfruit Mango Black Tea", [["kids", 12, 50, 10, 0], ["large", 40, 150, 35, 0], ["medium", 32, 100, 25, 0], ["small", 22, 50, 10, 0]]],
+  ["peach-lychee-refresher", "Peach Lychee Refresher", [["regular", 24, 210, 53, 30]]],
+  ["pomegranate-pineapple-lemonade", "Pomegranate Pineapple Lemonade", [["regular", 24, 240, 62, 57]]],
+  ["powerade-fruit-punch", "Powerade Fruit Punch", [["kids", 12, 80, 21, 20], ["large", 42, 280, 75, 70], ["medium", 30, 200, 53, 50], ["small", 22, 150, 39, 35]]],
+  ["powerade-mountain-berry-blast", "Powerade Mountain Berry Blast", [["kids", 12, 80, 20, 20], ["large", 42, 290, 77, 70], ["medium", 30, 210, 55, 50], ["small", 22, 150, 40, 35]]],
+  ["seagrams-ginger-ale", "Seagram's Ginger Ale", [["kids", 12, 130, 35, 35], ["large", 42, 450, 121, 121], ["medium", 30, 320, 87, 87], ["small", 22, 240, 64, 64]]],
+  ["watermelon-mango-refresher", "Watermelon Mango Refresher", [["regular", 24, 210, 53, 20]]],
+].flatMap(([slug, name, sizes]) =>
+  (sizes as [string, number, number, number, number][]).map(([size, sizeOz, calories, carbs, sugars]) => ({
+    id: `${slug}-${size}`,
+    name: `${name} - ${size === "regular" ? "Regular" : size[0].toUpperCase() + size.slice(1)}`,
+    category: "beverages",
+    size_oz: sizeOz,
+    calories,
+    protein_g: 0,
+    carbs_g: carbs,
+    fat_g: 0,
+    sugars_g: sugars,
+    allergens: [],
+    image: `/assets/img/${slug}-${size}.jpg`,
+  }))
+);
+
 export const items = [
   {
     id: "chow-mein",
@@ -362,6 +400,32 @@ export const items = [
     sugars_g: 15,
     allergens: ["sesame"],
     image: "/assets/img/orange-chicken-cub-meal.jpg",
+  },
+  {
+    id: "hot-orange-chicken",
+    name: "Hot Orange Chicken",
+    category: "chicken",
+    size_oz: 5.92,
+    calories: 550,
+    protein_g: 17,
+    carbs_g: 59,
+    fat_g: 25,
+    sugars_g: 22,
+    allergens: ["sesame"],
+    image: "/assets/img/hot-orange-chicken.jpg",
+  },
+  {
+    id: "hot-orange-chicken-cub-meal",
+    name: "Hot Orange Chicken - Cub Meal",
+    category: "chicken",
+    size_oz: 4.44,
+    calories: 415,
+    protein_g: 13,
+    carbs_g: 44,
+    fat_g: 20,
+    sugars_g: 16,
+    allergens: ["sesame"],
+    image: "/assets/img/hot-orange-chicken-cub-meal.jpg",
   },
   {
     id: "potato-chicken",
@@ -1468,5 +1532,6 @@ export const items = [
     allergens: [],
     image: "/assets/img/sweet-tea-small.jpg",
   },
+  ...additionalBeverageItems,
 ];
 
