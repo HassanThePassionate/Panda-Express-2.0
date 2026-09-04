@@ -99,6 +99,12 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.1,
     },
     {
+      url: `${BASE_URL}/panda-express-cub-meal-calculator`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/guides/healthy-ordering-guide`,
       lastModified: now,
       changeFrequency: "monthly",

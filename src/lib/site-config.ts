@@ -43,7 +43,7 @@ export const TRUST_LINKS = [
 ] as const;
 
 export const RELATED_GUIDES = [
-  { href: "/guides/panda-express-cub-meal-calculator", label: "Cub Meal Calculator" },
+  { href: "/panda-express-cub-meal-calculator", label: "Cub Meal Calculator" },
   { href: "/guides/healthy-ordering-guide", label: "Healthy Ordering Guide" },
   { href: "/guides/low-calories-options", label: "Low Calorie Options" },
   { href: "/guides/high-proteins-meals", label: "High Protein Meals" },

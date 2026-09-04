@@ -40,7 +40,7 @@ export function HomeCalculatorSection({ children }: Props) {
             Build a full tray — sides + entrées combined
           </Link>
           <Link
-            href="/guides/panda-express-cub-meal-calculator"
+            href="/panda-express-cub-meal-calculator"
             className="ml-2 text-sm text-primary hover:underline calculator-font"
           >
             Open the Cub Meal calculator
