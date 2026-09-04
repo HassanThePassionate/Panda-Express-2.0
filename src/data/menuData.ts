@@ -44,6 +44,7 @@ export interface MenuItem {
   protein: number;
   carbohydrates: number;
   totalFat: number;
+  sodium: number;
   sugars: number;
   allergens: Allergen[];
   image?: string;
@@ -87,6 +88,7 @@ export const menuItems: MenuItem[] = items.map((item) => {
     protein: item.protein_g,
     carbohydrates: item.carbs_g,
     totalFat: item.fat_g,
+    sodium: 0,
     sugars: item.sugars_g,
     allergens,
     image: item.image,

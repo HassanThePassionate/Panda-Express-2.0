@@ -39,6 +39,12 @@ export function HomeCalculatorSection({ children }: Props) {
             <UtensilsCrossed className="h-4 w-4" />
             Build a full tray — sides + entrées combined
           </Link>
+          <Link
+            href="/guides/panda-express-cub-meal-calculator"
+            className="ml-2 text-sm text-primary hover:underline calculator-font"
+          >
+            Open the Cub Meal calculator
+          </Link>
         </div>
         {children}
       </div>

@@ -6,6 +6,14 @@ export const useMenuData = () => {
 
   const getItemsByCategory = (category: Category) => {
     if (category === "All") return data;
+    if (category === "Cub Meals") {
+      return data.filter(
+        (item) =>
+          item.category === "Cub Meals" ||
+          item.id.includes("-cub-meal") ||
+          item.name.includes("Cub Meal"),
+      );
+    }
     return data.filter((item) => item.category === category);
   };
 

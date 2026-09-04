@@ -29,6 +29,7 @@ import { scrollToFAQ } from "@/utils/scrollToFAQ";
 const navLinks = [
   { href: "/", label: "Home", icon: Calculator },
   { href: "/meal-builder", label: "Meal Builder", icon: UtensilsCrossed },
+  { href: "/guides/panda-express-cub-meal-calculator", label: "Cub Meal Calculator", icon: UtensilsCrossed },
   { href: "/dinner-calendar-planner", label: "Dinner Planner", icon: CalendarDays },
   { href: "/blog", label: "Blog", icon: BookOpen },
 ];
@@ -116,6 +117,7 @@ export const Navbar = () => {
                 (link.href === "/#faq" && pathname === "/") ||
                 (link.href === "/blog" && pathname.startsWith("/blog")) ||
                 (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
+                (link.href === "/guides/panda-express-cub-meal-calculator" && pathname.startsWith("/guides/panda-express-cub-meal-calculator")) ||
                 (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
               const isFAQ = link.href === "/#faq";
               return (
@@ -252,6 +254,7 @@ export const Navbar = () => {
                   (link.href === "/#faq" && pathname === "/") ||
                   (link.href === "/blog" && pathname.startsWith("/blog")) ||
                   (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
+                    (link.href === "/guides/panda-express-cub-meal-calculator" && pathname.startsWith("/guides/panda-express-cub-meal-calculator")) ||
                   (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
                 const Icon = link.icon;
                 const isFAQ = link.href === "/#faq";

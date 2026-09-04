@@ -31,6 +31,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
             <th className="text-right py-4 px-2 text-sm font-semibold text-muted-foreground calculator-font">Protein</th>
             <th className="text-right py-4 px-2 text-sm font-semibold text-muted-foreground calculator-font">Carbs</th>
             <th className="text-right py-4 px-2 text-sm font-semibold text-muted-foreground calculator-font">Fat</th>
+            <th className="text-right py-4 px-2 text-sm font-semibold text-muted-foreground calculator-font">Sodium</th>
             <th className="text-right py-4 px-2 text-sm font-semibold text-muted-foreground calculator-font">Sugars</th>
             <th className="text-center py-4 px-4 text-sm font-semibold text-muted-foreground calculator-font">Add</th>
           </tr>
@@ -58,7 +59,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                   >
                     {item.name}
                   </Link>
-                  {item.allergens.length > 0 && (
+                  {item.allergens.length > 0 ? (
                     <div className="flex gap-1 mt-1">
                       {item.allergens.slice(0, 3).map((allergen) => (
                         <span
@@ -74,6 +75,10 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                         </span>
                       )}
                     </div>
+                  ) : (
+                    <span className="inline-flex mt-1 text-[10px] px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">
+                      No major allergens
+                    </span>
                   )}
                 </td>
                 <td className="text-right py-4 px-2 text-sm text-muted-foreground">{item.servingOz}</td>
@@ -81,6 +86,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                 <td className="text-right py-4 px-2 text-sm calculator-font">{item.protein}g</td>
                 <td className="text-right py-4 px-2 text-sm calculator-font">{item.carbohydrates}g</td>
                 <td className="text-right py-4 px-2 text-sm calculator-font">{item.totalFat}g</td>
+                <td className="text-right py-4 px-2 text-sm calculator-font">{item.sodium}mg</td>
                 <td className="text-right py-4 px-2 text-sm calculator-font">{item.sugars}g</td>
                 <td className="py-4 px-4">
                   <div className="flex items-center justify-center gap-2">
@@ -145,7 +151,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                     {item.name}
                   </Link>
                   <p className="text-xs text-muted-foreground mt-0.5">{item.servingOz} oz</p>
-                  {item.allergens.length > 0 && (
+                  {item.allergens.length > 0 ? (
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {item.allergens.map((allergen) => (
                         <span
@@ -156,6 +162,10 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                         </span>
                       ))}
                     </div>
+                  ) : (
+                    <span className="inline-flex mt-1.5 text-[8px] px-1 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">
+                      No major allergens
+                    </span>
                   )}
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -190,7 +200,7 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                 </div>
               </div>
 
-              <div className="grid grid-cols-5 gap-1 mt-3 pt-3 border-t border-border/40">
+              <div className="grid grid-cols-3 gap-1 mt-3 pt-3 border-t border-border/40">
                 <div className="text-center">
                   <p className="text-sm font-bold text-foreground calculator-font leading-tight">{item.calories}</p>
                   <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Cal</p>
@@ -206,6 +216,10 @@ export const MenuTable = ({ items, selectedItems, onAdd, onRemove }: MenuTablePr
                 <div className="text-center">
                   <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.totalFat}g</p>
                   <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Fat</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.sodium}mg</p>
+                  <p className="text-[8px] text-muted-foreground uppercase tracking-wide calculator-font mt-0.5">Sodium</p>
                 </div>
                 <div className="text-center">
                   <p className="text-xs font-semibold text-foreground calculator-font leading-tight">{item.sugars}g</p>

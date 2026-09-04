@@ -22,9 +22,13 @@ import {
 /**
  * Client-only: filters, menu table, meal summary, mobile sheet.
  */
-export default function HomePageClient() {
+type HomePageClientProps = {
+  initialCategory?: Category;
+};
+
+export default function HomePageClient({ initialCategory = "All" }: HomePageClientProps) {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<Category>("All");
+  const [category, setCategory] = useState<Category>(initialCategory);
   const [excludedAllergens, setExcludedAllergens] = useState<Allergen[]>([]);
   const [selectedItems, setSelectedItems] = useState<Map<string, number>>(
     new Map(),

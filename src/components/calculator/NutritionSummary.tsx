@@ -9,6 +9,7 @@ import {
   Trash2,
   TrendingUp,
   Sparkles,
+  Activity,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -38,9 +39,10 @@ export const NutritionSummary = ({
       protein: acc.protein + item.protein * quantity,
       carbohydrates: acc.carbohydrates + item.carbohydrates * quantity,
       totalFat: acc.totalFat + item.totalFat * quantity,
+      sodium: acc.sodium + item.sodium * quantity,
       sugars: acc.sugars + item.sugars * quantity,
     }),
-    { calories: 0, protein: 0, carbohydrates: 0, totalFat: 0, sugars: 0 }
+    { calories: 0, protein: 0, carbohydrates: 0, totalFat: 0, sodium: 0, sugars: 0 }
   );
 
   const totalItems = selectedList.reduce(
@@ -159,6 +161,27 @@ export const NutritionSummary = ({
           </motion.p>
           <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
             Calories
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          whileHover={{ scale: 1.05 }}
+          className="bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 rounded-xl p-3 md:p-4 text-center border border-cyan-500/20 shadow-sm hover:shadow-md transition-shadow cursor-default"
+        >
+          <Activity className="h-4 w-4 md:h-5 md:w-5 mx-auto text-cyan-600 mb-1.5 md:mb-2" />
+          <motion.p
+            key={totals.sodium}
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            className="text-xl md:text-2xl font-bold text-cyan-600 calculator-font"
+          >
+            {totals.sodium}mg
+          </motion.p>
+          <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wide mt-0.5 md:mt-1 calculator-font">
+            Sodium
           </p>
         </motion.div>
 

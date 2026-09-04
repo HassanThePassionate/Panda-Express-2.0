@@ -8,7 +8,7 @@ import HomePageClient from "@/components/home/HomePageClient";
 import { HomeBelowCalculator } from "@/components/home/HomeBelowCalculator";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { getFAQSchema } from "@/lib/seo/schemas";
+import { getFAQSchema, getWebApplicationSchema } from "@/lib/seo/schemas";
 
 // ❌ REMOVE: export const dynamic = "force-dynamic";
 // ✅ Homepage should be statically generated — no dynamic export needed
@@ -16,9 +16,9 @@ import { getFAQSchema } from "@/lib/seo/schemas";
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title:
-      "Panda Express Nutrition Calculator 2026 — Calories, Protein & Allergens",
+      "Panda Express Nutrition Calculator 2026 — Cub Meals, Calories & Allergens",
     description:
-      "Track calories, protein, carbs, fat & allergens for every Panda Express dish. Free nutrition calculator — no sign-up, works on mobile, updated 2026.",
+      "Track calories, protein, carbs, fat & allergens for every Panda Express dish, including Cub Meals. Free nutrition calculator — no sign-up, works on mobile, updated 2026.",
     keywords:
       "Panda Express nutrition calculator, Panda Express calories, Orange Chicken calories, Panda Express macros, Panda Express allergens, Panda Express menu nutrition facts",
     canonicalPath: "/",
@@ -31,12 +31,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function HomePage() {
   const faqLd = getFAQSchema();
+  const applicationLd = getWebApplicationSchema({
+    siteName: "Panda Express Nutrition Calculator",
+    siteUrl: BASE_URL,
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(applicationLd) }}
       />
 
       <div className="min-h-screen flex flex-col bg-background">
