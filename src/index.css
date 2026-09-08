@@ -122,7 +122,7 @@
     font-family: var(--font-inter), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
     /* Firefox — red thumb, no visible track fill */
     scrollbar-width: auto;
     scrollbar-color: hsl(var(--primary)) transparent;
@@ -169,7 +169,7 @@
   body {
     @apply bg-background text-foreground;
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .article-content {

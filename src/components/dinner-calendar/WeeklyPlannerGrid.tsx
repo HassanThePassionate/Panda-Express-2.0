@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   DndContext,
   closestCenter,
@@ -61,11 +62,29 @@ const createEmptyDays = (isSunStart: boolean): DayPlan[] => {
 };
 
 export const WeeklyPlannerGrid: React.FC = () => {
+  const searchParams = useSearchParams();
   const [isSunStart, setIsSunStart] = useState<boolean>(false);
   const [servings, setServings] = useState<number>(2);
   const [activePreset, setActivePreset] = useState<string>("All");
   const [days, setDays] = useState<DayPlan[]>(() => createEmptyDays(false));
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
+  const [proteinTarget, setProteinTarget] = useState<number | null>(null);
+
+  // Sync protein target from Protein Intake Calculator if present
+  useEffect(() => {
+    if (!searchParams) return;
+    const targetParam = searchParams.get("target");
+    const presetParam = searchParams.get("preset");
+    if (targetParam) {
+      const parsed = parseInt(targetParam);
+      if (!isNaN(parsed) && parsed > 0) {
+        setProteinTarget(parsed);
+        if (presetParam) {
+          setActivePreset(presetParam);
+        }
+      }
+    }
+  }, [searchParams]);
 
   // Touch and pointer sensors for dnd-kit
   const sensors = useSensors(
@@ -228,6 +247,51 @@ export const WeeklyPlannerGrid: React.FC = () => {
 
   return (
     <div id="weekly-planner-container" className="space-y-6">
+      {/* Phase 2: Protein Target Synced Banner */}
+      {proteinTarget && (
+        <div className="rounded-xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/15 via-primary/10 to-emerald-500/10 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+              🎯
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-sm text-foreground calculator-font">
+                  Synced Protein Target: {proteinTarget}g / day
+                </span>
+                <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-600 border-emerald-500/30 font-bold">
+                  From Calculator
+                </Badge>
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Weekly Dinners Target: <strong>{proteinTarget * 7}g</strong> | Currently Planned: <strong>{totalProtein}g</strong> ({Math.min(100, Math.round((totalProtein / (proteinTarget * 7)) * 100))}% of week)
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                loadTemplate("high-protein");
+                toast.success("Loaded High Protein starter template!");
+              }}
+              className="text-xs h-8 rounded-lg bg-background/80"
+            >
+              <Sparkles className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+              Auto-Fill High Protein Week
+            </Button>
+            <button
+              type="button"
+              onClick={() => setProteinTarget(null)}
+              className="text-xs text-muted-foreground hover:text-foreground px-2 py-1"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Top Planner Controls Toolbar */}
       <div className="rounded-xl border border-border bg-card p-4 shadow-sm space-y-4 no-print">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

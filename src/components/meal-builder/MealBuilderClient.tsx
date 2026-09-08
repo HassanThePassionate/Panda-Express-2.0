@@ -199,7 +199,7 @@ export default function MealBuilderClient() {
 
         <div className="hidden lg:block">
           <div className="sticky top-24">
-            <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-5 max-h-[calc(100vh-7rem)] overflow-y-auto">
+            <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-5 max-h-[calc(100vh-7rem)] overflow-y-auto custom-scrollbar">
               <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2 calculator-font">
                 <ShoppingBag className="h-5 w-5 text-primary" />
                 Your Complete Meal Nutrition

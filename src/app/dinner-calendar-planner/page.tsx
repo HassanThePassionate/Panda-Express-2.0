@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WeeklyPlannerGrid } from "@/components/dinner-calendar/WeeklyPlannerGrid";
@@ -116,7 +117,9 @@ export default function DinnerCalendarPage() {
               </div>
 
               {/* Client Interactive Tool Grid */}
-              <WeeklyPlannerGrid />
+              <Suspense fallback={<div className="h-96 rounded-2xl bg-muted/40 animate-pulse" />}>
+                <WeeklyPlannerGrid />
+              </Suspense>
             </div>
           </section>
 

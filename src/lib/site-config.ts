@@ -20,11 +20,13 @@ export const PAGE_LAST_UPDATED = {
   terms: "2026-04-29",
   guides: "2026-04-29",
   calculator: "2026-04-29",
+  proteinCalculator: "2026-09-08",
 } as const;
 
 export const POPULAR_PAGES = [
   { href: "/", label: "Nutrition Calculator" },
   { href: "/meal-builder", label: "Meal Builder" },
+  { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },
   { href: "/dinner-calendar-planner", label: "Weekly Dinner Planner" },
   { href: "/panda-express-menu", label: "Full Menu Nutrition" },
   { href: "/guides/lowest-calorie-panda-express-items", label: "Lowest Calorie Items" },
@@ -43,6 +45,7 @@ export const TRUST_LINKS = [
 ] as const;
 
 export const RELATED_GUIDES = [
+  { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },
   { href: "/panda-express-cub-meal-calculator", label: "Cub Meal Calculator" },
   { href: "/guides/healthy-ordering-guide", label: "Healthy Ordering Guide" },
   { href: "/guides/low-calories-options", label: "Low Calorie Options" },

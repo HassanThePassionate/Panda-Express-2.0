@@ -12,6 +12,8 @@ import {
   Search,
   UtensilsCrossed,
   CalendarDays,
+  Dumbbell,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,17 +28,46 @@ import {
 
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
+const calculatorLinks = [
+  {
+    href: "/protein-intake-calculator",
+    label: "Protein Intake Calculator",
+    description: "ISSN-backed protein ranges, per-meal targets & food equivalents",
+    icon: Dumbbell,
+    badge: "New",
+  },
+  {
+    href: "/meal-builder",
+    label: "Meal Builder & Macro Tracker",
+    description: "Build custom Panda Express bowls & plates with live nutrition",
+    icon: UtensilsCrossed,
+  },
+  {
+    href: "/dinner-calendar-planner",
+    label: "Weekly Dinner Planner",
+    description: "7-day interactive dinner calendar & grocery checklist",
+    icon: CalendarDays,
+  },
+  {
+    href: "/panda-express-cub-meal-calculator",
+    label: "Cub Meal Calculator",
+    description: "Kids meal portions, calories, sides & allergen comparison",
+    icon: Sparkles,
+  },
+];
+
 const navLinks = [
   { href: "/", label: "Home", icon: Calculator },
-  { href: "/meal-builder", label: "Meal Builder", icon: UtensilsCrossed },
-  { href: "/panda-express-cub-meal-calculator", label: "Cub Meal Calculator", icon: UtensilsCrossed },
-  { href: "/dinner-calendar-planner", label: "Dinner Planner", icon: CalendarDays },
   { href: "/blog", label: "Blog", icon: BookOpen },
 ];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+
+  const isCalculatorActive = calculatorLinks.some(
+    (c) => pathname === c.href || pathname.startsWith(c.href)
+  );
 
   return (
     <header className="sticky top-0 z-50 bg-primary/95 backdrop-blur-md border-b border-primary-foreground/10">
@@ -111,32 +142,80 @@ export const Navbar = () => {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1.5">
-            {navLinks.map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href === "/#faq" && pathname === "/") ||
-                (link.href === "/blog" && pathname.startsWith("/blog")) ||
-                (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
-                (link.href === "/panda-express-cub-meal-calculator" && pathname.startsWith("/panda-express-cub-meal-calculator")) ||
-                (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
-              const isFAQ = link.href === "/#faq";
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={isFAQ ? scrollToFAQ : undefined}
+            <Link
+              href="/"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                pathname === "/"
+                  ? "bg-primary-foreground/20 text-primary-foreground"
+                  : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+              )}
+            >
+              Home
+            </Link>
+
+            {/* Calculators & Tools Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Open calculators and tools menu"
+                  aria-haspopup="menu"
                   className={cn(
-                    "px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                    isActive
-                      ? "bg-primary-foreground/20 text-primary-foreground"
+                    "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                    isCalculatorActive
+                      ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
                       : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
-                  {link.label}
-                </Link>
-              );
-            })}
-            
+                  <Calculator className="h-4 w-4" aria-hidden />
+                  Calculators & Tools
+                  <ChevronDown className="h-4 w-4" aria-hidden />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-80 p-2">
+                <div className="px-2 py-1.5 text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                  Interactive Calculators & Planners
+                </div>
+                {calculatorLinks.map((item) => {
+                  const Icon = item.icon;
+                  const isCurrent =
+                    pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href));
+                  return (
+                    <DropdownMenuItem key={item.href} asChild>
+                      <Link
+                        href={item.href}
+                        className={cn(
+                          "flex items-start gap-3 p-2.5 rounded-lg cursor-pointer transition-colors",
+                          isCurrent ? "bg-muted font-semibold" : ""
+                        )}
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-sm font-semibold text-foreground">
+                              {item.label}
+                            </span>
+                            {item.badge && (
+                              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    </DropdownMenuItem>
+                  );
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             {/* Nutrition Guides Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -209,6 +288,19 @@ export const Navbar = () => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+
+            {/* Blog Link */}
+            <Link
+              href="/blog"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                pathname.startsWith("/blog")
+                  ? "bg-primary-foreground/20 text-primary-foreground"
+                  : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+              )}
+            >
+              Blog
+            </Link>
             <Link
               href="/search"
               className={cn(
@@ -248,39 +340,59 @@ export const Navbar = () => {
             className="md:hidden bg-primary border-t border-primary-foreground/10"
           >
             <nav className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex flex-col gap-1">
-              {navLinks.map((link) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.href === "/#faq" && pathname === "/") ||
-                  (link.href === "/blog" && pathname.startsWith("/blog")) ||
-                  (link.href === "/meal-builder" && pathname.startsWith("/meal-builder")) ||
-                    (link.href === "/panda-express-cub-meal-calculator" && pathname.startsWith("/panda-express-cub-meal-calculator")) ||
-                  (link.href === "/about" && (pathname === "/about" || pathname.startsWith("/data-sources") || pathname.startsWith("/disclaimer")));
-                const Icon = link.icon;
-                const isFAQ = link.href === "/#faq";
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => {
-                      setIsOpen(false);
-                      if (isFAQ) {
-                        scrollToFAQ(e);
-                      }
-                    }}
-                    className={cn(
-                      "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-                      isActive
-                        ? "bg-primary-foreground/20 text-primary-foreground"
-                        : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {link.label}
-                  </Link>
-                );
-              })}
-              
+              <Link
+                href="/"
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
+                  pathname === "/"
+                    ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
+                    : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                )}
+              >
+                <Calculator className="h-4 w-4" />
+                Home
+              </Link>
+
+              {/* Mobile Calculators & Tools Section */}
+              <div className="px-4 py-2 bg-primary-foreground/5 rounded-xl my-1 border border-primary-foreground/10">
+                <div className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/80 mb-2 flex items-center gap-1.5">
+                  <Calculator className="h-3.5 w-3.5" />
+                  Calculators & Tools
+                </div>
+                <div className="space-y-1">
+                  {calculatorLinks.map((item) => {
+                    const Icon = item.icon;
+                    const isCurrent =
+                      pathname === item.href ||
+                      (item.href !== "/" && pathname.startsWith(item.href));
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          "flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all",
+                          isCurrent
+                            ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
+                            : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                        )}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Icon className="h-4 w-4" />
+                          <span>{item.label}</span>
+                        </div>
+                        {item.badge && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Mobile Nutrition Guides */}
               <div className="px-4 py-2">
                 <div className="text-xs font-semibold text-primary-foreground/90 mb-1">

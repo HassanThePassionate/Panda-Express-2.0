@@ -65,7 +65,7 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
       ? input.ogImage
       : defaultOgImage;
   return {
-    title,
+    title: { absolute: title },
     description: input.description,
     alternates: { canonical },
     robots: robotsValue(input),
