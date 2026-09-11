@@ -21,10 +21,12 @@ export const PAGE_LAST_UPDATED = {
   guides: "2026-04-29",
   calculator: "2026-04-29",
   proteinCalculator: "2026-09-08",
+  macroCalculator: "2026-09-11",
 } as const;
 
 export const POPULAR_PAGES = [
   { href: "/", label: "Nutrition Calculator" },
+  { href: "/macro-calculator", label: "Macro Calculator" },
   { href: "/meal-builder", label: "Meal Builder" },
   { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },
   { href: "/dinner-calendar-planner", label: "Weekly Dinner Planner" },

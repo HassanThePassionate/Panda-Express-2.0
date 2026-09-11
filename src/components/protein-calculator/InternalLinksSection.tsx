@@ -86,7 +86,7 @@ export const InternalLinksSection: React.FC = () => {
             </p>
           </div>
           <Link
-            href="/meal-builder"
+            href="/macro-calculator"
             className="pt-3 border-t border-border/40 flex items-center text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
           >
             Explore Macro Calculator <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />

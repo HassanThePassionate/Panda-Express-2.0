@@ -30,11 +30,17 @@ import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
 const calculatorLinks = [
   {
+    href: "/macro-calculator",
+    label: "Macro Calculator",
+    description: "TDEE, Mifflin-St Jeor formulas, and protein, carbs & fat split",
+    icon: Sparkles,
+    badge: "New",
+  },
+  {
     href: "/protein-intake-calculator",
     label: "Protein Intake Calculator",
     description: "ISSN-backed protein ranges, per-meal targets & food equivalents",
     icon: Dumbbell,
-    badge: "New",
   },
   {
     href: "/meal-builder",

@@ -86,7 +86,23 @@ export const ProteinCalculatorClient: React.FC = () => {
 
   useEffect(() => {
     syncUrlParams(inputs);
-  }, [inputs, syncUrlParams]);
+    try {
+      localStorage.setItem(
+        "panda_saved_protein_result",
+        JSON.stringify({
+          dailyAvgGrams: result.dailyAvgGrams,
+          dailyMinGrams: result.dailyMinGrams,
+          dailyMaxGrams: result.dailyMaxGrams,
+          goal: inputs.goal,
+          weight: inputs.weight,
+          unit: inputs.unit,
+          timestamp: Date.now(),
+        })
+      );
+    } catch (e) {
+      console.error("Error saving protein target to localStorage", e);
+    }
+  }, [inputs, result, syncUrlParams]);
 
   return (
     <div className="w-full">

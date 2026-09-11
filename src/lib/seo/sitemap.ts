@@ -27,6 +27,12 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.95,
     },
     {
+      url: `${BASE_URL}/macro-calculator`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${BASE_URL}/protein-intake-calculator`,
       lastModified: now,
       changeFrequency: "weekly",
