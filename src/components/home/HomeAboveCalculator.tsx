@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 /** Server-rendered intro + features + CTA above the interactive calculator. */
 export function HomeAboveCalculator() {
   return (
@@ -35,9 +37,14 @@ export function HomeAboveCalculator() {
               <p>
                 By selecting your favorite entrees, sides, and extras, the
                 calculator provides a clear nutrition breakdown, allowing you to
-                make informed food choices. It&apos;s especially helpful if you
-                are counting calories, following a diet plan, or just want to
-                know what you are eating.
+                make informed food choices. If you are tracking macros, looking beyond restaurant meals, or building full daily diets, you can also use our{" "}
+                <Link
+                  href="/protein-calculator"
+                  className="text-primary hover:underline font-semibold"
+                >
+                  protein calculator
+                </Link>{" "}
+                to find exact protein and macros from any food or complete meal.
               </p>
               <p>
                 This tool is designed to be fast, easy to use, and accurate,

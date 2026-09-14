@@ -24,6 +24,11 @@ const nextConfig = {
       { source: "/locations", destination: "/", permanent: true },
       { source: "/locations/:path*", destination: "/", permanent: true },
       { source: "/editorial-policy", destination: "/data-sources", permanent: true },
+      { source: "/calorie-calculator", destination: "/", permanent: false },
+      { source: "/nutrition-calculator", destination: "/", permanent: false },
+      { source: "/calorie-deficit-calculator", destination: "/macro-calculator", permanent: false },
+      { source: "/foods/chicken-breast", destination: "/blog/chicken-breast-calories-and-protein-guide-nutrition-facts-benefits-and-serving-sizes", permanent: false },
+      { source: "/foods/egg", destination: "/protein-calculator?food=whole-egg-large", permanent: false },
     ];
   },
   async headers() {

@@ -121,7 +121,11 @@ export default function HighProteinPandaExpressPage() {
               The highest protein Panda Express entree is{" "}
               <strong>Grilled Teriyaki Chicken with 36g protein</strong> at 275 calories the best protein to calorie
               ratio on the menu. Other high protein options include Orange Chicken (25g), Honey Walnut Shrimp (23g), and
-              Beijing Beef (26g). Updated April 2026.
+              Beijing Beef (26g). If you are building custom diet plans or calculating whole food staples, use our{" "}
+              <Link href="/protein-calculator" className="text-primary font-bold hover:underline">
+                food protein calculator
+              </Link>{" "}
+              to track macros across all your meals. Updated April 2026.
             </p>
           </div>
         </div>

@@ -378,6 +378,31 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
 
           <MenuItemArticle article={article} itemName={item.name} />
 
+          {/* Protein Calculator Cross-Link Banner */}
+          <div className="mt-8 p-6 rounded-2xl border border-primary/20 bg-primary/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <p className="font-semibold text-foreground calculator-font text-base">
+                Track Protein Beyond Restaurant Meals
+              </p>
+              <p className="text-sm text-muted-foreground calculator-font mt-1">
+                Looking beyond restaurant meals? Use our{" "}
+                <Link
+                  href="/protein-calculator"
+                  className="text-primary font-semibold hover:underline"
+                >
+                  protein calculator
+                </Link>{" "}
+                to compare your total daily protein intake.
+              </p>
+            </div>
+            <Link
+              href="/protein-calculator"
+              className="shrink-0 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              Open Protein Calculator
+            </Link>
+          </div>
+
           {relatedItems.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}

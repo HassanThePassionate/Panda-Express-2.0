@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -151,7 +152,14 @@ export default function ProteinIntakeCalculatorPage() {
                 Most protein calculators use body weight measured in kilograms and apply a recommended protein range in grams per kilogram (g/kg). This approach helps create a more accurate estimate than relying on a fixed daily number.
               </p>
               <p>
-                Using a calculator can make it easier to understand your recommended daily protein intake, plan balanced meals, and track whether you are getting enough protein to support your health and fitness goals.
+                Using a calculator can make it easier to understand your recommended daily protein intake, plan balanced meals, and track whether you are getting enough protein to support your health and fitness goals. Once you know your target, use our{" "}
+                <Link
+                  href="/protein-calculator"
+                  className="text-primary font-semibold hover:underline"
+                >
+                  meal protein calculator
+                </Link>{" "}
+                to check real-world foods and calculate protein from food for every meal.
               </p>
             </div>
           </div>

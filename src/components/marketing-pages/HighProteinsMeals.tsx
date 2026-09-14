@@ -177,7 +177,11 @@ const HighProteinsMeals = () => {
                 <Link href="/#calculator" className="text-primary font-semibold hover:underline">
                   Panda Express nutrition dataset
                 </Link>{" "}
-                we use on this site: standard entrée SKUs only (no Cub Meal portions). Sorting is descending by protein per listed serving.
+                we use on this site: standard entrée SKUs only (no Cub Meal portions). Sorting is descending by protein per listed serving. Use our{" "}
+                <Link href="/protein-calculator" className="text-primary font-semibold hover:underline">
+                  protein calculator
+                </Link>{" "}
+                to check how much protein your favorite foods provide and calculate complete meal macros.
               </p>
               <div className="max-h-[min(70vh,560px)] overflow-auto rounded-xl border border-border/60">
                 <Table>
