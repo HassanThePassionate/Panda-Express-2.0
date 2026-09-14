@@ -26,6 +26,7 @@ export const PAGE_LAST_UPDATED = {
 
 export const POPULAR_PAGES = [
   { href: "/", label: "Nutrition Calculator" },
+  { href: "/protein-calculator", label: "Protein Calculator" },
   { href: "/macro-calculator", label: "Macro Calculator" },
   { href: "/meal-builder", label: "Meal Builder" },
   { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },

@@ -30,11 +30,17 @@ import { scrollToFAQ } from "@/utils/scrollToFAQ";
 
 const calculatorLinks = [
   {
+    href: "/protein-calculator",
+    label: "Protein Calculator",
+    description: "Search any food, calculate portions & track running meal protein",
+    icon: Dumbbell,
+    badge: "New",
+  },
+  {
     href: "/macro-calculator",
     label: "Macro Calculator",
     description: "TDEE, Mifflin-St Jeor formulas, and protein, carbs & fat split",
     icon: Sparkles,
-    badge: "New",
   },
   {
     href: "/protein-intake-calculator",

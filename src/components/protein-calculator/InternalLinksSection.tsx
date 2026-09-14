@@ -30,6 +30,27 @@ export const InternalLinksSection: React.FC = () => {
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* Food Protein Calculator */}
+        <div className="rounded-xl border border-border/70 bg-primary/5 hover:bg-primary/10 p-6 transition-all flex flex-col justify-between group">
+          <div>
+            <div className="w-10 h-10 rounded-lg bg-primary/20 text-primary flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <h3 className="font-bold text-foreground calculator-font text-base mb-2 group-hover:text-primary transition-colors">
+              Food Protein Calculator & Tracker
+            </h3>
+            <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+              Search any food (chicken breast, eggs, rice, or Panda Express entrees) to instantly calculate protein, calories, and macros by grams, oz, or custom servings.
+            </p>
+          </div>
+          <Link
+            href="/protein-calculator"
+            className="pt-3 border-t border-border/40 flex items-center text-xs font-semibold text-primary hover:underline"
+          >
+            Find Protein in Any Food <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
         {/* Panda Express Nutrition Calculator */}
         <div className="rounded-xl border border-border/70 bg-muted/20 hover:bg-muted/40 p-6 transition-all flex flex-col justify-between group">
           <div>
