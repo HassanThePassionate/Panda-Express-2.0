@@ -29,6 +29,8 @@ const nextConfig = {
       { source: "/calorie-deficit-calculator", destination: "/macro-calculator", permanent: false },
       { source: "/foods/chicken-breast", destination: "/blog/chicken-breast-calories-and-protein-guide-nutrition-facts-benefits-and-serving-sizes", permanent: false },
       { source: "/foods/egg", destination: "/protein-calculator?food=whole-egg-large", permanent: false },
+      { source: "/panda-express-hours-today", destination: "/panda-express-hours", permanent: true },
+      { source: "/guides/panda-express-hours", destination: "/panda-express-hours", permanent: true },
     ];
   },
   async headers() {

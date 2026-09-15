@@ -36,6 +36,7 @@ export const POPULAR_PAGES = [
   { href: "/guides/panda-express-high-protein-meals", label: "High Protein Meals" },
   { href: "/guides/panda-express-keto-options", label: "Keto Options Guide" },
   { href: "/panda-express-allergen-menu", label: "Allergen Menu" },
+  { href: "/panda-express-hours", label: "Panda Express Hours" },
 ] as const;
 
 export const TRUST_LINKS = [
@@ -48,6 +49,7 @@ export const TRUST_LINKS = [
 ] as const;
 
 export const RELATED_GUIDES = [
+  { href: "/panda-express-hours", label: "Panda Express Hours (2026)" },
   { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },
   { href: "/panda-express-cub-meal-calculator", label: "Cub Meal Calculator" },
   { href: "/guides/healthy-ordering-guide", label: "Healthy Ordering Guide" },

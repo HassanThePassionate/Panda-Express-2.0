@@ -14,6 +14,8 @@ import {
   CalendarDays,
   Dumbbell,
   Sparkles,
+  Clock,
+  Utensils,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -164,6 +166,32 @@ export const Navbar = () => {
               )}
             >
               Home
+            </Link>
+
+            <Link
+              href="/panda-express-menu"
+              className={cn(
+                "px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                pathname.startsWith("/panda-express-menu")
+                  ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
+                  : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+              )}
+            >
+              <Utensils className="h-4 w-4" aria-hidden />
+              Menu
+            </Link>
+
+            <Link
+              href="/panda-express-hours"
+              className={cn(
+                "px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                pathname.startsWith("/panda-express-hours")
+                  ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
+                  : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+              )}
+            >
+              <Clock className="h-4 w-4" aria-hidden />
+              Hours
             </Link>
 
             {/* Calculators & Tools Dropdown */}
@@ -364,6 +392,34 @@ export const Navbar = () => {
               >
                 <Calculator className="h-4 w-4" />
                 Home
+              </Link>
+
+              <Link
+                href="/panda-express-menu"
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
+                  pathname.startsWith("/panda-express-menu")
+                    ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
+                    : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                )}
+              >
+                <Utensils className="h-4 w-4" />
+                Menu
+              </Link>
+
+              <Link
+                href="/panda-express-hours"
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
+                  pathname.startsWith("/panda-express-hours")
+                    ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
+                    : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                )}
+              >
+                <Clock className="h-4 w-4" />
+                Hours
               </Link>
 
               {/* Mobile Calculators & Tools Section */}
