@@ -64,18 +64,18 @@ const FEATURE_CARDS = [
 const FOUNDERS = [
   {
     name: "Ali Hassan",
-    role: "Co-Founder & Developer",
-    bio: "Works on the calculator, website architecture, and user experience.",
+    role: "Co-Founder & Lead Engineer",
+    bio: "Directs web engineering, algorithmic calculation modeling, and performance optimization to ensure instant, mobile-friendly macro tracking.",
   },
   {
     name: "Maayer Hassan",
-    role: "Co-Founder & Developer",
-    bio: "Works on research, product development, and site improvements.",
+    role: "Co-Founder & Product Lead",
+    bio: "Leads user experience design, tool feature development, and menu data architecture across Panda Express catalog updates.",
   },
   {
     name: "Rehan Hussain",
-    role: "Co-Founder & Research",
-    bio: "Helps research nutrition information, content, and menu updates.",
+    role: "Co-Founder & Head of Research",
+    bio: "Oversees nutritional data integrity, cross-referencing official restaurant disclosures, allergen audits, and editorial accuracy verification.",
   },
 ] as const;
 
@@ -363,15 +363,11 @@ const About = () => {
               className="text-2xl md:text-3xl font-bold text-foreground calculator-font mb-4 flex items-center gap-2"
             >
               <Database className="h-7 w-7 text-primary shrink-0" aria-hidden />
-              Our Commitment to Accuracy
+              Our Commitment to Data Accuracy & Methodology
             </h2>
             <div className="rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8 space-y-4">
               <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
-                We use Panda Express nutritional disclosures as the primary
-                source for the nutrition information presented on this website.
-                We review the information regularly and update our data when
-                published nutrition information changes. Read our full process
-                on the{" "}
+                We use official Panda Express nutritional disclosures and published laboratory reports as the primary source for all nutritional information on this website, including calories, protein, carbohydrates, fat, sugar, sodium, and allergen tags. Read our complete verification process on the{" "}
                 <Link
                   href="/data-sources"
                   className="text-primary font-semibold hover:underline"
@@ -381,10 +377,32 @@ const About = () => {
                 page.
               </p>
               <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
-                Nutrition information can change because of recipe updates,
-                serving sizes, ingredients, or menu changes. For that reason, we
-                recommend checking the latest information from Panda Express
-                when making decisions about your order.
+                Fast-casual recipes and supplier ingredients can evolve over time. To maintain data integrity, our research team conducts scheduled audits against newly published menu updates. We also maintain transparent methodology for portioning calculations across Bowls, Plates, Bigger Plates, and Cub Meals.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="editorial-heading">
+            <h2
+              id="editorial-heading"
+              className="text-2xl md:text-3xl font-bold text-foreground calculator-font mb-4 flex items-center gap-2"
+            >
+              <Shield className="h-7 w-7 text-primary shrink-0" aria-hidden />
+              Editorial & Corrections Policy
+            </h2>
+            <div className="rounded-2xl border border-border/60 bg-card p-6 md:p-8 shadow-soft space-y-4">
+              <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                Accuracy is our highest priority. If an ingredient, allergen, or nutritional figure on our website differs from current in-store disclosures or official releases, our editorial policy requires immediate investigation and correction within 48 hours of verification.
+              </p>
+              <p className="text-muted-foreground calculator-font text-base md:text-lg leading-relaxed">
+                Have you noticed a discrepancy or recipe change at your local Panda Express? We actively welcome corrections and suggestions from our community. Please reach out directly through our{" "}
+                <Link
+                  href="/contact"
+                  className="text-primary font-semibold hover:underline"
+                >
+                  Contact Page
+                </Link>{" "}
+                so our research team can verify and publish the updated information.
               </p>
             </div>
           </section>

@@ -31,6 +31,9 @@ const nextConfig = {
       { source: "/foods/egg", destination: "/protein-calculator?food=whole-egg-large", permanent: false },
       { source: "/panda-express-hours-today", destination: "/panda-express-hours", permanent: true },
       { source: "/guides/panda-express-hours", destination: "/panda-express-hours", permanent: true },
+      { source: "/guides/panda-express-high-protein-meals", destination: "/guides/high-proteins-meals", permanent: true },
+      { source: "/guides/lowest-calorie-panda-express-items", destination: "/guides/low-calories-options", permanent: true },
+      { source: "/guides/panda-express-healthy-options", destination: "/guides/healthy-ordering-guide", permanent: true },
     ];
   },
   async headers() {

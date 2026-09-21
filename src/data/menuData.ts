@@ -88,7 +88,7 @@ export const menuItems: MenuItem[] = items.map((item) => {
     protein: item.protein_g,
     carbohydrates: item.carbs_g,
     totalFat: item.fat_g,
-    sodium: 0,
+    sodium: item.sodium_mg ?? 0,
     sugars: item.sugars_g,
     allergens,
     image: item.image,

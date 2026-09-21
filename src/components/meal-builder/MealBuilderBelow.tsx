@@ -55,7 +55,7 @@ const MEAL_SIZES = [
 
 const POPULAR_COMBOS = [
   {
-    href: "/guides/panda-express-high-protein-meals",
+    href: "/guides/high-proteins-meals",
     buildHref: "/meal-builder?format=plate#builder",
     title: "High Protein Meal",
     subtitle: "Protein-focused entrée + lighter side",
@@ -63,7 +63,7 @@ const POPULAR_COMBOS = [
       "Combine a protein-rich entrée with a lighter side to create a meal with more protein. Adjust the selections in the meal builder to find a combination that fits your preferences.",
   },
   {
-    href: "/guides/lowest-calorie-panda-express-items",
+    href: "/guides/low-calories-options",
     buildHref: "/meal-builder?format=bowl#builder",
     title: "Lower Calorie Meal",
     subtitle: "Lower-calorie entrée + Super Greens",
@@ -71,7 +71,7 @@ const POPULAR_COMBOS = [
       "Pair a lower-calorie entrée with Super Greens for a lighter meal combination. Use the calculator to compare different options and see the total calories and nutrition.",
   },
   {
-    href: "/guides/panda-express-healthy-options",
+    href: "/guides/healthy-ordering-guide",
     buildHref: "/meal-builder?format=plate#builder",
     title: "Balanced Meal",
     subtitle: "Protein + side + vegetables",

@@ -65,19 +65,6 @@ const Guides = () => {
       image: "/high-protein-options-at-panda-express-complete-guide.jpeg",
     },
     {
-      id: "panda-express-healthy-options",
-      title: "Healthiest Panda Express Options",
-      description:
-        "Nutritionist-style picks: lowest sodium entrees, best protein-to-calorie plates, and sides that keep your meal clean without boring your taste buds.",
-      icon: Leaf,
-      color: "text-green-600",
-      bgColor: "bg-green-50",
-      borderColor: "border-green-200",
-      badge: "Clean Eating",
-      keywords: ["healthy picks", "low sodium", "balanced meals"],
-      image: "/panda-express-healthy-options-2026-guide.png",
-    },
-    {
       id: "panda-express-bowl-calories",
       title: "Panda Express Bowl & Plate Calories",
       description:
@@ -115,32 +102,6 @@ const Guides = () => {
       badge: "Low Carb / Keto",
       keywords: ["keto", "low carb", "macros"],
       image: "/panda-express-keto-options-2026-guide.png",
-    },
-    {
-      id: "panda-express-high-protein-meals",
-      title: "Highest Protein Panda Express Meals",
-      description:
-        "Ranked high-protein entrees and combos—from Grilled Teriyaki Chicken to bowl builds—so you can hit your protein goals.",
-      icon: Dumbbell,
-      color: "text-orange-600",
-      bgColor: "bg-orange-50",
-      borderColor: "border-orange-200",
-      badge: "Protein Ranked",
-      keywords: ["high protein", "gym meals", "macros"],
-      image: "/panda-express-high-protein-meals-2026-guide.png",
-    },
-    {
-      id: "lowest-calorie-panda-express-items",
-      title: "Lowest Calorie Panda Express Items",
-      description:
-        "Every low-calorie entree, side, and pick under 300 calories—ideal for weight loss and lighter bowls without sacrificing flavor.",
-      icon: Scale,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-200",
-      badge: "Under 300 Cal",
-      keywords: ["low calorie", "weight loss", "ranked list"],
-      image: "/lowest-calorie-panda-express-items-2026-guide.png",
     },
   ];
 

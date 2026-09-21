@@ -5,191 +5,161 @@ import { getPosts } from "@/lib/queries/getPosts";
 import type { Post } from "@/lib/types";
 
 export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  const stableDate = new Date("2026-09-20");
 
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
       url: `${BASE_URL}/meal-builder`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${BASE_URL}/dinner-calendar-planner`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${BASE_URL}/macro-calculator`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${BASE_URL}/protein-calculator`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${BASE_URL}/protein-intake-calculator`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${BASE_URL}/panda-express-menu`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/panda-express-allergen-menu`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/panda-express-hours`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/about`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${BASE_URL}/contact`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
       url: `${BASE_URL}/data-sources`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
       url: `${BASE_URL}/disclaimer`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
-      url: `${BASE_URL}/search`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
-    {
       url: `${BASE_URL}/privacy`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "yearly",
       priority: 0.2,
     },
     {
       url: `${BASE_URL}/terms`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "yearly",
       priority: 0.2,
     },
     {
       url: `${BASE_URL}/blog`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: `${BASE_URL}/guides`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/thank-you`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: 0.1,
-    },
-    {
       url: `${BASE_URL}/panda-express-cub-meal-calculator`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/guides/healthy-ordering-guide`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.75,
-    },
-    {
-      url: `${BASE_URL}/guides/low-calories-options`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.75,
-    },
-    {
-      url: `${BASE_URL}/guides/high-proteins-meals`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.75,
     },
   ];
 
   // ✅ Bug fixed — clean .map() without markdown corruption
   const itemPages: MetadataRoute.Sitemap = menuItems.map((item) => ({
     url: `${BASE_URL}/item/${item.id}`,
-    lastModified: now,
+    lastModified: stableDate,
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
 
   const guidePages: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}/guides/lowest-calorie-panda-express-items`,
-      lastModified: now,
+      url: `${BASE_URL}/guides/high-proteins-meals`,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/guides/panda-express-high-protein-meals`,
-      lastModified: now,
+      url: `${BASE_URL}/guides/low-calories-options`,
+      lastModified: stableDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/guides/healthy-ordering-guide`,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/guides/panda-express-keto-options`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/guides/panda-express-healthy-options`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/guides/panda-express-bowl-calories`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.75,
     },
     {
       url: `${BASE_URL}/guides/panda-express-vs-chipotle-nutrition`,
-      lastModified: now,
+      lastModified: stableDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -206,7 +176,7 @@ export async function generateFullSitemap(): Promise<MetadataRoute.Sitemap> {
           ? new Date(post._updatedAt)
           : post._createdAt
             ? new Date(post._createdAt)
-            : now,
+            : stableDate,
         changeFrequency: "weekly" as const,
         priority: post.isFeatured ? 0.9 : 0.7,
       }));

@@ -24,6 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
       "Search Panda Express nutrition guides and blog articles. Find calorie tips, healthy ordering advice, and menu insights.",
     keywords: "search nutrition articles, panda express blog search",
     canonicalPath: "/search",
+    noindex: true,
+    nofollow: true,
   });
 }
 

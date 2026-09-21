@@ -297,11 +297,6 @@ export const Navbar = () => {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/guides/panda-express-healthy-options" className="cursor-pointer">
-                    Healthiest Panda Express Options
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
                   <Link href="/guides/panda-express-bowl-calories" className="cursor-pointer">
                     Panda Express Bowl Calories
                   </Link>
@@ -314,16 +309,6 @@ export const Navbar = () => {
                 <DropdownMenuItem asChild>
                   <Link href="/guides/panda-express-keto-options" className="cursor-pointer">
                     Panda Express Keto Options
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/guides/panda-express-high-protein-meals" className="cursor-pointer">
-                    Highest Protein Panda Express Meals
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/guides/lowest-calorie-panda-express-items" className="cursor-pointer">
-                    Lowest Calorie Panda Express Items
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -516,18 +501,6 @@ export const Navbar = () => {
                   High Proteins Meals
                 </Link>
                 <Link
-                  href="/guides/panda-express-healthy-options"
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    pathname === "/guides/panda-express-healthy-options"
-                      ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
-                  )}
-                >
-                  Healthiest Panda Express Options
-                </Link>
-                <Link
                   href="/guides/panda-express-bowl-calories"
                   onClick={() => setIsOpen(false)}
                   className={cn(
@@ -562,30 +535,6 @@ export const Navbar = () => {
                   )}
                 >
                   Panda Express Keto Options
-                </Link>
-                <Link
-                  href="/guides/panda-express-high-protein-meals"
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    pathname === "/guides/panda-express-high-protein-meals"
-                      ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
-                  )}
-                >
-                  Highest Protein Panda Express Meals
-                </Link>
-                <Link
-                  href="/guides/lowest-calorie-panda-express-items"
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    pathname === "/guides/lowest-calorie-panda-express-items"
-                      ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
-                  )}
-                >
-                  Lowest Calorie Panda Express Items
                 </Link>
               </div>
               <Link

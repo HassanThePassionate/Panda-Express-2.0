@@ -50,38 +50,41 @@ const COMBOS_40G_PLUS: ComboBlueprint[] = [
   {
     title: "Max protein + greens bowl",
     pattern: "Bowl style plate",
-    itemIds: ["teriyaki chicken", "super greens"],
+    itemIds: ["teriyaki-chicken", "super-greens"],
     note: "Teriyaki Chicken leads our data at 41g protein per serving; pairing with Super Greens adds 9g more without heavy carbs.",
   },
   {
     title: "Grilled chicken + noodles",
     pattern: "Plate (entrée + noodle side)",
-    itemIds: ["grilled teriyaki chicken", "chow mein"],
-    note: "Grilled Teriyaki Chicken (33g) plus Chow Mein (15g) lands in the high 40s  great when you want extra training fuel.",
+    itemIds: ["grilled-teriyaki-chicken", "chow-mein"],
+    note: "Grilled Teriyaki Chicken (33g) plus Chow Mein (15g) lands in the high 40s — great when you want extra training fuel.",
   },
   {
     title: "Balanced grilled plate",
     pattern: "Plate (entrée + two sides)",
-    itemIds: ["grilled teriyaki chicken", "super greens", "white steamed rice"],
+    itemIds: ["grilled-teriyaki-chicken", "super-greens", "white-steamed-rice"],
     note: "Adds complete rice carbs for recovery days while Super Greens keeps fiber high; total protein clears 50g in our dataset.",
   },
   {
     title: "Signature flavor, still 40g+",
     pattern: "Plate (entrée + two sides)",
-    itemIds: ["orange chicken", "chow mein", "super greens"],
+    itemIds: ["orange-chicken", "chow-mein", "super-greens"],
     note: "Orange Chicken is lighter in protein than grilled options, but Chow Mein + Super Greens push the tray past 40g combined.",
   },
   {
     title: "Surf and turf style bigger plate",
     pattern: "Two entrées + noodle side",
-    itemIds: ["kung pao chicken", "wok fired shrimp", "chow mein"],
+    itemIds: ["kung-pao-chicken", "wok-fired-shrimp", "chow-mein"],
     note: "Splitting protein across chicken and shrimp with a noodle side mimics a Bigger Plate order and stays near 50g protein.",
   },
 ];
 
 function resolveCombo(ids: string[]): { items: MenuItem[]; totalProtein: number } {
   const items = ids
-    .map((id) => menuItems.find((m) => m.id === id))
+    .map((id) => {
+      const normalizedId = id.trim().toLowerCase().replace(/\s+/g, "-");
+      return menuItems.find((m) => m.id === id || m.id === normalizedId);
+    })
     .filter((m): m is MenuItem => Boolean(m));
   const totalProtein = items.reduce((sum, m) => sum + m.protein, 0);
   return { items, totalProtein };

@@ -303,10 +303,10 @@ export default function PandaExpressBowlCaloriesPage() {
           <h2 className="text-lg font-semibold mb-4 calculator-font">Related guides</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
-              { href: "/guides/lowest-calorie-panda-express-items", label: "Lowest Calorie Panda Express Items" },
-              { href: "/guides/panda-express-high-protein-meals", label: "High Protein Panda Express Meals" },
+              { href: "/guides/low-calories-options", label: "Lowest Calorie Panda Express Items" },
+              { href: "/guides/high-proteins-meals", label: "High Protein Panda Express Meals" },
               { href: "/guides/panda-express-keto-options", label: "Panda Express Keto Options" },
-              { href: "/guides/panda-express-healthy-options", label: "Healthiest Panda Express Options" },
+              { href: "/guides/healthy-ordering-guide", label: "Healthy Ordering Guide" },
               { href: "/guides/panda-express-vs-chipotle-nutrition", label: "Panda Express vs Chipotle" },
               { href: "/panda-express-allergen-menu", label: "Allergen Information" },
             ].map((link) => (

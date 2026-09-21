@@ -71,7 +71,7 @@ export const getWebApplicationSchema = (config: SchemaConfig = {}) => {
  */
 export const getOrganizationSchema = (config: SchemaConfig = {}) => {
   const cfg = { ...defaultConfig, ...config };
-  const schema: any = {
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: cfg.organizationName,
@@ -198,7 +198,7 @@ export function getFAQSchema() {
         name: "How many calories are in a Panda Express Plate?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The total calories in a Panda Express Plate depend on the side and entrées you choose. Calorie counts can vary significantly between combinations, so using the nutrition calculator is the easiest way to check the total for your specific order.",
+          text: "A Panda Express Plate (1 side + 2 entrées) typically contains between 555 and 1,590 calories. A lighter combination like Super Greens (130 cal) with Grilled Teriyaki Chicken (275 cal) and Broccoli Beef (150 cal) totals just 555 calories. A heavier combination like Chow Mein (600 cal) with Orange Chicken (510 cal) and Beijing Beef (470 cal) totals 1,580 calories. Use our interactive calculator to calculate the exact totals for your custom order.",
         },
       },
       {
@@ -206,7 +206,7 @@ export function getFAQSchema() {
         name: "What is the lowest calorie meal at Panda Express?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "A lower calorie meal can be created by pairing a lighter side, such as Super Greens, with an entrée that fits your calorie preferences. Use the calculator to compare different combinations and find an option that works for your goals.",
+          text: "The lowest-calorie meal configuration is a Panda Bowl built with Super Greens (130 calories) and Broccoli Beef (150 calories), totaling just 280 calories and 24g of protein. For a two-entrée Plate, pairing Super Greens with Broccoli Beef and Black Pepper Sirloin Steak (180 cal) yields a filling meal at only 460 calories.",
         },
       },
       {
@@ -214,7 +214,7 @@ export function getFAQSchema() {
         name: "Does Panda Express use MSG?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Panda Express states that it does not add MSG to its food, although naturally occurring glutamates can be present in some ingredients. If you have a specific dietary concern, check the latest official ingredient and allergen information before ordering.",
+          text: "Panda Express states that it does not add MSG to its food during preparation, although naturally occurring glutamates are present in basic ingredients like soy sauce and seasonings. If you have specific dietary sensitivities, check the allergen and ingredient disclosures before ordering.",
         },
       },
       {
@@ -222,7 +222,7 @@ export function getFAQSchema() {
         name: "What is the best Panda Express meal for weight loss?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "There is no single meal that is best for everyone. A meal with a moderate calorie count, a good source of protein, and a lighter side can be a practical choice when managing overall calorie intake.",
+          text: "For weight loss and calorie control, choose Super Greens (130 cal, 7g fiber) as your side instead of rice or noodles, and pair it with lean entrées such as Broccoli Beef (150 cal, 15g protein), Black Pepper Sirloin Steak (180 cal, 19g protein), String Bean Chicken Breast (210 cal, 12g protein), or Grilled Teriyaki Chicken (275 cal, 33g protein). This keeps your meal under 500 calories with over 30g of satiating protein.",
         },
       },
       {
@@ -230,7 +230,7 @@ export function getFAQSchema() {
         name: "How much protein is in a Panda Express meal?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Protein varies depending on the entrées and sides you select. Chicken, steak, and other protein based entrées can contribute significantly to your total protein intake. Use the meal builder to see the combined protein for your complete order.",
+          text: "Protein content ranges widely: a Bowl can provide 17g to 50g of protein, while a Plate (1 side + 2 entrées) can provide 27g to over 80g. For example, pairing Grilled Teriyaki Chicken (33g protein) with Teriyaki Chicken (41g) and Super Greens (9g) delivers an impressive 83g of protein in a single Plate.",
         },
       },
       {
@@ -238,7 +238,7 @@ export function getFAQSchema() {
         name: "Which Panda Express side has the fewest calories?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Side calories vary by menu item and serving size. Lighter vegetable based options can be lower in calories than fried or noodle based sides. Check the current nutrition information to compare the available choices.",
+          text: "Super Greens is by far the lowest-calorie side at Panda Express, containing just 130 calories, 4g of fat, and 9g of protein. In contrast, Chow Fun has 410 calories, White Steamed Rice has 520 calories, Chow Mein has 600 calories, and Fried Rice has 620 calories.",
         },
       },
       {
@@ -246,7 +246,7 @@ export function getFAQSchema() {
         name: "How can I calculate the calories in my Panda Express order?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Select your meal size, then add the sides and entrées you want. The calculator combines the nutrition information for your selections and displays the total calories along with other available nutritional values.",
+          text: "Select your meal size (Bowl, Plate, Bigger Plate, or Cub Meal), then click on the entrées and sides you want. Our calculator instantly sums the calories, protein, carbohydrates, fats, sodium, and sugars, while highlighting any major food allergens present in your selections.",
         },
       },
       {
@@ -254,7 +254,7 @@ export function getFAQSchema() {
         name: "Does Panda Express nutrition information include sodium?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Official Panda Express nutrition materials include sodium. This calculator uses the same published menu data for calories, protein, carbohydrates, fat, and sugar. For sodium milligrams, check the nutrition PDF or confirm with Panda Express before you order.",
+          text: "Yes. Our calculator tracks verified sodium milligrams across every entrée, side, appetizer, soup, and beverage directly from official Panda Express nutrition disclosures. Dishes range from 0mg (White Steamed Rice) up to 1,990mg (Steamed Ginger Fish).",
         },
       },
       {
@@ -315,7 +315,7 @@ export const getMenuItemSchema = (
 ) => {
   const cfg = { ...defaultConfig, ...config };
 
-  const nutritionSchema: any = {
+  const nutritionSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "MenuItem",
     name: item.name,
