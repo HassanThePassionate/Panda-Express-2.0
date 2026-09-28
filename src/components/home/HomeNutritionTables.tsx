@@ -30,7 +30,7 @@ function formatNum(n: number): string {
   return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
 }
 
-/** Homepage nutrition tables rendered from the same `menuItems` the calculator uses. */
+/** Homepage category nutrition tables merged into a single section per Step 12 & 17. */
 export function HomeNutritionTables() {
   const grouped = CATEGORIES.map((category) => ({
     category,
@@ -38,19 +38,31 @@ export function HomeNutritionTables() {
   })).filter((group) => group.items.length > 0);
 
   return (
-    <section className="py-12 bg-background">
+    <section className="py-12 bg-gradient-to-br from-background via-muted/30 to-background">
       <div className="container">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-            Complete Panda Express Nutrition Information
+            Panda Express Nutrition by Menu Category
           </h2>
-          <p className="text-muted-foreground text-center calculator-font text-base md:text-lg mb-8">
-            Browse detailed nutrition information for Panda Express menu items,
-            including entrées, sides, appetizers, beverages, and other available
-            options. These tables use the same menu data as the calculator, so
-            calories, protein, carbohydrates, fat, and sugar match what you see
-            when you add an item above.
-          </p>
+          <div className="text-muted-foreground text-center calculator-font text-base md:text-lg mb-8 max-w-3xl mx-auto space-y-3">
+            <p>
+              Browse Panda Express nutrition information by menu category to
+              compare calories, protein, carbohydrates, fat, sugar, sodium, and
+              serving information for individual items.
+            </p>
+            <p>
+              Choose a category below to view detailed nutrition facts, or use
+              the calculator above to combine multiple items and see the totals
+              for a complete meal. You can also explore our full{" "}
+              <Link
+                href="/panda-express-menu"
+                className="text-primary hover:underline font-semibold"
+              >
+                Panda Express Menu Nutrition
+              </Link>{" "}
+              page for an all-in-one view.
+            </p>
+          </div>
 
           <div className="space-y-4">
             {grouped.map(({ category, items }) => (

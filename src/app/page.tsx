@@ -15,11 +15,11 @@ import { getFAQSchema, getWebApplicationSchema } from "@/lib/seo/schemas";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Nutrition Calculator: Calories & Allergens",
+    title: "Panda Express Calorie & Nutrition Calculator (2026)",
     description:
-      "Build your Panda Express meal and see total calories, protein, carbs, fat and allergens. Covers Bowls, Plates, Bigger Plates and Cub Meals. Free, no sign-up.",
+      "Build your Panda Express meal and check calories, protein, carbs, fat, sugar, sodium, and macros for Bowls, Plates, Bigger Plates, and custom orders.",
     keywords:
-      "Panda Express nutrition calculator, Panda Express calories, Orange Chicken calories, Panda Express macros, Panda Express allergens, Panda Express menu nutrition facts",
+      "Panda Express calorie calculator, Panda Express nutrition calculator, Panda Express calories, Orange Chicken calories, Panda Express macros, Panda Express allergens, Panda Express menu nutrition facts",
     canonicalPath: "/",
     ogImage: `${BASE_URL}/panda-express-nutrition-calculator.webp`,
 

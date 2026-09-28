@@ -24,18 +24,42 @@ export const PAGE_LAST_UPDATED = {
   macroCalculator: "2026-09-11",
 } as const;
 
-export const POPULAR_PAGES = [
-  { href: "/", label: "Nutrition Calculator" },
+export const PANDA_EXPRESS_NUTRITION_LINKS = [
+  { href: "/", label: "Panda Express Nutrition Calculator" },
+  { href: "/panda-express-menu", label: "Panda Express Menu Nutrition" },
+  { href: "/meal-builder", label: "Panda Express Meal Builder" },
+  { href: "/guides/panda-express-bowl-calories", label: "Panda Express Calories" },
+  { href: "/guides/high-proteins-meals", label: "High-Protein Meals" },
+  { href: "/guides/low-calories-options", label: "Low-Calorie Options" },
+  { href: "/panda-express-allergen-menu", label: "Panda Express Allergen Menu" },
+] as const;
+
+export const NUTRITION_TOOLS_LINKS = [
+  { href: "/macro-calculator", label: "Daily Macro Calculator" },
   { href: "/protein-calculator", label: "Protein Calculator" },
-  { href: "/macro-calculator", label: "Macro Calculator" },
-  { href: "/meal-builder", label: "Meal Builder" },
   { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },
   { href: "/dinner-calendar-planner", label: "Weekly Dinner Planner" },
-  { href: "/panda-express-menu", label: "Full Menu Nutrition" },
-  { href: "/guides/low-calories-options", label: "Lowest Calorie Items" },
-  { href: "/guides/high-proteins-meals", label: "High Protein Meals" },
+] as const;
+
+export const GUIDES_INFORMATION_LINKS = [
   { href: "/guides/panda-express-keto-options", label: "Keto Options Guide" },
-  { href: "/panda-express-allergen-menu", label: "Allergen Menu" },
+  { href: "/blog", label: "Nutrition Blog" },
+  { href: "/guides", label: "All Guides" },
+  { href: "/panda-express-hours", label: "Panda Express Hours" },
+] as const;
+
+export const POPULAR_PAGES = [
+  { href: "/", label: "Panda Express Nutrition Calculator" },
+  { href: "/panda-express-menu", label: "Panda Express Menu Nutrition" },
+  { href: "/meal-builder", label: "Panda Express Meal Builder" },
+  { href: "/guides/panda-express-bowl-calories", label: "Panda Express Calories" },
+  { href: "/guides/high-proteins-meals", label: "High-Protein Meals" },
+  { href: "/guides/low-calories-options", label: "Low-Calorie Options" },
+  { href: "/panda-express-allergen-menu", label: "Panda Express Allergen Menu" },
+  { href: "/macro-calculator", label: "Daily Macro Calculator" },
+  { href: "/protein-calculator", label: "Protein Calculator" },
+  { href: "/protein-intake-calculator", label: "Protein Intake Calculator" },
+  { href: "/dinner-calendar-planner", label: "Weekly Dinner Planner" },
   { href: "/panda-express-hours", label: "Panda Express Hours" },
 ] as const;
 

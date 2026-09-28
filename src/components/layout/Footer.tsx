@@ -3,16 +3,22 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
-import { POPULAR_PAGES, TRUST_LINKS } from "@/lib/site-config";
+import {
+  PANDA_EXPRESS_NUTRITION_LINKS,
+  NUTRITION_TOOLS_LINKS,
+  GUIDES_INFORMATION_LINKS,
+  TRUST_LINKS,
+} from "@/lib/site-config";
 
 export const Footer = () => {
   return (
     <footer className="bg-foreground text-background py-12 mt-auto" role="contentinfo">
       <div className="container">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
-          <div className="sm:col-span-2 lg:col-span-2">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          {/* Brand info */}
+          <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="30px"
@@ -41,54 +47,80 @@ export const Footer = () => {
             </div>
 
             <p className="text-sm text-background/80 max-w-sm mb-3 leading-relaxed">
-              Free Panda Express nutrition calculator. Check calories, protein,
-              carbs, fat, and allergen information for every menu item. Data
-              sourced from official Panda Express nutrition disclosures.
+              Build your meal and check calories, protein, carbs, fat, sugar,
+              sodium, and listed allergen information in one place.
+            </p>
+            <p className="text-xs text-background/60 leading-relaxed mb-4">
+              Independent website. Not affiliated with Panda Express or Panda Restaurant Group.
             </p>
 
-            <div className="flex flex-wrap gap-2 mt-3">
-              {[
-                "Calorie Calculator",
-                "Nutrition Facts",
-                "Allergen Guide",
-                "Macro Tracker",
-                "Healthy Options",
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2 py-1 rounded-full bg-background/15 text-background/80"
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="space-y-1 text-sm text-background/80">
+              <Link href="/search" className="block hover:text-background transition-colors">
+                Search articles
+              </Link>
+              <Link
+                href="/#faq"
+                onClick={scrollToFAQ}
+                className="block hover:text-background transition-colors"
+              >
+                FAQs
+              </Link>
             </div>
           </div>
 
+          {/* Group 1 — Panda Express Nutrition */}
           <div>
-            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Popular pages</h2>
+            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">
+              Panda Express Nutrition
+            </h2>
             <ul className="space-y-2 text-sm text-background/80">
-              {POPULAR_PAGES.map((page) => (
+              {PANDA_EXPRESS_NUTRITION_LINKS.map((page) => (
                 <li key={page.href}>
                   <Link href={page.href} className="hover:text-background transition-colors">
                     {page.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/blog" className="hover:text-background transition-colors">
-                  Nutrition Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides" className="hover:text-background transition-colors">
-                  All Guides
-                </Link>
-              </li>
             </ul>
           </div>
 
+          {/* Group 2 — Nutrition Tools */}
           <div>
-            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Trust & legal</h2>
+            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">
+              Nutrition Tools
+            </h2>
+            <ul className="space-y-2 text-sm text-background/80">
+              {NUTRITION_TOOLS_LINKS.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} className="hover:text-background transition-colors">
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Group 3 — Guides & Information */}
+          <div>
+            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">
+              Guides & Info
+            </h2>
+            <ul className="space-y-2 text-sm text-background/80">
+              {GUIDES_INFORMATION_LINKS.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href} className="hover:text-background transition-colors">
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Trust & Legal */}
+          <div>
+            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">
+              Trust & Legal
+            </h2>
             <ul className="space-y-2 text-sm text-background/80">
               {TRUST_LINKS.map((link) => (
                 <li key={link.href}>
@@ -103,30 +135,9 @@ export const Footer = () => {
                 </Link>
               </li>
             </ul>
-          </div>
-
-          <div>
-            <h2 className="font-semibold mb-4 text-sm uppercase tracking-wide">Explore</h2>
-            <ul className="space-y-2 text-sm text-background/80">
-              <li>
-                <Link href="/search" className="hover:text-background transition-colors">
-                  Search articles
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#faq"
-                  onClick={scrollToFAQ}
-                  className="hover:text-background transition-colors"
-                >
-                  FAQs
-                </Link>
-              </li>
-            </ul>
 
             <p className="text-xs text-background/75 mt-6 leading-relaxed">
-              Nutrition data from official Panda Express disclosures. Always
-              verify with restaurant staff for the most current information.
+              Nutrition information is based on published Panda Express disclosures. Menu items, recipes, serving sizes, and nutrition values may change. Verify current information directly with Panda Express when needed.
             </p>
           </div>
         </div>

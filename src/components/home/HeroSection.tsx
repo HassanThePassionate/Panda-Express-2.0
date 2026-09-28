@@ -54,24 +54,30 @@ export const HeroSection = () => {
             >
               Panda Express{" "}
               <span className="relative inline-block">
-                <span className="relative z-10">Nutrition</span>
+                <span className="relative z-10">Calorie</span>
               </span>{" "}
               <span>
-                Calculator <span className="text-accent">2026</span>
+                & <span className="text-accent">Nutrition</span> Calculator
               </span>
             </h1>
 
-            <p className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
-              The Panda Express Nutrition Calculator helps you quickly check the
-              calories, protein, fat, and sodium in your meal, including Panda
-              Plate calories. Choose your menu items to see your nutrition
-              totals right away. This easy tool can guide you to healthier
-              choices before you order.
-            </p>
+            <div className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed space-y-3">
+              <p>
+                Build your Panda Express meal and instantly calculate calories,
+                protein, carbs, fat, sugar, and sodium. Add entrées, sides,
+                drinks, and extras to see the combined nutrition totals for your
+                complete order.
+              </p>
+              <p className="text-[15px] text-primary-foreground/80">
+                Nutrition information is based on published Panda Express
+                nutrition data. Menu items, recipes, serving sizes, and
+                availability may change.
+              </p>
+            </div>
 
             <div
               className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 sm:gap-x-3 gap-y-2 text-sm sm:text-[15px] font-semibold text-primary-foreground/95 calculator-font mb-8 max-w-xl mx-auto lg:mx-0"
-              aria-label="Free to use, no sign-up required, official nutrition data"
+              aria-label="Free to use, no sign-up required, source-backed nutrition data"
             >
               <span className="inline-flex items-center gap-1.5 shrink-0">
                 <Check
@@ -79,7 +85,7 @@ export const HeroSection = () => {
                   strokeWidth={2.5}
                   aria-hidden
                 />
-                Free
+                Free to Use
               </span>
               <span
                 className="text-primary-foreground/35 select-none px-0.5"
@@ -107,7 +113,7 @@ export const HeroSection = () => {
                   strokeWidth={2.5}
                   aria-hidden
                 />
-                Official Data
+                Source-Backed Nutrition Data
               </span>
             </div>
 
