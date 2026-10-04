@@ -7,13 +7,9 @@ import { ALLERGEN_FAQS } from "@/lib/seo/page-faqs";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    // ✅ CHANGE — question-style title AI engines match against
-    title:
-      "Panda Express Allergen Menu 2026 — What Allergens Are in Panda Express Food?",
-    // ✅ CHANGE — 50-word direct answer rule, leads with the answer
+    title: "Panda Express Allergen Menu 2026: Every Item by Allergen",
     description:
-      "Panda Express menu items contain common allergens including wheat, soy, eggs, milk, shellfish, fish, peanuts, and tree nuts. Use this complete 2026 allergen guide to identify safe menu choices for gluten intolerance, nut allergies, dairy-free diets, and more.",
-    // ✅ CHANGE — long-tail question keywords that match AI queries
+      "Which Panda Express items contain wheat, soy, egg, milk, shellfish, fish or nuts? Full allergen chart for gluten-free, nut-free and dairy-free orders.",
     keywords:
       "panda express allergen menu 2026, panda express gluten free options, panda express peanut allergy, panda express dairy free, panda express soy allergy, panda express wheat allergens, panda express egg allergy, does panda express have gluten free food, panda express allergen chart",
     canonicalPath: "/panda-express-allergen-menu",
@@ -39,9 +35,9 @@ const breadcrumbSchema = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express Allergen Menu 2026 — Complete Allergen Guide",
+  name: "Panda Express Allergen Menu 2026: Every Item by Allergen",
   description:
-    "Complete allergen information for all Panda Express menu items including gluten, dairy, soy, peanuts, tree nuts, shellfish, eggs, and fish.",
+    "Which Panda Express items contain wheat, soy, egg, milk, shellfish, fish or nuts? Full allergen chart for gluten-free, nut-free and dairy-free orders.",
   url: `${BASE_URL}/panda-express-allergen-menu`,
   dateModified: new Date().toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",

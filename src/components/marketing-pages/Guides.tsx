@@ -41,7 +41,7 @@ const Guides = () => {
       image: "/complete-guide-to-healthy-ordering-panda-express.jpeg",
     },
     {
-      id: "low-calories-options",
+      id: "lowest-calorie-panda-express-items",
       title: "Low Calorie Options",
       description: "Discover the best low calorie entrees and sides at Panda Express. Learn smart tips to build healthy meals under 300 calories and stay on track.",
       icon: Scale,
@@ -53,7 +53,7 @@ const Guides = () => {
       image: "/low-calorie-options-at-panda-express-complete-guide.jpeg",
     },
     {
-      id: "high-proteins-meals",
+      id: "panda-express-high-protein-meals",
       title: "High Protein Meals",
       description: "Discover the best high-protein entrees and sides at Panda Express. Learn smart combos, tips, and low-carb options for a healthy, protein rich meal.",
       icon: Dumbbell,

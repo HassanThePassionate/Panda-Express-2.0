@@ -171,7 +171,7 @@ export function BlogPostArticle({ post, relatedPosts }: Props) {
             </div>
           </div>
 
-          <aside className="hidden xl:block sticky top-24 self-start">
+          <aside className="hidden xl:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto custom-scrollbar">
             <StickyTableOfContents contentId="blog-article-content" />
           </aside>
         </div>

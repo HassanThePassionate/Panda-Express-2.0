@@ -4,14 +4,16 @@ import { BASE_URL } from "@/lib/seo/canonical";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { GuidePageShell } from "@/components/guides/GuidePageShell";
 import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
+import { PopularLinks } from "@/components/PopularLinks";
+import { LINK_SETS } from "@/lib/seo/internalLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Lowest Calorie Panda Express Items 2026 Under 300 Calories",
+    title: "Lowest Calorie Panda Express Items 2026: Meals Under 400 Cal",
     description:
-      "The lowest calorie Panda Express items are Broccoli Beef (150 cal), String Bean Chicken Breast (190 cal), and Mushroom Chicken (220 cal). Full ranked list of every low calorie entree, side, and appetizer at Panda Express updated 2026.",
+      "Every low calorie Panda Express item ranked, plus how to build a full meal under 400 calories. Based on official Panda Express nutrition data.",
     keywords:
-      "lowest calorie panda express, panda express low calorie options, panda express under 300 calories, panda express diet food, panda express healthy choices 2026, panda express weight loss",
+      "lowest calorie panda express, panda express low calorie options, panda express under 300 calories, panda express meals under 400 calories, panda express diet food, panda express healthy choices 2026, panda express weight loss",
     canonicalPath: "/guides/lowest-calorie-panda-express-items",
     ogImage: `${BASE_URL}/lowest-calorie-panda-express-items-2026-guide.png`,
   });
@@ -30,8 +32,9 @@ const breadcrumbSchema = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Lowest Calorie Panda Express Items 2026",
-  description: "Complete ranked list of the lowest calorie items at Panda Express including entrees, sides, and appetizers. Updated April 2026.",
+  name: "Lowest Calorie Panda Express Items 2026: Meals Under 400 Cal",
+  description:
+    "Every low calorie Panda Express item ranked, plus how to build a full meal under 400 calories. Based on official Panda Express nutrition data.",
   url: `${BASE_URL}/guides/lowest-calorie-panda-express-items`,
   dateModified: new Date().toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
@@ -278,6 +281,8 @@ export default function LowestCaloriePandaExpressPage() {
           Data sourced from official Panda Express nutrition disclosures. Updated April 2026. Not affiliated with Panda
           Restaurant Group, Inc.
         </p>
+
+        <PopularLinks links={LINK_SETS.lowCalGuide} />
       </GuidePageShell>
     </>
   );

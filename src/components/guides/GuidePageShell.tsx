@@ -4,6 +4,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs, type BreadcrumbEntry } from "@/components/layout/Breadcrumbs";
 import { LastUpdated } from "@/components/layout/LastUpdated";
+import { AuthorByline } from "@/components/layout/AuthorByline";
+import { AuthorCard } from "@/components/layout/AuthorCard";
 import { ArticleContentLayout } from "@/components/layout/ArticleContentLayout";
 import { CalculatorCTA } from "@/components/layout/CalculatorCTA";
 import { RelatedGuides } from "@/components/layout/RelatedGuides";
@@ -78,7 +80,7 @@ export function GuidePageShell({
 
         <div className="border-b border-border bg-muted/40">
           <div className="container px-4 py-4 flex justify-center">
-            <LastUpdated date={lastUpdated} />
+            <AuthorByline date={lastUpdated} />
           </div>
         </div>
 
@@ -103,12 +105,15 @@ export function GuidePageShell({
             <ArticleContentLayout
               contentId="guide-article-content"
               sidebar={<RelatedGuides currentPath={currentPath} />}
+              footer={
+                <div className="mt-12 space-y-8">
+                  <AuthorCard variant="featured" />
+                  <CalculatorCTA />
+                  <RelatedGuides currentPath={currentPath} limit={6} />
+                </div>
+              }
             >
               <div className="space-y-8 calculator-font article-content">{children}</div>
-              <div className="mt-10 space-y-8">
-                <CalculatorCTA />
-                <RelatedGuides currentPath={currentPath} limit={6} />
-              </div>
             </ArticleContentLayout>
           </div>
         </section>

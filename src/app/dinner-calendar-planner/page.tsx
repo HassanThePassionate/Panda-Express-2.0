@@ -43,7 +43,7 @@ const howToSchema = getHowToSchema(
 // SoftwareApplication Schema for Google Rich Tool Results
 const softwareAppSchema = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": "WebApplication",
   name: "Weekly Dinner Calendar & Planner Tool",
   url: `${BASE_URL}/dinner-calendar-planner`,
   applicationCategory: "HealthApplication",

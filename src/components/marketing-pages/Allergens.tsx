@@ -37,6 +37,10 @@ import {
 } from "@/components/ui/table";
 import { PageFaqSection } from "@/components/guides/GuideHomeStyleFaq";
 import { ALLERGEN_FAQS } from "@/lib/seo/page-faqs";
+import { AuthorByline } from "@/components/layout/AuthorByline";
+import { AuthorCard } from "@/components/layout/AuthorCard";
+import { PopularLinks } from "@/components/PopularLinks";
+import { LINK_SETS } from "@/lib/seo/internalLinks";
 
 const allergenInfo: Record<Allergen, { description: string; icon: string }> = {
   Wheat: {
@@ -147,11 +151,24 @@ const Allergens = () => {
                 Panda Express has a wide variety of food, but some dishes
                 include allergens. This page lets you see which menu items have
                 common allergens like wheat, soy, milk, eggs, peanuts, and
-                sesame. Use it to find safer options before you order.
+                sesame (see our{" "}
+                <Link
+                  href="/blog/panda-express-gluten-free-guide-2026-what-you-can-and-cannot-eat"
+                  className="text-primary font-semibold hover:underline"
+                >
+                  gluten-free guide
+                </Link>
+                ). Use it to find safer options before you order.
               </p>
             </motion.div>
           </div>
         </section>
+
+        <div className="border-b border-border bg-muted/40">
+          <div className="container px-4 py-4 flex justify-center">
+            <AuthorByline date="2026-10-04" />
+          </div>
+        </div>
 
         {/* What Allergens Do We Track */}
         <section className="py-12 container">
@@ -673,7 +690,16 @@ const Allergens = () => {
             </div>
           </motion.div>
         </section>
+
+        <section className="container max-w-4xl mx-auto pb-12">
+          <AuthorCard variant="featured" />
+        </section>
+
         <PageFaqSection items={ALLERGEN_FAQS} />
+
+        <section className="container max-w-4xl mx-auto pb-12">
+          <PopularLinks links={LINK_SETS.allergenPage} />
+        </section>
       </main>
 
       <Footer />

@@ -19,6 +19,10 @@ import {
   Apple,
 } from "lucide-react";
 import { PANDA_EXPRESS_MENU_PRICES_FAQS } from "@/lib/seo/hours-and-menu-faqs";
+import { AuthorByline } from "@/components/layout/AuthorByline";
+import { AuthorCard } from "@/components/layout/AuthorCard";
+import { PopularLinks } from "@/components/PopularLinks";
+import { LINK_SETS } from "@/lib/seo/internalLinks";
 
 export default function MenuPrices() {
   return (
@@ -56,6 +60,12 @@ export default function MenuPrices() {
             </motion.div>
           </div>
         </section>
+
+        <div className="border-b border-border bg-muted/40">
+          <div className="container px-4 py-4 flex justify-center">
+            <AuthorByline date="2026-10-04" />
+          </div>
+        </div>
 
         <section className="container max-w-4xl mx-auto py-12 px-4 sm:px-6 space-y-12">
           {/* Featured Menu Dish Image */}
@@ -1372,6 +1382,12 @@ export default function MenuPrices() {
               Before placing your order, you can use this guide to compare menu prices, explore calories, and build a meal that fits your budget and preferences. Whether you are ordering a Bowl, Plate, Bigger Plate, or Family Meal, knowing your options helps you make a better choice every time.
             </p>
           </div>
+
+          {/* Author Byline & Bio */}
+          <AuthorCard variant="featured" />
+
+          {/* Popular Links */}
+          <PopularLinks links={LINK_SETS.menuPage} />
         </section>
       </main>
 

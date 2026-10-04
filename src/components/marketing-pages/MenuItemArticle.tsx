@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthorCard } from "@/components/layout/AuthorCard";
 import type { MenuItemArticle as MenuItemArticleType } from "@/lib/menu-item/generateMenuItemArticle";
 
 type Props = {
@@ -136,6 +137,8 @@ export function MenuItemArticle({ article }: Props) {
           </Link>
         </div>
       </section>
+
+      <AuthorCard variant="compact" className="mt-8" />
 
       {article.resourceLinks.length > 0 && (
         <nav aria-label="Related pages" className="text-sm calculator-font">

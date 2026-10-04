@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import MenuItem from "@/components/marketing-pages/MenuItem";
 import { getItemById, menuItems } from "@/data/menuData";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { buildItemMetadata } from "@/lib/seo/itemMetadata";
 import {
   getMenuItemSchema,
   getBreadcrumbSchema,
@@ -20,32 +22,18 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: { id: string } | Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const item = getItemById(params.id);
-  if (!item) {
-    return buildPageMetadata({
-      title: "Menu item not found",
-      description: "This menu item could not be found.",
-      canonicalPath: `/item/${params.id}`,
-      noindex: true,
-    });
-  }
-  const title = `Panda Express ${item.name} Calories and Nutrition Facts (${item.calories} Cal)`;
-  const description = `Panda Express ${item.name} has ${item.calories} calories per ${item.servingOz} oz serving, with ${item.protein}g protein, ${item.carbohydrates}g carbs, and ${item.totalFat}g fat. See the nutrition table, allergens, and similar menu items.`;
-  const ogImage =
-    typeof item.image === "string" && item.image.length > 0
-      ? item.image.startsWith("/")
-        ? `${BASE_URL}${item.image}`
-        : item.image
-      : `${BASE_URL}/panda-express-menu.webp`;
-
-  return buildPageMetadata({
-    title,
-    description,
-    canonicalPath: `/item/${item.id}`,
-    ogImage,
-    ogType: "article",
+  const resolved = await params;
+  const item = getItemById(resolved.id);
+  if (!item) notFound();
+  return buildItemMetadata({
+    slug: item.id,
+    name: item.name,
+    calories: item.calories,
+    protein: item.protein,
+    carbs: item.carbohydrates,
+    fat: item.totalFat,
   });
 }
 

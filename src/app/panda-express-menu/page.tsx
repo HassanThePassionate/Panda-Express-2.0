@@ -7,7 +7,7 @@ import MenuPrices from "@/components/marketing-pages/MenuPrices";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Menu With Prices & Calories (2026 Guide)",
+    title: "Panda Express Menu: Prices, Calories & Nutrition (2026)",
     description:
       "Explore the latest Panda Express menu with prices, calories, entrees, sides, family meals, and healthy options. Find your favorite Panda Express dishes.",
     keywords:
@@ -25,7 +25,7 @@ const breadcrumbSchema = getBreadcrumbSchema([
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express Menu With Prices & Calories (2026 Guide)",
+  name: "Panda Express Menu: Prices, Calories & Nutrition (2026)",
   description:
     "Explore the latest Panda Express menu with prices, calories, entrees, sides, family meals, and healthy options. Find your favorite Panda Express dishes.",
   url: `${BASE_URL}/panda-express-menu`,

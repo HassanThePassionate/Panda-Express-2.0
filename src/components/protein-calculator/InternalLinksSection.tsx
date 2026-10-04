@@ -149,7 +149,7 @@ export const InternalLinksSection: React.FC = () => {
             </p>
           </div>
           <Link
-            href="/guides/high-proteins-meals"
+            href="/guides/panda-express-high-protein-meals"
             className="pt-3 border-t border-border/40 flex items-center text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline"
           >
             Explore High Protein Meals Guide <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />

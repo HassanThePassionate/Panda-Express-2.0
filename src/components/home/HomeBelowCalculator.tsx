@@ -269,14 +269,14 @@ export function HomeBelowCalculator() {
               <p>
                 For more detailed recommendations, see our dedicated guides for{" "}
                 <Link
-                  href="/guides/low-calories-options"
+                  href="/guides/lowest-calorie-panda-express-items"
                   className="text-primary hover:underline font-semibold"
                 >
                   lower-calorie options
                 </Link>{" "}
                 and{" "}
                 <Link
-                  href="/guides/high-proteins-meals"
+                  href="/guides/panda-express-high-protein-meals"
                   className="text-primary hover:underline font-semibold"
                 >
                   high-protein Panda Express meals
@@ -293,7 +293,7 @@ export function HomeBelowCalculator() {
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
-              Panda Express High-Protein & Low-Calorie Guides
+              Panda Express High-Protein &amp; Low-Calorie Guides
             </h2>
             <div className="text-muted-foreground text-center calculator-font text-base md:text-lg mb-8 max-w-2xl mx-auto space-y-2">
               <p className="font-semibold text-foreground">
@@ -311,7 +311,7 @@ export function HomeBelowCalculator() {
                 <div>
                   <h3 className="text-xl font-semibold text-foreground mb-2 calculator-font">
                     <Link
-                      href="/guides/high-proteins-meals"
+                      href="/guides/panda-express-high-protein-meals"
                       className="hover:text-primary hover:underline"
                     >
                       High-Protein Panda Express Meals
@@ -323,7 +323,7 @@ export function HomeBelowCalculator() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-border/40">
                   <Link
-                    href="/guides/high-proteins-meals"
+                    href="/guides/panda-express-high-protein-meals"
                     className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold hover:underline calculator-font"
                   >
                     <span>Read High-Protein Guide</span>
@@ -336,7 +336,7 @@ export function HomeBelowCalculator() {
                 <div>
                   <h3 className="text-xl font-semibold text-foreground mb-2 calculator-font">
                     <Link
-                      href="/guides/low-calories-options"
+                      href="/guides/lowest-calorie-panda-express-items"
                       className="hover:text-primary hover:underline"
                     >
                       Low-Calorie Panda Express Options
@@ -348,7 +348,7 @@ export function HomeBelowCalculator() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-border/40">
                   <Link
-                    href="/guides/low-calories-options"
+                    href="/guides/lowest-calorie-panda-express-items"
                     className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold hover:underline calculator-font"
                   >
                     <span>Read Low-Calorie Guide</span>

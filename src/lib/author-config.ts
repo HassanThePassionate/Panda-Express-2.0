@@ -8,3 +8,10 @@ export const SITE_AUTHOR = {
   photo: "/authors/ali-hassan.webp",
   photoAlt: "Ali Hassan, nutrition writer for Panda Express Nutrition Calculator",
 } as const;
+
+export const SITE_REVIEWER = {
+  name: "Rehan Hussain",
+  credentials: "Head of Research & Data Verification",
+  bio: "Rehan oversees nutritional data integrity, cross-referencing official restaurant disclosures, allergen audits, and editorial accuracy verification.",
+} as const;
+

@@ -7,9 +7,9 @@ import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Bowl Calories 2026 Every Combo Calculated",
+    title: "Panda Express Bowl Calories (2026): Every Combo Compared",
     description:
-      "A Panda Express bowl ranges from 240 to 1,310 calories depending on your choices. The lowest calorie bowl is Super Greens + Broccoli Beef at 240 calories. Full bowl, plate, and bigger plate calorie guide. Updated 2026.",
+      "A Panda Express bowl runs 240 to 1,310 calories. See the lowest calorie bowl (Super Greens + Broccoli Beef, 240 cal) and every plate combo.",
     keywords:
       "panda express bowl calories, panda express plate calories, panda express bigger plate calories, how many calories panda express bowl, panda express meal calories 2026, panda express serving size",
     canonicalPath: "/guides/panda-express-bowl-calories",
@@ -35,9 +35,9 @@ const breadcrumbSchema = {
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express Bowl Calories 2026 Every Combo Calculated",
+  name: "Panda Express Bowl Calories (2026): Every Combo Compared",
   description:
-    "Complete calorie guide for every Panda Express bowl, plate, and bigger plate combination. Includes lowest and highest calorie combos. Updated April 2026.",
+    "A Panda Express bowl runs 240 to 1,310 calories. See the lowest calorie bowl (Super Greens + Broccoli Beef, 240 cal) and every plate combo.",
   url: `${BASE_URL}/guides/panda-express-bowl-calories`,
   dateModified: new Date().toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
@@ -303,8 +303,8 @@ export default function PandaExpressBowlCaloriesPage() {
           <h2 className="text-lg font-semibold mb-4 calculator-font">Related guides</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
-              { href: "/guides/low-calories-options", label: "Lowest Calorie Panda Express Items" },
-              { href: "/guides/high-proteins-meals", label: "High Protein Panda Express Meals" },
+              { href: "/guides/lowest-calorie-panda-express-items", label: "Lowest Calorie Panda Express Items" },
+              { href: "/guides/panda-express-high-protein-meals", label: "High Protein Panda Express Meals" },
               { href: "/guides/panda-express-keto-options", label: "Panda Express Keto Options" },
               { href: "/guides/healthy-ordering-guide", label: "Healthy Ordering Guide" },
               { href: "/guides/panda-express-vs-chipotle-nutrition", label: "Panda Express vs Chipotle" },

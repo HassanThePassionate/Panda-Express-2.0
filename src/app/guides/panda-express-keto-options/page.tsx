@@ -209,8 +209,8 @@ export default function PandaExpressKetoPage() {
           <h2 className="text-lg font-semibold mb-4 calculator-font">Related guides</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
-              { href: "/guides/low-calories-options", label: "Lowest Calorie Items" },
-              { href: "/guides/high-proteins-meals", label: "High Protein Meals" },
+              { href: "/guides/lowest-calorie-panda-express-items", label: "Lowest Calorie Items" },
+              { href: "/guides/panda-express-high-protein-meals", label: "High Protein Meals" },
               { href: "/guides/healthy-ordering-guide", label: "Healthy Ordering Guide" },
               { href: "/guides/panda-express-bowl-calories", label: "Bowl Calories Guide" },
               { href: "/panda-express-allergen-menu", label: "Allergen Information" },

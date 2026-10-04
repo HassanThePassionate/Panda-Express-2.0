@@ -287,13 +287,13 @@ export const Navbar = () => {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/guides/low-calories-options" className="cursor-pointer">
-                    Low Calories Options
+                  <Link href="/guides/lowest-calorie-panda-express-items" className="cursor-pointer">
+                    Lowest Calorie Items
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/guides/high-proteins-meals" className="cursor-pointer">
-                    High Proteins Meals
+                  <Link href="/guides/panda-express-high-protein-meals" className="cursor-pointer">
+                    High Protein Meals
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -477,28 +477,28 @@ export const Navbar = () => {
                   Healthy Ordering Guide
                 </Link>
                 <Link
-                  href="/guides/low-calories-options"
+                  href="/guides/lowest-calorie-panda-express-items"
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    pathname === "/guides/low-calories-options"
+                    pathname === "/guides/lowest-calorie-panda-express-items"
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
-                  Low Calories Options
+                  Lowest Calorie Items
                 </Link>
                 <Link
-                  href="/guides/high-proteins-meals"
+                  href="/guides/panda-express-high-protein-meals"
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "flex items-center gap-3 px-4 py-2 rounded-xl text-sm font-medium transition-all",
-                    pathname === "/guides/high-proteins-meals"
+                    pathname === "/guides/panda-express-high-protein-meals"
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
-                  High Proteins Meals
+                  High Protein Meals
                 </Link>
                 <Link
                   href="/guides/panda-express-bowl-calories"

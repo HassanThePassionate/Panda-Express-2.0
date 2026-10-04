@@ -595,9 +595,9 @@ function resourceLinks(item: MenuItem): MenuItemResourceLink[] {
     links.push({ href: "/panda-express-allergen-menu", label: "Allergen Menu" });
   }
   if (item.protein >= 20 && isEntree(item)) {
-    links.push({ href: "/guides/high-proteins-meals", label: "High Protein Meals Guide" });
+    links.push({ href: "/guides/panda-express-high-protein-meals", label: "High Protein Meals Guide" });
   } else if (isSide(item) && item.calories >= 400) {
-    links.push({ href: "/guides/low-calories-options", label: "Low Calorie Options Guide" });
+    links.push({ href: "/guides/lowest-calorie-panda-express-items", label: "Low Calorie Options Guide" });
   }
   links.push({ href: "/data-sources", label: "Data Sources" });
   return links;

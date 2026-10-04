@@ -21,6 +21,8 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { getCategoryColor } from "@/data/menuData";
 import { generateMenuItemArticle, getComparableItems } from "@/lib/menu-item/generateMenuItemArticle";
 import { MenuItemArticle } from "@/components/marketing-pages/MenuItemArticle";
+import { PopularLinks } from "@/components/PopularLinks";
+import { LINK_SETS } from "@/lib/seo/internalLinks";
 
 type MenuItemClientProps = {
   id: string;
@@ -436,6 +438,8 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               </div>
             </motion.div>
           )}
+
+          <PopularLinks links={LINK_SETS.itemPage} />
         </section>
       </main>
 

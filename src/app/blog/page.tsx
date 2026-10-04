@@ -12,6 +12,8 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getPosts } from "@/lib/queries/getPosts";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PopularLinks } from "@/components/PopularLinks";
+import { LINK_SETS } from "@/lib/seo/internalLinks";
 import {
   filterBlogPosts,
   normalizeBlogCategoryParam,
@@ -21,7 +23,7 @@ export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Nutrition Blog — Calorie Guides & Healthy Eating Tips",
+    title: "Panda Express Nutrition Blog: Calorie Guides & Healthy Tips",
     description:
       "Read expert guides on Panda Express calories, healthiest menu options, allergen tips, and macro tracking. Updated for 2026.",
     keywords: "panda express blog, nutrition articles, healthy eating tips",
@@ -45,7 +47,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     { name: "Blog", url: currentUrl },
   ]);
   const webPageLd = getWebPageSchema(
-    "Blog | Panda Express Nutrition Guide",
+    "Panda Express Nutrition Blog: Calorie Guides & Healthy Tips",
     "Read articles about Panda Express nutrition, healthy eating tips, and menu insights.",
     currentUrl,
   );
@@ -99,6 +101,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             </div>
           </section>
           <PageFaqSection items={BLOG_FAQS} />
+          <div className="container px-4 md:px-6 pb-12">
+            <PopularLinks links={LINK_SETS.blogIndex} />
+          </div>
         </main>
         <Footer />
       </div>

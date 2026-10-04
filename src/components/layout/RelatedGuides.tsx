@@ -16,7 +16,7 @@ export function RelatedGuides({ currentPath, limit = 4 }: RelatedGuidesProps) {
   if (guides.length === 0) return null;
 
   return (
-    <aside className="rounded-2xl border border-border/60 bg-card p-5 md:p-6 not-prose">
+    <div className="rounded-2xl border border-border/60 bg-card p-5 md:p-6 not-prose" data-no-toc="true">
       <div className="flex items-center gap-2 mb-4">
         <BookOpen className="h-5 w-5 text-primary shrink-0" aria-hidden />
         <h2 className="text-lg font-bold text-foreground calculator-font">
@@ -41,6 +41,6 @@ export function RelatedGuides({ currentPath, limit = 4 }: RelatedGuidesProps) {
       >
         Browse all guides
       </Link>
-    </aside>
+    </div>
   );
 }

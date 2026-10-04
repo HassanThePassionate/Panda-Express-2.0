@@ -781,7 +781,7 @@ export default function ProteinCalculatorPage() {
               </Link>
 
               <Link
-                href="/guides/high-proteins-meals"
+                href="/guides/panda-express-high-protein-meals"
                 className="group p-4 rounded-xl border border-border/70 bg-card hover:bg-muted/40 hover:border-primary/40 transition-all"
               >
                 <div className="flex items-center justify-between mb-2">

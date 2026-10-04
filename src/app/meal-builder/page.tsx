@@ -42,6 +42,30 @@ const howToSchema = getHowToSchema(
   })),
 );
 
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Panda Express Meal Builder",
+  url: `${BASE_URL}/meal-builder`,
+  applicationCategory: "HealthApplication",
+  operatingSystem: "All",
+  browserRequirements: "Requires JavaScript. Requires HTML5.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  description:
+    "Combine sides and entrées to see the full nutritional breakdown for your whole Panda Express tray. Bowl, plate, bigger plate, family tray & custom options. Free, no sign-up.",
+  featureList: [
+    "Panda Express interactive meal and tray builder",
+    "Bowl, Plate, and Bigger Plate combo calculator",
+    "Live nutrition calculation: calories, protein, carbs, fat, and sodium",
+    "Custom side and entrée portion adjustments",
+    "Printable meal summary export",
+  ],
+};
+
 export default function MealBuilderPage() {
   return (
     <>
@@ -56,6 +80,10 @@ export default function MealBuilderPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
       />
 
       <div className="min-h-screen flex flex-col bg-background">

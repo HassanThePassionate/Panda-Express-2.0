@@ -125,12 +125,35 @@ export default function PandaExpressCubMealCalculatorPage() {
     })),
   };
 
+  const webAppSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Panda Express Cub Meal Calculator",
+    url: currentUrl,
+    applicationCategory: "HealthApplication",
+    operatingSystem: "All",
+    browserRequirements: "Requires JavaScript. Requires HTML5.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    description: pageDescription,
+    featureList: [
+      "Panda Express kids meal and Cub Meal calorie calculator",
+      "Junior entrée, side, fruit, and drink nutrition tracking",
+      "Allergen and ingredient breakdown for kids meals",
+      "Healthy dining choices for children at Panda Express",
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
       <Navbar />
       <main className="flex-1">
         <header className="py-12 md:py-16 bg-gradient-to-br from-background via-muted/30 to-background">

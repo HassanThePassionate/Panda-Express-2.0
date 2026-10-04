@@ -40,6 +40,11 @@ export function StickyTableOfContents({
     const usedIds = new Set<string>();
 
     headings.forEach((heading) => {
+      // Exclude headings that belong to cards, CTAs, footers, or non-article blocks
+      if (heading.closest(".not-prose, .no-toc, [data-no-toc], footer, nav, aside")) {
+        return;
+      }
+
       const level = heading.tagName === "H2" ? 2 : 3;
       const label = heading.textContent?.trim() ?? "";
       if (!label) return;
@@ -87,7 +92,7 @@ export function StickyTableOfContents({
     <nav
       aria-label="Table of contents"
       className={cn(
-        "hidden xl:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto custom-scrollbar",
+        "w-full",
         className,
       )}
     >

@@ -14,6 +14,8 @@ import {
   getFaqPageSchema,
 } from "@/lib/seo/schemas";
 import { SITE_AUTHOR } from "@/lib/author-config";
+import { PopularLinks } from "@/components/PopularLinks";
+import { LINK_SETS } from "@/lib/seo/internalLinks";
 import type { Post } from "@/lib/types";
 import {
   estimateWordCountFromBody,
@@ -140,6 +142,12 @@ export default async function BlogPostPage({
       ? getFaqPageSchema(post.faqs)
       : null;
 
+  const isDietGuide =
+    params.slug === "panda-express-gluten-free-guide-2026-what-you-can-and-cannot-eat" ||
+    params.slug === "panda-express-vegan-and-vegetarian-options-2026-the-complete-guide" ||
+    params.slug.includes("gluten") ||
+    params.slug.includes("vegan");
+
   return (
     <>
       <script
@@ -161,6 +169,11 @@ export default async function BlogPostPage({
         <main className="flex-1">
           <section className="bg-gradient-to-br from-primary/10 via-background to-muted/30 py-8 md:py-10">
             <BlogPostArticle post={post} relatedPosts={relatedPosts} />
+            {isDietGuide && (
+              <div className="container max-w-4xl mx-auto px-4 mt-8">
+                <PopularLinks links={LINK_SETS.dietGuides} />
+              </div>
+            )}
           </section>
           <BlogPostClient shareUrl={canonical} shareTitle={post.title} />
         </main>

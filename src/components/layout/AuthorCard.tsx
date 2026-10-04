@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SITE_AUTHOR } from "@/lib/author-config";
+import { SITE_AUTHOR, SITE_REVIEWER } from "@/lib/author-config";
 import { cn } from "@/lib/utils";
 
 type AuthorCardProps = {
@@ -38,11 +38,17 @@ export function AuthorCard({ variant = "compact", className }: AuthorCardProps) 
             <p className="text-muted-foreground calculator-font text-base leading-relaxed mt-4">
               {SITE_AUTHOR.bio}
             </p>
+            <div className="mt-4 pt-3 border-t border-border/50 flex flex-wrap items-center gap-2 text-xs text-muted-foreground calculator-font">
+              <span className="font-semibold text-foreground">Editorial review:</span>
+              <span>
+                Verified by <Link href="/about" className="font-medium text-foreground hover:underline">{SITE_REVIEWER.name}</Link> ({SITE_REVIEWER.credentials}) against official Panda Express nutrition statements.
+              </span>
+            </div>
             <Link
               href="/about"
-              className="inline-block mt-4 text-sm font-semibold text-primary hover:underline calculator-font"
+              className="inline-block mt-3 text-sm font-semibold text-primary hover:underline calculator-font"
             >
-              More about our team →
+              More about our team &amp; data methodology →
             </Link>
           </div>
         </div>

@@ -24,7 +24,7 @@ export const FoodProteinInternalLinks: React.FC = () => {
     },
     {
       title: "High-Protein Meals Guide",
-      href: "/guides/high-proteins-meals",
+      href: "/guides/panda-express-high-protein-meals",
       description:
         "Full nutritional breakdown and rankings of the highest protein Panda Express dishes, including Grilled Teriyaki Chicken, String Bean Chicken Breast, and high-protein combos.",
       icon: Sparkles,
