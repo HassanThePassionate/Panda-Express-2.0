@@ -25,7 +25,7 @@ export const AllergenFilter = ({ excluded, onChange }: AllergenFilterProps) => {
   const clearAll = () => onChange([]);
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"

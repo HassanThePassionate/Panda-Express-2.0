@@ -195,7 +195,7 @@ export const Navbar = () => {
             </Link>
 
             {/* Calculators & Tools Dropdown */}
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
@@ -257,7 +257,7 @@ export const Navbar = () => {
             </DropdownMenu>
 
             {/* Nutrition Guides Dropdown */}
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
