@@ -41,7 +41,7 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-foreground/15 backdrop-blur-md border border-primary-foreground/20 text-sm font-semibold mb-6 calculator-font shadow-lg">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-foreground/15 backdrop-blur-md border border-primary-foreground/20 text-sm font-semibold mb-6 calculator-font">
               <div>
                 <Sparkles className="h-4 w-4 text-accent" />
               </div>
@@ -54,26 +54,20 @@ export const HeroSection = () => {
             >
               Panda Express{" "}
               <span className="relative inline-block">
-                <span className="relative z-10">Calorie</span>
+                <span className="relative z-10">Nutrition</span>
               </span>{" "}
               <span>
-                & <span className="text-accent">Nutrition</span> Calculator
+                Calculator <span className="text-accent">2026</span>
               </span>
             </h1>
 
-            <div className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed space-y-3">
-              <p>
-                Build your Panda Express meal and instantly calculate calories,
-                protein, carbs, fat, sugar, and sodium. Add entrées, sides,
-                drinks, and extras to see the combined nutrition totals for your
-                complete order.
-              </p>
-              <p className="text-[15px] text-primary-foreground/80">
-                Nutrition information is based on published Panda Express
-                nutrition data. Menu items, recipes, serving sizes, and
-                availability may change.
-              </p>
-            </div>
+            <p className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
+              The Panda Express Nutrition Calculator helps you quickly check the
+              calories, protein, fat, and sodium in your meal, including Panda
+              Plate calories. Choose your menu items to see your nutrition
+              totals right away. This easy tool can guide you to healthier
+              choices before you order.
+            </p>
 
             <div
               className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 sm:gap-x-3 gap-y-2 text-sm sm:text-[15px] font-semibold text-primary-foreground/95 calculator-font mb-8 max-w-xl mx-auto lg:mx-0"
@@ -121,7 +115,7 @@ export const HeroSection = () => {
               <Button
                 size="lg"
                 onClick={scrollToCalculator}
-                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 rounded-xl h-16 px-10 text-lg font-bold shadow-2xl hover:shadow-primary-foreground/50 transition-all calculator-font group"
+                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 rounded-xl h-16 px-10 text-lg font-bold shadow-2xl hover:shadow-primary-foreground/50 transition-all calculator-font"
               >
                 <Calculator className="h-5 w-5" />
                 <span>Start Calculating</span>
@@ -134,7 +128,7 @@ export const HeroSection = () => {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 rounded-xl h-16 px-10 text-lg font-semibold backdrop-blur-sm calculator-font text-black"
+                className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 rounded-xl h-16 px-10 text-lg font-semibold backdrop-blur-sm calculator-font"
               >
                 <Link
                   href="/panda-express-allergen-menu"
