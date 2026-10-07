@@ -128,7 +128,7 @@ export const HeroSection = () => {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 rounded-xl h-16 px-10 text-lg font-semibold backdrop-blur-sm calculator-font"
+                className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 rounded-xl h-16 px-10 text-lg font-semibold backdrop-blur-sm calculator-font text-black"
               >
                 <Link
                   href="/panda-express-allergen-menu"
