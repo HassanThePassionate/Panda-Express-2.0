@@ -17,9 +17,9 @@ import { LINK_SETS } from "@/lib/seo/internalLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Nutrition Facts & Calorie Calculator (2026)",
+   title: "Panda Express Nutrition Calculator: Calories & Allergens",
     description:
-      "Panda Express nutrition facts for every item. Build your Bowl, Plate or Bigger Plate and total calories, protein, carbs, fat and sodium. Free, no sign-up.",
+      "Build your Panda Express meal and see total calories, protein, carbs, fat and allergens. Covers Bowls, Plates, Bigger Plates and Cub Meals. Free, no sign-up.",
     keywords:
       "Panda Express calorie calculator, Panda Express nutrition calculator, Panda Express calories, Orange Chicken calories, Panda Express macros, Panda Express allergens, Panda Express menu nutrition facts",
     canonicalPath: "/",
