@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { scrollToFAQ } from "@/utils/scrollToFAQ";
@@ -10,10 +11,35 @@ import {
   TRUST_LINKS,
 } from "@/lib/site-config";
 
+declare global {
+  interface Window {
+    adsbygoogle?: Record<string, unknown>[];
+  }
+}
+
 export const Footer = () => {
+  const adRef = useRef<HTMLModElement>(null);
+
+  useEffect(() => {
+    if (adRef.current) {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    }
+  }, []);
+
   return (
     <footer className="bg-foreground text-background py-12 mt-auto" role="contentinfo">
       <div className="container">
+        <div className="mb-8">
+          <ins
+            ref={adRef}
+            className="adsbygoogle"
+            style={{ display: "block" }}
+            data-ad-client="ca-pub-6381696598176699"
+            data-ad-slot="5893520075"
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+        </div>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {/* Brand info */}
           <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
