@@ -377,9 +377,9 @@ export function generateFoodEquivalents(
   // - Sweet Potato: 1 medium (150g) = 2g protein, 26g carbs, 0.2g fat
   // - Avocado: 1 medium = 3g protein, 12g carbs, 21g healthy fat
   // - Panda Grilled Teriyaki Chicken: 1 entree (6oz) = 36g protein, 8g carbs, 13g fat
-  // - Panda Orange Chicken: 1 entree (5.7oz) = 25g protein, 51g carbs, 23g fat
-  // - Panda Super Greens: 1 side (7oz) = 6g protein, 10g carbs, 3g fat, 90 kcal
-  // - Panda Steamed White Rice: 1 side (8.1oz) = 7g protein, 85g carbs, 0.5g fat
+  // - Panda Orange Chicken: 1 entree (5.7oz) = 14g protein, 45g carbs, 18g fat, 380 kcal
+  // - Panda Super Greens: 1 side (8.6oz) = 4g protein, 16g carbs, 0.5g fat, 80 kcal
+  // - Panda Steamed White Rice: 1 side (8.1oz) = 7g protein, 87g carbs, 0g fat, 380 kcal
 
   const items: FoodEquivalentItem[] = [
     {
@@ -430,23 +430,23 @@ export function generateFoodEquivalents(
       id: "px-super-greens",
       name: "Panda Express Super Greens",
       category: "panda",
-      servingDescription: "1 side serving (7.0 oz broccoli, kale, cabbage)",
-      macroContribution: { protein: 6, carbs: 10, fat: 3 },
+      servingDescription: "1 side serving (8.6 oz)",
+      macroContribution: { protein: 4, carbs: 16, fat: 0.5 },
       primaryMacro: "carbs",
-      servingsNeeded: Math.round((carbsGrams / 10) * 10) / 10,
-      servingsText: `~${(carbsGrams / 10).toFixed(1)} sides`,
-      note: "Nutrient-dense, low calorie fiber boost (90 kcal)",
+      servingsNeeded: Math.round((carbsGrams / 16) * 10) / 10,
+      servingsText: `~${(carbsGrams / 16).toFixed(1)} sides`,
+      note: "Nutrient-dense, low calorie fiber boost (80 kcal)",
     },
     {
       id: "px-orange-chicken",
       name: "Panda Express Orange Chicken",
       category: "panda",
       servingDescription: "1 entree portion (5.7 oz)",
-      macroContribution: { protein: 25, carbs: 51, fat: 23 },
+      macroContribution: { protein: 14, carbs: 45, fat: 18 },
       primaryMacro: "protein",
-      servingsNeeded: Math.round((proteinGrams / 25) * 10) / 10,
-      servingsText: `~${(proteinGrams / 25).toFixed(1)} entrees`,
-      note: "Popular classic dish providing 25g protein & 51g carbs (490 kcal)",
+      servingsNeeded: Math.round((proteinGrams / 14) * 10) / 10,
+      servingsText: `~${(proteinGrams / 14).toFixed(1)} entrees`,
+      note: "Popular classic dish providing 14g protein & 45g carbs (380 kcal)",
     },
     {
       id: "large-eggs",

@@ -55,7 +55,7 @@ export const ALLERGEN_FAQS: PageFaq[] = [
   {
     question: "Does Panda Express Orange Chicken contain allergens?",
     answer:
-      "Panda Express Orange Chicken contains wheat and soy allergens. It is not suitable for people with gluten intolerance or soy allergies. Always check the current allergen guide as recipes may change.",
+      "Panda Express Orange Chicken contains wheat, soy, egg, and milk allergens. It is not suitable for people with wheat, soy, egg, or dairy allergies. Always check the official allergen guide as recipes may change.",
   },
   {
     question: "What are the top 9 allergens found in Panda Express food?",

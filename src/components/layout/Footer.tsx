@@ -21,8 +21,16 @@ export const Footer = () => {
   const adRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
-    if (adRef.current) {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    try {
+      if (
+        adRef.current &&
+        !adRef.current.getAttribute("data-adsbygoogle-status") &&
+        adRef.current.children.length === 0
+      ) {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      }
+    } catch {
+      // Ignore if AdSense was already pushed or element is already filled
     }
   }, []);
 

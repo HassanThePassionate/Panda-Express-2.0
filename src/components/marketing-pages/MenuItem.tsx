@@ -319,6 +319,54 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
                     )}
                   </div>
                 </div>
+                {item.saturatedFat !== undefined && (
+                  <div className="flex justify-between items-center py-2 pl-4 border-b border-border/30 text-sm">
+                    <span className="text-muted-foreground calculator-font">
+                      Saturated Fat
+                    </span>
+                    <span className="font-medium text-foreground calculator-font">
+                      {item.saturatedFat}g
+                    </span>
+                  </div>
+                )}
+                {item.transFat !== undefined && (
+                  <div className="flex justify-between items-center py-2 pl-4 border-b border-border/30 text-sm">
+                    <span className="text-muted-foreground calculator-font">
+                      Trans Fat
+                    </span>
+                    <span className="font-medium text-foreground calculator-font">
+                      {item.transFat}g
+                    </span>
+                  </div>
+                )}
+                {item.cholesterol !== undefined && (
+                  <div className="flex justify-between items-center py-3 border-b border-border/40">
+                    <span className="text-muted-foreground calculator-font">
+                      Cholesterol
+                    </span>
+                    <span className="font-bold text-foreground calculator-font">
+                      {item.cholesterol}mg
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center py-3 border-b border-border/40">
+                  <span className="text-muted-foreground calculator-font">
+                    Sodium
+                  </span>
+                  <span className="font-bold text-foreground calculator-font">
+                    {item.sodium}mg
+                  </span>
+                </div>
+                {item.dietaryFiber !== undefined && (
+                  <div className="flex justify-between items-center py-2 pl-4 border-b border-border/30 text-sm">
+                    <span className="text-muted-foreground calculator-font">
+                      Dietary Fiber
+                    </span>
+                    <span className="font-medium text-foreground calculator-font">
+                      {item.dietaryFiber}g
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center py-3">
                   <span className="text-muted-foreground calculator-font">
                     Sugars

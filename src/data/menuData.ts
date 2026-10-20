@@ -48,6 +48,11 @@ export interface MenuItem {
   sugars: number;
   allergens: Allergen[];
   image?: string;
+  caloriesFromFat?: number;
+  saturatedFat?: number;
+  transFat?: number;
+  cholesterol?: number;
+  dietaryFiber?: number;
 }
 
 // Transform new data format to old format
@@ -92,6 +97,11 @@ export const menuItems: MenuItem[] = items.map((item) => {
     sugars: item.sugars_g,
     allergens,
     image: item.image,
+    caloriesFromFat: item.calories_from_fat,
+    saturatedFat: item.saturated_fat_g,
+    transFat: item.trans_fat_g,
+    cholesterol: item.cholesterol_mg,
+    dietaryFiber: item.dietary_fiber_g,
   };
 });
 

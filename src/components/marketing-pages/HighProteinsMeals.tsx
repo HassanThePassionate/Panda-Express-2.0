@@ -57,7 +57,7 @@ const COMBOS_40G_PLUS: ComboBlueprint[] = [
     title: "Grilled chicken + noodles",
     pattern: "Plate (entrée + noodle side)",
     itemIds: ["grilled-teriyaki-chicken", "chow-mein"],
-    note: "Grilled Teriyaki Chicken (33g) plus Chow Mein (15g) lands in the high 40s — great when you want extra training fuel.",
+    note: "Grilled Teriyaki Chicken (36g) plus Chow Mein (13g) lands at 49g — great when you want extra training fuel.",
   },
   {
     title: "Balanced grilled plate",

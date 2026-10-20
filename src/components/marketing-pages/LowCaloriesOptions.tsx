@@ -54,7 +54,7 @@ const MEAL_UNDER_BUDGETS: MealBudgetRow[] = [
     maxCalories: 400,
     title: "High protein lunch that feels light",
     pattern: "1 entrée + vegetable entrée portion",
-    itemIds: ["grilled teriyaki-chicken", "super greens entree"],
+    itemIds: ["grilled-teriyaki-chicken", "super-greens-entree"],
     strategy:
       "Grilled Teriyaki Chicken plus Super Greens Entree keeps calories in the mid-300s while still delivering strong protein ideal when you want a single wok item plus greens without rice or noodles.",
   },
@@ -62,7 +62,7 @@ const MEAL_UNDER_BUDGETS: MealBudgetRow[] = [
     maxCalories: 550,
     title: "Balanced surf and wok plate",
     pattern: "2 lighter entrées + greens side",
-    itemIds: ["string bean chicken-breast", "wok fired shrimp", "super-greens"],
+    itemIds: ["string-bean-chicken-breast", "wok-fired-shrimp", "super-greens"],
     strategy:
       "Stacking two lean proteins with the full Super Greens side lands in the low 500s. Skip chow mein or fried rice here so sodium and oil stay easier to manage.",
   },
@@ -78,7 +78,10 @@ const MEAL_UNDER_BUDGETS: MealBudgetRow[] = [
 
 function resolveMealItems(ids: string[]): { items: MenuItem[]; totalCalories: number } {
   const items = ids
-    .map((id) => menuItems.find((m) => m.id === id))
+    .map((id) => {
+      const normalizedId = id.trim().toLowerCase().replace(/\s+/g, "-");
+      return menuItems.find((m) => m.id === id || m.id === normalizedId);
+    })
     .filter((m): m is MenuItem => Boolean(m));
   const totalCalories = items.reduce((sum, m) => sum + m.calories, 0);
   return { items, totalCalories };
