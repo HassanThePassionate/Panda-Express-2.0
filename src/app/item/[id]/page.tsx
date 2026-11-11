@@ -22,10 +22,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string } | Promise<{ id: string }>;
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const resolved = await params;
-  const item = getItemById(resolved.id);
+  const { id } = await params;
+  const item = getItemById(id);
   if (!item) notFound();
   return buildItemMetadata({
     slug: item.id,
@@ -37,9 +37,14 @@ export async function generateMetadata({
   });
 }
 
-export default function MenuItemPage({ params }: { params: { id: string } }) {
-  const item = getItemById(params.id);
-  const currentUrl = `${BASE_URL}/item/${params.id}`;
+export default async function MenuItemPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const item = getItemById(id);
+  const currentUrl = `${BASE_URL}/item/${id}`;
   const pageTitle = item
     ? `Panda Express ${item.name} Nutrition Facts`
     : "Menu Item Not Found | Panda Express Nutrition Calculator";
@@ -118,7 +123,7 @@ export default function MenuItemPage({ params }: { params: { id: string } }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
         />
       ))}
-      <MenuItem id={params.id} />
+      <MenuItem id={id} />
     </>
   );
 }

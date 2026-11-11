@@ -53,9 +53,10 @@ function postExcerpt(post: Post): string {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
   if (!post) {
     return {
       title: "Post not found | PandaExpressNutritionCalcu",
@@ -75,7 +76,7 @@ export async function generateMetadata({
     title: post.metaTitle || post.title,
     description: excerpt,
     keywords: post.categories?.map((c) => c.title),
-    canonicalPath: `/blog/${params.slug}`,
+    canonicalPath: `/blog/${slug}`,
     ogType: "article",
     ogImage,
   });
@@ -84,9 +85,10 @@ export async function generateMetadata({
 export default async function BlogPostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
   if (!post) {
     notFound();
   }
@@ -104,7 +106,7 @@ export default async function BlogPostPage({
     })
     .slice(0, 3);
 
-  const canonical = `${BASE_URL}/blog/${params.slug}`;
+  const canonical = `${BASE_URL}/blog/${slug}`;
   const title = post.metaTitle || post.title || "Blog Post";
   const description = getPostExcerpt(post);
   const ogImage =
@@ -143,10 +145,10 @@ export default async function BlogPostPage({
       : null;
 
   const isDietGuide =
-    params.slug === "panda-express-gluten-free-guide-2026-what-you-can-and-cannot-eat" ||
-    params.slug === "panda-express-vegan-and-vegetarian-options-2026-the-complete-guide" ||
-    params.slug.includes("gluten") ||
-    params.slug.includes("vegan");
+    slug === "panda-express-gluten-free-guide-2026-what-you-can-and-cannot-eat" ||
+    slug === "panda-express-vegan-and-vegetarian-options-2026-the-complete-guide" ||
+    slug.includes("gluten") ||
+    slug.includes("vegan");
 
   return (
     <>
