@@ -37,11 +37,11 @@ export const HeroSection = () => {
         />
       </div>
 
-      <div className="container relative py-20 md:py-28 lg:py-36">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container relative py-12 sm:py-16 md:py-24 lg:py-32 px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Content */}
           <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-foreground/15 backdrop-blur-md border border-primary-foreground/20 text-sm font-semibold mb-6 calculator-font">
+            <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-primary-foreground/15 backdrop-blur-md border border-primary-foreground/20 text-xs sm:text-sm font-semibold mb-4 sm:mb-6 calculator-font">
               <div>
                 <Sparkles className="h-4 w-4 text-accent" />
               </div>
@@ -49,8 +49,7 @@ export const HeroSection = () => {
             </div>
 
             <h1
-              className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 calculator-font"
-              style={{ lineHeight: "1.3" }}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 sm:mb-6 calculator-font leading-tight"
             >
               Panda Express{" "}
               <span className="relative inline-block">
@@ -61,7 +60,7 @@ export const HeroSection = () => {
               </span>
             </h1>
 
-            <p className="text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
+            <p className="text-sm sm:text-base md:text-[17px] text-pretty text-primary-foreground/90 mb-6 max-w-xl mx-auto lg:mx-0 calculator-font leading-relaxed">
               The Panda Express Nutrition Calculator helps you quickly check the
               calories, protein, fat, and sodium in your meal, including Panda
               Plate calories. Choose your menu items to see your nutrition
@@ -70,7 +69,7 @@ export const HeroSection = () => {
             </p>
 
             <div
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 sm:gap-x-3 gap-y-2 text-sm sm:text-[15px] font-semibold text-primary-foreground/95 calculator-font mb-8 max-w-xl mx-auto lg:mx-0"
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 sm:gap-x-3 gap-y-2 text-xs sm:text-sm md:text-[15px] font-semibold text-primary-foreground/95 calculator-font mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0"
               aria-label="Free to use, no sign-up required, source-backed nutrition data"
             >
               <span className="inline-flex items-center gap-1.5 shrink-0">
@@ -111,11 +110,11 @@ export const HeroSection = () => {
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
               <Button
                 size="lg"
                 onClick={scrollToCalculator}
-                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 rounded-xl h-16 px-10 text-lg font-bold shadow-2xl hover:shadow-primary-foreground/50 transition-all calculator-font"
+                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 rounded-xl h-12 sm:h-14 md:h-16 px-6 sm:px-8 md:px-10 text-base sm:text-lg font-bold shadow-xl transition-all calculator-font cursor-pointer"
               >
                 <Calculator className="h-5 w-5" />
                 <span>Start Calculating</span>
@@ -128,7 +127,7 @@ export const HeroSection = () => {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 rounded-xl h-16 px-10 text-lg font-semibold backdrop-blur-sm calculator-font text-black"
+                className="border-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground rounded-xl h-12 sm:h-14 md:h-16 px-6 sm:px-8 md:px-10 text-base sm:text-lg font-semibold backdrop-blur-sm calculator-font bg-transparent"
               >
                 <Link
                   href="/panda-express-allergen-menu"

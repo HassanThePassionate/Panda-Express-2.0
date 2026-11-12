@@ -130,8 +130,8 @@ export default function MealBuilderClient() {
 
   return (
     <>
-      <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
-        <div className="lg:col-span-2 space-y-4 md:space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 min-w-0 w-full">
+        <div className="lg:col-span-2 space-y-4 md:space-y-6 min-w-0 w-full">
           <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-5 space-y-4">
             <MealFormatPicker selected={format} onChange={handleFormatChange} />
           </div>

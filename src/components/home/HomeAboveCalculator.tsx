@@ -2,10 +2,10 @@
 export function HomeAboveCalculator() {
   return (
     <>
-      <section className="py-12 mt-20 bg-background">
-        <div className="container">
+      <section className="py-8 md:py-12 mt-4 md:mt-8 bg-background">
+        <div className="container px-4 sm:px-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center calculator-font">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 sm:mb-6 text-center calculator-font">
               What Is the Panda Express Calorie & Nutrition Calculator?
             </h2>
             <div className="mb-6 cursor-pointer">

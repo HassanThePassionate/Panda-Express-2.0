@@ -35,7 +35,7 @@ export const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-foreground text-background py-12 mt-auto" role="contentinfo">
+    <footer className="bg-foreground text-background py-12 pb-28 lg:pb-12 mt-auto" role="contentinfo">
       <div className="container">
         <div className="mb-8">
           <ins

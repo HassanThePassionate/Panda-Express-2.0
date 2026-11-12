@@ -99,17 +99,17 @@ export default function HomePageClient({ initialCategory = "All" }: HomePageClie
 
   return (
     <>
-      <div className="grid lg:grid-cols-3 gap-4 md:gap-6">
-        <div className="lg:col-span-2 space-y-4 md:space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 min-w-0 w-full">
+        <div className="lg:col-span-2 space-y-4 md:space-y-6 min-w-0 w-full">
           <Link
             href="/meal-builder"
-            className="flex items-center justify-between gap-3 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/5 rounded-2xl border border-primary/20 shadow-soft p-4 md:p-5 hover:border-primary/40 transition-colors group"
+            className="flex items-center justify-between gap-3 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/5 rounded-2xl border border-primary/20 shadow-soft p-3.5 sm:p-4 md:p-5 hover:border-primary/40 transition-colors group min-w-0 w-full"
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="p-2.5 rounded-xl bg-primary/15 shrink-0">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="p-2 sm:p-2.5 rounded-xl bg-primary/15 shrink-0">
                 <UtensilsCrossed className="h-5 w-5 text-primary" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="text-sm md:text-base font-semibold text-foreground calculator-font">
                   New: Meal Builder
                 </p>
@@ -121,8 +121,8 @@ export default function HomePageClient({ initialCategory = "All" }: HomePageClie
             <ArrowRight className="h-5 w-5 text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />
           </Link>
 
-          <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-4 md:p-5 space-y-4">
-            <h3 className="text-lg md:text-xl font-semibold text-foreground calculator-font">
+          <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-3.5 sm:p-4 md:p-5 space-y-4 min-w-0 w-full">
+            <h3 className="text-base sm:text-lg md:text-xl font-semibold text-foreground calculator-font">
               Calculate Calories for Bowls, Plates & All Menu Items
             </h3>
             <SearchBar value={search} onChange={setSearch} />
@@ -146,23 +146,23 @@ export default function HomePageClient({ initialCategory = "All" }: HomePageClie
               </button>
             </div>
 
-            <h3 className="text-base md:text-lg font-semibold mb-3 md:mb-4 mt-4 md:mt-6 text-foreground calculator-font">
+            <h3 className="text-sm sm:text-base md:text-lg font-semibold mb-2.5 sm:mb-3 md:mb-4 mt-3 sm:mt-4 md:mt-6 text-foreground calculator-font">
               Filter by Nutrition Values
             </h3>
             <CategoryFilter selected={category} onChange={setCategory} />
           </div>
 
-          <div className="min-w-0 bg-card rounded-2xl border border-border/60 shadow-soft p-3 md:p-4 lg:p-5 overflow-hidden">
-            <div className="flex items-center justify-between mb-3 md:mb-4 px-1">
+          <div className="min-w-0 bg-card rounded-2xl border border-border/60 shadow-soft p-3 sm:p-4 lg:p-5 overflow-hidden w-full">
+            <div className="flex items-center justify-between mb-3 md:mb-4 px-0.5">
               <h2 className="text-base md:text-lg lg:text-xl font-semibold text-foreground calculator-font">
                 {category === "All" ? "All Dishes" : category}
               </h2>
-              <span className="text-xs md:text-sm text-muted-foreground calculator-font">
+              <span className="text-xs md:text-sm text-muted-foreground calculator-font font-medium">
                 {filteredItems.length} items
               </span>
             </div>
 
-            <div className="px-1 md:px-0">
+            <div className="w-full min-w-0">
               <MenuTable
                 items={filteredItems}
                 selectedItems={selectedItems}

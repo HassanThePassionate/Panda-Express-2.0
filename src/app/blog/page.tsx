@@ -82,7 +82,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           </section>
 
           <section className="container px-4 md:px-6 pb-16 md:pb-24">
-            <div className="grid lg:grid-cols-[1fr_240px] gap-10">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-10 min-w-0 w-full">
               <div>
                 <Suspense
                   fallback={
