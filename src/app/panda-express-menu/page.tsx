@@ -125,8 +125,8 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "510 calories",
-            proteinContent: "18g",
+            calories: "560 calories",
+            proteinContent: "19g",
           },
         },
         {
