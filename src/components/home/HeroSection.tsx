@@ -212,7 +212,7 @@ export const HeroSection = () => {
                         stiffness: 200,
                       }}
                     >
-                      510
+                      560
                     </motion.p>
                     <p className="text-xs text-muted-foreground calculator-font font-medium">
                       Calories
@@ -256,7 +256,7 @@ export const HeroSection = () => {
                         stiffness: 200,
                       }}
                     >
-                      26g
+                      19g
                     </motion.p>
                     <p className="text-xs text-muted-foreground calculator-font font-medium">
                       Protein
@@ -362,7 +362,7 @@ export const HeroSection = () => {
                         Orange Chicken
                       </p>
                       <p className="text-sm text-muted-foreground calculator-font">
-                        510 cal • 26g protein
+                        560 cal • 19g protein
                       </p>
                     </div>
                   </motion.div>
@@ -389,7 +389,7 @@ export const HeroSection = () => {
                         Chow Mein
                       </p>
                       <p className="text-sm text-muted-foreground calculator-font">
-                        600 cal • 15g protein
+                        520 cal • 14g protein
                       </p>
                     </div>
                   </motion.div>
@@ -416,7 +416,7 @@ export const HeroSection = () => {
                         Super Greens
                       </p>
                       <p className="text-sm text-muted-foreground calculator-font">
-                        130 cal • 9g protein
+                        180 cal • 8g protein
                       </p>
                     </div>
                   </motion.div>
@@ -442,7 +442,7 @@ export const HeroSection = () => {
                         }}
                         whileHover={{ scale: 1.1 }}
                       >
-                        1,240 cal
+                        1,260 cal
                       </motion.span>
                     </div>
                   </motion.div>
