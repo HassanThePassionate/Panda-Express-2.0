@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords:
       "panda express menu, panda express prices 2026, panda express calories, panda express menu prices, panda express bowl price, panda express plate price, panda express nutrition",
     canonicalPath: "/panda-express-menu",
-    ogImage: `${BASE_URL}/panda-express-orange-chicken.jpeg`,
+    ogImage: `${BASE_URL}/panda-express-orange-chicken.webp`,
   });
 }
 

@@ -191,7 +191,7 @@ export default function PandaExpressCubMealCalculatorPage() {
             <p className="text-muted-foreground leading-relaxed">The Panda Express Cub Meal is the restaurant&apos;s kids&apos; meal option, created with smaller portions that are suitable for younger diners. It combines a junior-sized entree and side with a fruit option and a drink, giving families several choices when putting together a meal.</p>
             <p className="text-muted-foreground leading-relaxed mt-4">The exact nutritional value depends on the specific entree, side, fruit, and beverage selected. Use the calculator above to compare the complete combination rather than relying on one fixed calorie number.</p>
             <SectionImage
-              src="/kids-asian-meal-rice-chicken-vegetables.jpg"
+              src="/kids-asian-meal-rice-chicken-vegetables.webp"
               alt="Kids Asian meal with rice, chicken, and vegetables"
             />
           </section>
@@ -217,7 +217,7 @@ export default function PandaExpressCubMealCalculatorPage() {
               </div>
             </div>
             <SectionImage
-              src="/panda-express-kids-meal-chicken-rice.jpg"
+              src="/panda-express-kids-meal-chicken-rice.webp"
               alt="Panda Express kids meal with chicken and rice"
             />
           </section>
@@ -231,7 +231,7 @@ export default function PandaExpressCubMealCalculatorPage() {
               <div><h3 className="font-semibold text-foreground calculator-font mb-2">Drinks</h3><p>Honest Kids juice and bottled water are common options. Beverage choices and flavors can vary by location.</p></div>
             </div>
             <SectionImage
-              src="/asian-food-rice-chicken-vegetables-meal.jpg"
+              src="/asian-food-rice-chicken-vegetables-meal.webp"
               alt="Asian-style meal with rice, chicken, and vegetables"
             />
           </section>
@@ -266,7 +266,7 @@ export default function PandaExpressCubMealCalculatorPage() {
             </div>
             <p className="mt-4 text-sm text-muted-foreground">Tree Top Apple Crisps contain about 35 calories. Honest Kids juice is approximately 35–40 calories, while bottled water contributes 0 calories. Add the fruit and beverage to the entree and side when calculating the complete meal.</p>
             <SectionImage
-              src="/healthy-kids-meal-nutrition.jpg"
+              src="/healthy-kids-meal-nutrition.webp"
               alt="Nutrition information for a healthy kids meal"
             />
           </section>
@@ -283,7 +283,7 @@ export default function PandaExpressCubMealCalculatorPage() {
               <li>Water can avoid the extra calories and sugar from a sweetened beverage.</li>
             </ol>
             <SectionImage
-              src="/healthy-balanced-kids-meal-vegetables-chicken.jpg"
+              src="/healthy-balanced-kids-meal-vegetables-chicken.webp"
               alt="Balanced kids meal with vegetables and chicken"
             />
           </section>
@@ -292,7 +292,7 @@ export default function PandaExpressCubMealCalculatorPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3 calculator-font">What Makes the Fruit Side Special?</h2>
             <p className="text-muted-foreground leading-relaxed">Tree Top Apple Crisps add a packaged fruit option to applicable Cub Meal offerings. Check the current product packaging and restaurant nutrition information because ingredients and serving details can change.</p>
             <SectionImage
-              src="/dried-apple-slices-apple-chips.jpg"
+              src="/dried-apple-slices-apple-chips.webp"
               alt="Dried apple slices and apple chips fruit side"
             />
           </section>
@@ -307,7 +307,7 @@ export default function PandaExpressCubMealCalculatorPage() {
             </div>
             <p className="mt-4 text-muted-foreground leading-relaxed">There is no single kids&apos; meal that is automatically best for every child. Compare the actual items and portions at the local restaurant.</p>
             <SectionImage
-              src="/kids-meals-fast-food-comparison.jpg"
+              src="/kids-meals-fast-food-comparison.webp"
               alt="Comparison of kids meal options from fast-food restaurants"
             />
           </section>
@@ -320,7 +320,7 @@ export default function PandaExpressCubMealCalculatorPage() {
               <div><h3 className="font-semibold text-foreground calculator-font mb-2">Homemade Apple Crisps</h3><p>Thinly slice two apples, arrange them in one layer, and bake at a low temperature until the moisture evaporates. Cool before serving; cinnamon is optional.</p></div>
             </div>
             <SectionImage
-              src="/homemade-orange-chicken-rice-broccoli.jpg"
+              src="/homemade-orange-chicken-rice-broccoli.webp"
               alt="Homemade orange chicken with rice and broccoli"
             />
           </section>
@@ -396,7 +396,7 @@ export default function PandaExpressCubMealCalculatorPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3 calculator-font">Final Thoughts</h2>
             <p className="text-muted-foreground leading-relaxed">The best Cub Meal depends on your child&apos;s preferences, the choices available at your location, and the nutrition values you want to compare. Use the calculator to review the complete combination before ordering.</p>
             <SectionImage
-              src="/chinese-chicken-rice-vegetables-meal.jpg"
+              src="/chinese-chicken-rice-vegetables-meal.webp"
               alt="Chinese-style chicken, rice, and vegetables meal"
             />
           </section>

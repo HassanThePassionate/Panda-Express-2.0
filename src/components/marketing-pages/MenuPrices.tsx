@@ -71,7 +71,7 @@ export default function MenuPrices() {
           {/* Featured Menu Dish Image */}
           <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-border/60 shadow-soft">
             <Image
-              src="/panda-express-orange-chicken.jpeg"
+              src="/panda-express-orange-chicken.webp"
               alt="Panda Express Menu Orange Chicken wok-tossed dish"
               fill
               priority

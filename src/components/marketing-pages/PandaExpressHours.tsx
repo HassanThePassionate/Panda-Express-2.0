@@ -63,7 +63,7 @@ export default function PandaExpressHours() {
           {/* Featured Hours Guide Image */}
           <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-border/60 shadow-soft">
             <Image
-              src="/panda-express-hours-guide.jpeg"
+              src="/panda-express-hours-guide.webp"
               alt="Panda Express Hours Opening and Closing Times 2026 Guide"
               fill
               priority
@@ -310,7 +310,7 @@ export default function PandaExpressHours() {
             {/* Location Hours Visual */}
             <div className="relative w-full aspect-[16/9] sm:aspect-[2/1] rounded-2xl overflow-hidden border border-border/60 shadow-soft">
               <Image
-                src="/panda-express-location-hours.jpeg"
+                src="/panda-express-location-hours.webp"
                 alt="Panda Express Restaurant Location Hours and Operations"
                 fill
                 sizes="(max-width: 896px) 100vw, 896px"
@@ -838,7 +838,7 @@ export default function PandaExpressHours() {
             {/* Popular Menu Dish Visual */}
             <div className="relative w-full aspect-[16/9] sm:aspect-[2/1] rounded-2xl overflow-hidden border border-border/60 shadow-soft">
               <Image
-                src="/panda-express-orange-chicken.jpeg"
+                src="/panda-express-orange-chicken.webp"
                 alt="Panda Express Orange Chicken served during lunch and dinner hours"
                 fill
                 sizes="(max-width: 896px) 100vw, 896px"
@@ -997,7 +997,7 @@ export default function PandaExpressHours() {
             {/* Drive-Thru Visual */}
             <div className="relative w-full aspect-[16/9] sm:aspect-[2/1] rounded-2xl overflow-hidden border border-border/60 shadow-soft">
               <Image
-                src="/panda-express-drive-thru-hours.jpeg"
+                src="/panda-express-drive-thru-hours.webp"
                 alt="Panda Express Drive-Thru Hours and Pickup Window"
                 fill
                 sizes="(max-width: 896px) 100vw, 896px"

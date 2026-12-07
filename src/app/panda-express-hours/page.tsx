@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords:
       "panda express hours, panda express hours today, panda express opening times, panda express closing time, panda express holiday hours, panda express drive thru hours, panda express delivery hours, panda express sunday hours",
     canonicalPath: "/panda-express-hours",
-    ogImage: `${BASE_URL}/panda-express-hours-guide.jpeg`,
+    ogImage: `${BASE_URL}/panda-express-hours-guide.webp`,
   });
 }
 
