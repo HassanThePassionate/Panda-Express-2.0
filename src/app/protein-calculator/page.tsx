@@ -32,8 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "food protein calculator",
       "meal protein calculator",
       "protein calculator food",
-      "protein intake calculator",
-      "daily protein calculator",
       "protein calculator for muscle gain",
       "protein calculator for weight loss",
       "protein in everyday foods",

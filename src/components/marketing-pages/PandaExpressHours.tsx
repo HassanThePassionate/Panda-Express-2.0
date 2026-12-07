@@ -47,7 +47,7 @@ export default function PandaExpressHours() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground/15 backdrop-blur-sm text-sm font-medium mb-6 calculator-font">
                 <Clock className="h-4 w-4" />
-                Updated 2026 Schedule & Guidelines
+                Last checked September 15, 2026
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 calculator-font tracking-tight">
                 Panda Express Hours: Opening &amp; Closing Times (2026 Guide)

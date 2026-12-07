@@ -16,9 +16,9 @@ This site helps people look up Panda Express menu nutrition facts, compare optio
 
 - [All Nutrition Guides](https://pandaexpressnutritioncalcu.com/guides): Index of Panda Express healthy eating and macro guides
 - [Healthy Ordering Guide](https://pandaexpressnutritioncalcu.com/guides/healthy-ordering-guide): Practical tips for ordering healthier Panda Express meals
-- [Low Calorie Options](https://pandaexpressnutritioncalcu.com/guides/low-calories-options): Lower-calorie Panda Express sides and entrées
-- [High Protein Meals](https://pandaexpressnutritioncalcu.com/guides/high-proteins-meals): Higher-protein meal ideas at Panda Express
-- [Healthiest Options](https://pandaexpressnutritioncalcu.com/guides/panda-express-healthy-options): Balanced, lower-calorie picks with better macros
+- [Low Calorie Options](https://pandaexpressnutritioncalcu.com/guides/lowest-calorie-panda-express-items): Lower-calorie Panda Express sides and entrées
+- [High Protein Meals](https://pandaexpressnutritioncalcu.com/guides/panda-express-high-protein-meals): Higher-protein meal ideas at Panda Express
+- [Healthiest Options](https://pandaexpressnutritioncalcu.com/guides/healthy-ordering-guide): Balanced, lower-calorie picks with better macros
 - [Bowl & Plate Calories](https://pandaexpressnutritioncalcu.com/guides/panda-express-bowl-calories): How bowl vs plate vs bigger plate changes calories
 - [Panda Express vs Chipotle Nutrition](https://pandaexpressnutritioncalcu.com/guides/panda-express-vs-chipotle-nutrition): Side-by-side nutrition comparison
 - [Keto Options](https://pandaexpressnutritioncalcu.com/guides/panda-express-keto-options): Lower-carb and keto-friendly ordering ideas

@@ -20,6 +20,8 @@ export type PageSeoInput = {
   description: string;
   keywords?: string | string[];
   canonicalPath: string;
+  /** Absolute canonical URL from the CMS (takes precedence over canonicalPath). */
+  canonicalUrl?: string;
   ogImage?: string;
   ogType?: "website" | "article";
   noindex?: boolean;
@@ -59,7 +61,11 @@ function robotsValue(input: PageSeoInput): Metadata["robots"] {
 
 export function buildPageMetadata(input: PageSeoInput): Metadata {
   const title = fullTitle(input.title);
-  const canonical = `${BASE_URL}${input.canonicalPath.startsWith("/") ? input.canonicalPath : `/${input.canonicalPath}`}`;
+  const canonical =
+    typeof input.canonicalUrl === "string" &&
+    input.canonicalUrl.startsWith("http")
+      ? input.canonicalUrl
+      : `${BASE_URL}${input.canonicalPath.startsWith("/") ? input.canonicalPath : `/${input.canonicalPath}`}`;
   const ogImage =
     typeof input.ogImage === "string" && input.ogImage.length > 0
       ? input.ogImage

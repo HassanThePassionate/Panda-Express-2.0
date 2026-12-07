@@ -77,6 +77,9 @@ export async function generateMetadata({
     description: excerpt,
     keywords: post.categories?.map((c) => c.title),
     canonicalPath: `/blog/${slug}`,
+    ...(typeof post.canonicalUrl === "string" && post.canonicalUrl.length > 0
+      ? { canonicalUrl: post.canonicalUrl }
+      : {}),
     ogType: "article",
     ogImage,
   });
