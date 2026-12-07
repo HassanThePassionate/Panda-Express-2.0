@@ -31,13 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type SearchPageProps = {
-  searchParams: Record<string, string | string[] | undefined>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
+  const resolvedSearchParams = await searchParams;
   const posts = await getPosts();
-  const q = typeof searchParams.q === "string" ? searchParams.q : "";
-  const category = normalizeBlogCategoryParam(searchParams.category);
+  const q =
+    typeof resolvedSearchParams.q === "string" ? resolvedSearchParams.q : "";
+  const category = normalizeBlogCategoryParam(resolvedSearchParams.category);
   const filtered = filterBlogPosts(posts, q, category);
 
   const currentUrl = `${BASE_URL}/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
