@@ -4,7 +4,7 @@ import { PORTABLE_TEXT_PROJECTION } from "@/lib/queries/portableTextProjection";
 
 export const getPosts = async (): Promise<Post[]> => {
   const posts = await client.fetch(
-    `*[_type == "post"] | order(_createdAt desc){
+    `*[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current)] | order(_createdAt desc){
     _id,
     title,
     shortDescription,
@@ -12,7 +12,6 @@ export const getPosts = async (): Promise<Post[]> => {
     _createdAt,
     _updatedAt,
     "publishedAt": coalesce(publishedAt, _createdAt),
-    _updatedAt,
     "author": author->name,
     "mainImage": {
       "asset": mainImage.asset->{

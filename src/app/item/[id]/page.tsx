@@ -4,7 +4,6 @@ import MenuItem from "@/components/marketing-pages/MenuItem";
 import { getItemById, menuItems } from "@/data/menuData";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
-import { buildItemMetadata } from "@/lib/seo/itemMetadata";
 import {
   getMenuItemSchema,
   getBreadcrumbSchema,
@@ -12,6 +11,7 @@ import {
   getNutritionFactsSchema,
   getFaqPageSchema,
 } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { generateMenuItemArticle } from "@/lib/menu-item/generateMenuItemArticle";
 
 /** Required for static export / SSG: every menu `id` from `menu-data`. */
@@ -27,13 +27,21 @@ export async function generateMetadata({
   const { id } = await params;
   const item = getItemById(id);
   if (!item) notFound();
-  return buildItemMetadata({
-    slug: item.id,
-    name: item.name,
-    calories: item.calories,
-    protein: item.protein,
-    carbs: item.carbohydrates,
-    fat: item.totalFat,
+  const fullTitle = `Panda Express ${item.name} Calories & Macros (${item.calories} Cal)`;
+  const title =
+    fullTitle.length <= 60
+      ? fullTitle
+      : `Panda Express ${item.name} Calories (${item.calories} Cal)`;
+  return buildPageMetadata({
+    title,
+    description: `${item.name} at Panda Express: ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per ${item.servingOz} oz serving. See allergens, sodium and how it fits your meal.`,
+    keywords: [
+      `${item.name} calories`,
+      `panda express ${item.name}`,
+      `${item.name} nutrition`,
+      `panda express ${item.name} nutrition facts`,
+    ],
+    canonicalPath: `/item/${item.id}`,
   });
 }
 
@@ -52,7 +60,12 @@ export default async function MenuItemPage({
     ? `${item.name} at Panda Express: ${item.calories} calories, ${item.protein}g protein, ${item.carbohydrates}g carbs, ${item.totalFat}g fat per ${item.servingOz} oz serving. Allergen and nutrition details.`
     : "The menu item you are looking for does not exist.";
 
-  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl);
+  const webPageLd = getWebPageSchema(
+    pageTitle,
+    pageDescription,
+    currentUrl,
+    PAGE_LAST_UPDATED.menuItems,
+  );
   const scripts: { key: string; json: object }[] = [{ key: "webpage", json: webPageLd }];
 
   if (item) {
@@ -67,10 +80,9 @@ export default async function MenuItemPage({
         totalFat: item.totalFat,
         servingSize,
         allergens: item.allergens,
-        image:
-          typeof item.image === "string" && item.image.startsWith("/")
-            ? `${BASE_URL}${item.image}`
-            : item.image,
+        // No item photo exists in the repo, so no image is emitted here.
+        // A broken /assets/img URL or a fake default image would be worse.
+        menuSection: item.category ?? "Panda Express Menu Items",
       },
       currentUrl,
     );
@@ -95,23 +107,6 @@ export default async function MenuItemPage({
     scripts.push({ key: "breadcrumb", json: breadcrumbLd });
     scripts.push({ key: "nutritionfacts", json: nutritionFactsLd });
     scripts.push({ key: "faq", json: faqLd });
-      // ✅ ADD THIS — tells AI engines this item belongs to the full menu
-  const isPartOfSchema = {
-    "@context": "https://schema.org",
-    "@type": "MenuItem",
-    name: item.name,
-    isPartOf: {
-      "@type": "Menu",
-      name: "Panda Express Full Menu",
-      url: `${BASE_URL}/panda-express-menu`,
-      hasMenuSection: {
-        "@type": "MenuSection",
-        name: item.category ?? "Panda Express Menu Items",
-      },
-    },
-  };
-
-  scripts.push({ key: "ispartof", json: isPartOfSchema });
   }
 
   return (

@@ -13,6 +13,7 @@ import {
   getWebPageSchema,
   getHowToSchema,
 } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { ArrowRight, Calculator, Sparkles, UtensilsCrossed, Flame } from "lucide-react";
 
 const canonicalPath = "/protein-calculator";
@@ -31,8 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "food protein calculator",
       "meal protein calculator",
       "protein calculator food",
-      "protein intake calculator",
-      "daily protein calculator",
       "protein calculator for muscle gain",
       "protein calculator for weight loss",
       "protein in everyday foods",
@@ -125,7 +124,7 @@ const PROTEIN_CALCULATOR_FAQS: FaqItem[] = [
 export default function ProteinCalculatorPage() {
   const currentUrl = `${BASE_URL}${canonicalPath}`;
 
-  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl);
+  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl, PAGE_LAST_UPDATED.proteinCalculator);
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Protein Calculator", url: currentUrl },

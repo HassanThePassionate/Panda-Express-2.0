@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import Allergens from "@/components/marketing-pages/Allergens";
 import { getFaqPageSchema } from "@/lib/seo/schemas";
 import { ALLERGEN_FAQS } from "@/lib/seo/page-faqs";
@@ -39,7 +40,7 @@ const webPageSchema = {
   description:
     "Which Panda Express items contain wheat, soy, egg, milk, shellfish, fish or nuts? Full allergen chart for gluten-free, nut-free and dairy-free orders.",
   url: `${BASE_URL}/panda-express-allergen-menu`,
-  dateModified: new Date().toISOString(),
+  dateModified: new Date(PAGE_LAST_UPDATED.allergenMenu).toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
   inLanguage: "en-US",
   publisher: {
@@ -71,7 +72,7 @@ const datasetSchema = {
     name: "Panda Express Nutrition Calculator",
     url: BASE_URL,
   },
-  dateModified: new Date().toISOString(),
+  dateModified: new Date(PAGE_LAST_UPDATED.allergenMenu).toISOString(),
   keywords:
     "panda express allergens, gluten, soy, peanuts, dairy, shellfish, tree nuts",
   license: "https://creativecommons.org/licenses/by/4.0/",

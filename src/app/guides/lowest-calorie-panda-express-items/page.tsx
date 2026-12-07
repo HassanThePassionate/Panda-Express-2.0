@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { GuidePageShell } from "@/components/guides/GuidePageShell";
 import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
@@ -52,7 +53,7 @@ const webPageSchema = {
   description:
     "Looking for the lowest calorie Panda Express items? Broccoli Beef has just 150 calories per standard entree serving. See low-calorie entrees, sides, and meal combinations under 400 calories.",
   url: `${BASE_URL}/guides/lowest-calorie-panda-express-items`,
-  dateModified: new Date().toISOString(),
+  dateModified: new Date(PAGE_LAST_UPDATED.lowestCalorieGuide).toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
   inLanguage: "en-US",
   publisher: {

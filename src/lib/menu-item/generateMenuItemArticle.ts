@@ -485,7 +485,7 @@ function dietaryParagraphs(item: MenuItem): string[] {
   }
 
   paragraphs.push(
-    `This page only uses the published fields for calories, protein, carbohydrates, total fat, sugar, serving size, and allergen tags. Sodium, fiber, and ingredients are not in the dataset used here, so they are not estimated.`,
+    `This page uses the published fields for calories, protein, carbohydrates, total fat, sugar, sodium, fiber, serving size, and allergen tags. Ingredients are not published in the dataset used here, so they are not listed.`,
   );
 
   return paragraphs;

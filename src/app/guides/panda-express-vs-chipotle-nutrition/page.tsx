@@ -21,6 +21,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { GuidePageShell } from "@/components/guides/GuidePageShell";
 import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
@@ -59,7 +60,7 @@ const webPageSchema = {
   description:
     "Compare Chipotle nutrition vs Panda Express in 2026. Explore calories, protein, carbs, sodium, and fiber to find the healthiest meals for your goals.",
   url: `${BASE_URL}/guides/panda-express-vs-chipotle-nutrition`,
-  dateModified: new Date().toISOString(),
+  dateModified: new Date(PAGE_LAST_UPDATED.chipotleGuide).toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
   inLanguage: "en-US",
   publisher: {

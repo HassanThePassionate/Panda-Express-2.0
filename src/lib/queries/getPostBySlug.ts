@@ -4,7 +4,7 @@ import { PORTABLE_TEXT_PROJECTION } from "@/lib/queries/portableTextProjection";
 
 export const getPostBySlug = async (slug: string): Promise<Post | null> => {
   const post = await client.fetch(
-    `*[_type == "post" && slug.current == $slug][0]{
+    `*[_type == "post" && slug.current == $slug && !(_id in path("drafts.**"))][0]{
     _id,
     title,
     shortDescription,

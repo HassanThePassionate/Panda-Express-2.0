@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -12,6 +13,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getPosts } from "@/lib/queries/getPosts";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { PopularLinks } from "@/components/PopularLinks";
 import { LINK_SETS } from "@/lib/seo/internalLinks";
 import {
@@ -32,14 +34,43 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type BlogPageProps = {
-  searchParams: Record<string, string | string[] | undefined>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+const PAGE_SIZE = 12;
+
 export default async function BlogPage({ searchParams }: BlogPageProps) {
+  const resolvedSearchParams = await searchParams;
   const posts = await getPosts();
-  const q = typeof searchParams.q === "string" ? searchParams.q : "";
-  const category = normalizeBlogCategoryParam(searchParams.category);
+  const q =
+    typeof resolvedSearchParams.q === "string" ? resolvedSearchParams.q : "";
+  const category = normalizeBlogCategoryParam(resolvedSearchParams.category);
   const filtered = filterBlogPosts(posts, q, category);
+
+  const requestedPage = parseInt(
+    typeof resolvedSearchParams.page === "string"
+      ? resolvedSearchParams.page
+      : "1",
+    10,
+  );
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(
+    Math.max(1, Number.isNaN(requestedPage) ? 1 : requestedPage),
+    totalPages,
+  );
+  const pagedPosts = filtered.slice(
+    (page - 1) * PAGE_SIZE,
+    page * PAGE_SIZE,
+  );
+
+  function pageHref(targetPage: number): string {
+    const params = new URLSearchParams();
+    if (q) params.set("q", q);
+    if (category !== "all") params.set("category", category);
+    if (targetPage > 1) params.set("page", String(targetPage));
+    const query = params.toString();
+    return query ? `/blog?${query}` : "/blog";
+  }
 
   const currentUrl = `${BASE_URL}/blog`;
   const breadcrumbLd = getBreadcrumbSchema([
@@ -50,6 +81,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     "Panda Express Nutrition Blog: Calorie Guides & Healthy Tips",
     "Read articles about Panda Express nutrition, healthy eating tips, and menu insights.",
     currentUrl,
+    PAGE_LAST_UPDATED.blog,
   );
   const faqLd = getFaqPageSchema(BLOG_FAQS);
 
@@ -91,7 +123,46 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                 >
                   <BlogListingToolbar />
                 </Suspense>
-                <BlogPostGrid posts={filtered} />
+                <BlogPostGrid posts={pagedPosts} />
+                {totalPages > 1 && (
+                  <nav
+                    aria-label="Blog pages"
+                    className="mt-10 flex items-center justify-center gap-2 calculator-font"
+                  >
+                    {page > 1 && (
+                      <Link
+                        href={pageHref(page - 1)}
+                        className="px-4 py-2 rounded-xl border border-border/60 bg-card text-sm font-semibold text-foreground hover:border-primary/40"
+                      >
+                        Previous
+                      </Link>
+                    )}
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                      (n) => (
+                        <Link
+                          key={n}
+                          href={pageHref(n)}
+                          aria-current={n === page ? "page" : undefined}
+                          className={
+                            n === page
+                              ? "px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold"
+                              : "px-3.5 py-2 rounded-xl border border-border/60 bg-card text-sm font-semibold text-foreground hover:border-primary/40"
+                          }
+                        >
+                          {n}
+                        </Link>
+                      ),
+                    )}
+                    {page < totalPages && (
+                      <Link
+                        href={pageHref(page + 1)}
+                        className="px-4 py-2 rounded-xl border border-border/60 bg-card text-sm font-semibold text-foreground hover:border-primary/40"
+                      >
+                        Next
+                      </Link>
+                    )}
+                  </nav>
+                )}
               </div>
               <aside className="hidden lg:block">
                 <div className="sticky top-24 rounded-2xl border border-border/60 bg-card p-5 shadow-soft">

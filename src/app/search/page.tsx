@@ -11,6 +11,7 @@ import { SEARCH_FAQS } from "@/lib/seo/page-faqs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { getPosts } from "@/lib/queries/getPosts";
 import {
   filterBlogPosts,
@@ -30,13 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type SearchPageProps = {
-  searchParams: Record<string, string | string[] | undefined>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
+  const resolvedSearchParams = await searchParams;
   const posts = await getPosts();
-  const q = typeof searchParams.q === "string" ? searchParams.q : "";
-  const category = normalizeBlogCategoryParam(searchParams.category);
+  const q =
+    typeof resolvedSearchParams.q === "string" ? resolvedSearchParams.q : "";
+  const category = normalizeBlogCategoryParam(resolvedSearchParams.category);
   const filtered = filterBlogPosts(posts, q, category);
 
   const currentUrl = `${BASE_URL}/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
@@ -48,6 +51,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     "Search Articles",
     "Search Panda Express nutrition guides and blog articles.",
     currentUrl,
+    PAGE_LAST_UPDATED.search,
   );
   const faqLd = getFaqPageSchema(SEARCH_FAQS);
 

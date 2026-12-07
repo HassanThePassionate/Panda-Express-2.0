@@ -7,7 +7,6 @@ export interface SchemaConfig {
   siteName?: string;
   siteUrl?: string;
   organizationName?: string;
-  organizationLogo?: string;
   contactEmail?: string;
 }
 
@@ -15,28 +14,6 @@ const defaultConfig: SchemaConfig = {
   siteName: "Panda Express Nutrition Calculator",
   siteUrl: "https://pandaexpressnutritioncalcu.com",
   organizationName: "Panda Express Nutrition Calculator",
-  organizationLogo: "https://pandaexpressnutritioncalcu.com/logo.png",
-};
-
-/**
- * WebSite Schema - Homepage
- */
-export const getWebSiteSchema = (config: SchemaConfig = {}) => {
-  const cfg = { ...defaultConfig, ...config };
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: cfg.siteName,
-    url: cfg.siteUrl,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${cfg.siteUrl}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
 };
 
 /** WebApplication JSON-LD for the calculator tool */
@@ -67,45 +44,15 @@ export const getWebApplicationSchema = (config: SchemaConfig = {}) => {
 };
 
 /**
- * Organization Schema
+ * WebPage Schema - Generic page.
+ * `dateModified` must be the page's real last-updated date (ISO string),
+ * never "today": a fake freshness date misleads search engines.
  */
-export const getOrganizationSchema = (config: SchemaConfig = {}) => {
-  const cfg = { ...defaultConfig, ...config };
-  const schema: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: cfg.organizationName,
-    url: cfg.siteUrl,
-    logo: cfg.organizationLogo,
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Service",
-      email: cfg.contactEmail,
-    },
-  };
-
-  // Only add sameAs if there are social media profiles
-  const sameAs = [
-    "https://www.facebook.com/people/Panda-Express-Nutrition/61586000114081/",
-    "https://www.instagram.com/pandaexpresscalculator/",
-    "https://www.linkedin.com/in/panda-express-calculator-b69b49377",
-    "https://www.pinterest.com/pandaexpresscalculator/",
-  ];
-  if (sameAs.length > 0) {
-    schema.sameAs = sameAs;
-  }
-
-  return schema;
-};
-
-/**
- * WebPage Schema - Generic page
- */
-// lib/seo/schemas.ts — update getWebPageSchema
 export function getWebPageSchema(
   title: string,
   description: string,
   url: string,
+  dateModified: string,
 ) {
   return {
     "@context": "https://schema.org",
@@ -113,17 +60,14 @@ export function getWebPageSchema(
     name: title,
     description,
     url,
-    // ✅ ADD THESE — freshness signals for AI engines
-    dateModified: new Date().toISOString(), // always "today" = always fresh
-    datePublished: "2024-01-01T00:00:00.000Z", // your site launch date
+    dateModified: new Date(dateModified).toISOString(),
+    datePublished: "2024-01-01T00:00:00.000Z",
     inLanguage: "en-US",
-    // ✅ ADD — publisher entity ties page to your org schema
     publisher: {
       "@type": "Organization",
       name: "Panda Express Nutrition Calculator",
       url: "https://pandaexpressnutritioncalcu.com",
     },
-    // ✅ ADD — signals this is a data/tool page, not just an article
     about: {
       "@type": "Thing",
       name: "Panda Express Nutrition Information",
@@ -309,6 +253,7 @@ export const getMenuItemSchema = (
     servingSize?: string;
     allergens?: string[];
     image?: string;
+    menuSection?: string;
   },
   url: string,
   config: SchemaConfig = {},
@@ -318,11 +263,27 @@ export const getMenuItemSchema = (
   const nutritionSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "MenuItem",
+    "@id": url,
     name: item.name,
     description:
       item.description ||
       `${item.name} nutrition information from Panda Express`,
-    image: item.image || `${cfg.siteUrl}/default-menu-item.jpg`,
+    // Only include an image when a real one is provided. There is no
+    // default item photo, so a fallback URL would be a broken link.
+    ...(item.image ? { image: item.image } : {}),
+    ...(item.menuSection
+      ? {
+          isPartOf: {
+            "@type": "Menu",
+            name: "Panda Express Full Menu",
+            url: `${cfg.siteUrl}/panda-express-menu`,
+            hasMenuSection: {
+              "@type": "MenuSection",
+              name: item.menuSection,
+            },
+          },
+        }
+      : {}),
     nutrition: {
       "@type": "NutritionInformation",
       calories: `${item.calories} kcal`,
@@ -371,54 +332,10 @@ export const getHowToSchema = (
   };
 };
 
-/**
- * Article Schema - For blog posts (if applicable)
- */
-export const getArticleSchema = (
-  headline: string,
-  description: string,
-  url: string,
-  author: string,
-  datePublished: string,
-  dateModified?: string,
-  image?: string,
-) => {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: headline,
-    description: description,
-    url: url,
-    author: {
-      "@type": "Person",
-      name: author,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Ali Hassan",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://pandaexpressnutritioncalcu.com/logo.png",
-      },
-    },
-    datePublished: datePublished,
-    ...(dateModified && { dateModified: dateModified }),
-    ...(image && {
-      image: {
-        "@type": "ImageObject",
-        url: image,
-      },
-    }),
-  };
-};
-
 const blogPublisher = {
   "@type": "Organization" as const,
   name: "Panda Express Nutrition Calculator",
-  logo: {
-    "@type": "ImageObject" as const,
-    url: "https://pandaexpressnutritioncalcu.com/logo.png",
-  },
+  url: "https://pandaexpressnutritioncalcu.com",
 };
 
 /**
@@ -519,109 +436,3 @@ export const getNutritionFactsSchema = (
     },
   };
 };
-
-/**
- * Single-question FAQPage JSON-LD for calorie-focused queries (e.g. “how many calories in X”).
- */
-// lib/seo/schemas.ts — update getMenuItemCalorieFAQSchema
-export function getMenuItemCalorieFAQSchema({
-  name,
-  calories,
-  protein,
-  carbohydrates,
-  totalFat,
-  servingSize,
-  sodium, // ✅ add these params
-  sugars, // ✅
-  allergens, // ✅
-}: {
-  name: string;
-  calories: number;
-  protein: number;
-  carbohydrates: number;
-  totalFat: number;
-  servingSize: string;
-  sodium?: number;
-  sugars?: number;
-  allergens?: string[];
-}) {
-  const isLowCalorie = calories < 300;
-  const isHighProtein = protein >= 20;
-  const isKetoFriendly = carbohydrates < 10;
-  const hasGluten = allergens?.some(
-    (a) =>
-      a.toLowerCase().includes("wheat") || a.toLowerCase().includes("gluten"),
-  );
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: `How many calories are in Panda Express ${name}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Panda Express ${name} contains ${calories} calories per serving (${servingSize}). It has ${protein}g of protein, ${carbohydrates}g of carbohydrates, and ${totalFat}g of fat.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `What are the macros for Panda Express ${name}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Panda Express ${name} macros per ${servingSize} serving: ${protein}g protein, ${carbohydrates}g carbohydrates, ${totalFat}g total fat, and ${calories} total calories.${sodium ? ` Sodium content is ${sodium}mg.` : ""}`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Is Panda Express ${name} healthy?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: isLowCalorie
-            ? `Panda Express ${name} is one of the lower-calorie options on the menu at ${calories} calories per serving. ${isHighProtein ? `It is also high in protein with ${protein}g per serving, making it a good choice for those tracking macros.` : ""}`
-            : `Panda Express ${name} contains ${calories} calories per serving. ${isHighProtein ? `It offers ${protein}g of protein, which is beneficial for muscle maintenance.` : ""} It is best enjoyed in moderation as part of a balanced diet.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Is Panda Express ${name} keto-friendly?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: isKetoFriendly
-            ? `Yes, Panda Express ${name} is relatively keto-friendly with only ${carbohydrates}g of carbohydrates per serving.`
-            : `Panda Express ${name} is not ideal for a keto diet as it contains ${carbohydrates}g of carbohydrates per serving, which is higher than the typical keto limit of 20–50g per day.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `Does Panda Express ${name} contain gluten?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text:
-            allergens && allergens.length > 0
-              ? hasGluten
-                ? `Yes, Panda Express ${name} contains gluten (wheat). Allergens include: ${allergens.join(", ")}.`
-                : `Panda Express ${name} does not appear to contain wheat/gluten based on listed allergens: ${allergens.join(", ")}. However, cross-contamination is possible in restaurant kitchens. Always inform staff of allergies.`
-              : `Please check the official Panda Express allergen guide or speak with staff for the most accurate allergen information for ${name}.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `How much protein is in Panda Express ${name}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `Panda Express ${name} contains ${protein}g of protein per ${servingSize} serving. ${isHighProtein ? "This makes it one of the higher-protein options on the Panda Express menu." : ""}`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: `What is the serving size for Panda Express ${name}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `The standard serving size for Panda Express ${name} is ${servingSize}, which contains ${calories} calories.`,
-        },
-      },
-    ],
-  };
-}

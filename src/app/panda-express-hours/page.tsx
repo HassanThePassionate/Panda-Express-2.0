@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { getBreadcrumbSchema, getFaqPageSchema } from "@/lib/seo/schemas";
 import { PANDA_EXPRESS_HOURS_FAQS } from "@/lib/seo/hours-and-menu-faqs";
 import PandaExpressHours from "@/components/marketing-pages/PandaExpressHours";
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords:
       "panda express hours, panda express hours today, panda express opening times, panda express closing time, panda express holiday hours, panda express drive thru hours, panda express delivery hours, panda express sunday hours",
     canonicalPath: "/panda-express-hours",
-    ogImage: `${BASE_URL}/panda-express-hours-guide.jpeg`,
+    ogImage: `${BASE_URL}/panda-express-hours-guide.webp`,
   });
 }
 
@@ -29,7 +30,7 @@ const webPageSchema = {
   description:
     "Find Panda Express hours today, including opening times, closing hours, holiday schedules, drive-thru, delivery, and weekend hours for locations near you.",
   url: `${BASE_URL}/panda-express-hours`,
-  dateModified: new Date().toISOString(),
+  dateModified: new Date(PAGE_LAST_UPDATED.hours).toISOString(),
   datePublished: "2026-01-01T00:00:00.000Z",
   inLanguage: "en-US",
   publisher: {
