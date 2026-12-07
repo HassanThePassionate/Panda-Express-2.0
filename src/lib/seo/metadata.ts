@@ -67,6 +67,9 @@ export function buildPageMetadata(input: PageSeoInput): Metadata {
   return {
     title: { absolute: title },
     description: input.description,
+    ...(input.keywords && (Array.isArray(input.keywords) ? input.keywords.length > 0 : input.keywords.length > 0)
+      ? { keywords: input.keywords }
+      : {}),
     alternates: { canonical },
     robots: robotsValue(input),
     openGraph: {

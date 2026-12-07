@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   TrendingUp,
   Info,
+  UtensilsCrossed,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -99,30 +100,23 @@ const MenuItem = ({ id }: MenuItemClientProps) => {
               />
 
               <div className="flex flex-col md:flex-row gap-8 items-start">
-                {/* Image */}
+                {/* Visual tile. No per-item photo exists in the repo, so no
+                    image is rendered here. The old code pointed at
+                    /assets/img files that never existed and injected an
+                    emoji through innerHTML when the request failed. */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.2 }}
-                  className="w-full md:w-80 h-64 md:h-80 rounded-2xl overflow-hidden border-2 border-border/40 shadow-lg bg-gradient-to-br from-primary/10 to-accent/5 flex items-center justify-center"
+                  className="w-full md:w-80 h-64 md:h-80 rounded-2xl overflow-hidden border-2 border-border/40 shadow-lg bg-gradient-to-br from-primary/10 to-accent/5 flex flex-col items-center justify-center gap-3 p-6 text-center"
                 >
-                  {item.image ? (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.style.display = "none";
-                        const parent = target.parentElement;
-                        if (parent) {
-                          parent.innerHTML = `<div class="text-6xl">🍽️</div>`;
-                        }
-                      }}
-                    />
-                  ) : (
-                    <div className="text-6xl">🍽️</div>
-                  )}
+                  <UtensilsCrossed className="h-14 w-14 text-primary/70" />
+                  <p className="text-sm font-semibold text-foreground calculator-font">
+                    {item.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground calculator-font">
+                    {item.calories} calories per {item.servingOz} oz serving
+                  </p>
                 </motion.div>
 
                 {/* Content */}
