@@ -31,6 +31,7 @@ export const PAGE_LAST_UPDATED = {
   allergenMenu: "2026-10-04",
   hours: "2026-09-15",
   blog: "2026-10-04",
+  search: "2026-10-04",
   lowestCalorieGuide: "2026-10-04",
   bowlCaloriesGuide: "2026-10-04",
   highProteinGuide: "2026-09-14",

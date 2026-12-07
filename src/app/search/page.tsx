@@ -11,6 +11,7 @@ import { SEARCH_FAQS } from "@/lib/seo/page-faqs";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { getPosts } from "@/lib/queries/getPosts";
 import {
   filterBlogPosts,
@@ -48,6 +49,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     "Search Articles",
     "Search Panda Express nutrition guides and blog articles.",
     currentUrl,
+    PAGE_LAST_UPDATED.search,
   );
   const faqLd = getFaqPageSchema(SEARCH_FAQS);
 

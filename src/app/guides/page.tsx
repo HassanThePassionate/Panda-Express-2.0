@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { GUIDES_INDEX_FAQS } from "@/lib/seo/page-faqs";
 import Guides from "@/components/marketing-pages/Guides";
 
@@ -22,6 +23,7 @@ export default function GuidesPage() {
     "Nutrition Guides | Panda Express Healthy Eating Tips",
     "Explore comprehensive nutrition guides for healthy ordering, low calorie options, and high-protein meals at Panda Express.",
     currentUrl,
+    PAGE_LAST_UPDATED.guides,
   );
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },

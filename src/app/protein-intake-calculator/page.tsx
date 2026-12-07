@@ -11,6 +11,7 @@ import { InternalLinksSection } from "@/components/protein-calculator/InternalLi
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getFaqPageSchema, getWebPageSchema, getHowToSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { ShieldCheck } from "lucide-react";
 
 const canonicalPath = "/protein-intake-calculator";
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ProteinIntakeCalculatorPage() {
   const currentUrl = `${BASE_URL}${canonicalPath}`;
 
-  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl);
+  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl, PAGE_LAST_UPDATED.proteinIntakeCalculator);
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Protein Intake Calculator", url: currentUrl },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { DATA_SOURCES_FAQS } from "@/lib/seo/page-faqs";
 import DataSources from "@/components/site-pages/DataSources";
 
@@ -22,6 +23,7 @@ export default function DataSourcesPage() {
     "Data Sources",
     "Official sources for Panda Express nutrition and allergen data on our calculator.",
     url,
+    PAGE_LAST_UPDATED.dataSources,
   );
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },

@@ -12,6 +12,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getPosts } from "@/lib/queries/getPosts";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { PopularLinks } from "@/components/PopularLinks";
 import { LINK_SETS } from "@/lib/seo/internalLinks";
 import {
@@ -50,6 +51,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     "Panda Express Nutrition Blog: Calorie Guides & Healthy Tips",
     "Read articles about Panda Express nutrition, healthy eating tips, and menu insights.",
     currentUrl,
+    PAGE_LAST_UPDATED.blog,
   );
   const faqLd = getFaqPageSchema(BLOG_FAQS);
 

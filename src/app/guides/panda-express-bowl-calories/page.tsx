@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BASE_URL } from "@/lib/seo/canonical";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { GuidePageShell } from "@/components/guides/GuidePageShell";
 import { GuideHomeStyleFaq } from "@/components/guides/GuideHomeStyleFaq";
@@ -39,7 +40,7 @@ const webPageSchema = {
   description:
     "A Panda Express bowl runs 240 to 1,310 calories. See the lowest calorie bowl (Super Greens + Broccoli Beef, 240 cal) and every plate combo.",
   url: `${BASE_URL}/guides/panda-express-bowl-calories`,
-  dateModified: new Date().toISOString(),
+  dateModified: new Date(PAGE_LAST_UPDATED.bowlCaloriesGuide).toISOString(),
   datePublished: "2024-01-01T00:00:00.000Z",
   inLanguage: "en-US",
   publisher: {

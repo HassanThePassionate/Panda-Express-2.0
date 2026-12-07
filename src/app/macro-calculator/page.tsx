@@ -16,6 +16,7 @@ import {
   getWebPageSchema,
   getHowToSchema,
 } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { ShieldCheck } from "lucide-react";
 
 const canonicalPath = "/macro-calculator";
@@ -44,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function MacroCalculatorPage() {
   const currentUrl = `${BASE_URL}${canonicalPath}`;
 
-  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl);
+  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl, PAGE_LAST_UPDATED.macroCalculator);
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Macro Calculator", url: currentUrl },

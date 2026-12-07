@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { ABOUT_FAQS } from "@/lib/seo/page-faqs";
 import About from "@/components/site-pages/About";
 
@@ -22,6 +23,7 @@ export default function AboutPage() {
     "About the Panda Express Nutrition Calculator",
     "How the Panda Express Nutrition Calculator started, who built it, and how we make menu nutrition easier to explore and calculate.",
     url,
+    PAGE_LAST_UPDATED.about,
   );
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },

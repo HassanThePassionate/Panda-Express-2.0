@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getWebPageSchema, getFaqPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { DISCLAIMER_FAQS } from "@/lib/seo/page-faqs";
 import Disclaimer from "@/components/site-pages/Disclaimer";
 
@@ -22,6 +23,7 @@ export default function DisclaimerPage() {
     "Disclaimer",
     "Important disclaimer for PandaExpressNutritionCalcu.com calculator and guides.",
     url,
+    PAGE_LAST_UPDATED.disclaimer,
   );
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },

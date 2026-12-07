@@ -7,6 +7,7 @@ import HomePageClient from "@/components/home/HomePageClient";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getBreadcrumbSchema, getFaqPageSchema, getWebPageSchema } from "@/lib/seo/schemas";
+import { PAGE_LAST_UPDATED } from "@/lib/site-config";
 import { menuItems } from "@/data/menuData";
 
 const canonicalPath = "/panda-express-cub-meal-calculator";
@@ -105,7 +106,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function PandaExpressCubMealCalculatorPage() {
   const currentUrl = `${BASE_URL}${canonicalPath}`;
-  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl);
+  const webPageLd = getWebPageSchema(pageTitle, pageDescription, currentUrl, PAGE_LAST_UPDATED.cubMealCalculator);
   const breadcrumbLd = getBreadcrumbSchema([
     { name: "Home", url: `${BASE_URL}/` },
     { name: "Cub Meal Calculator", url: currentUrl },
