@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
 import { Calendar, ShieldCheck } from "lucide-react";
@@ -26,13 +25,12 @@ export function AuthorByline({
       )}
     >
       <div className="inline-flex items-center gap-2">
-        <Image
-          src={SITE_AUTHOR.photo}
-          alt={SITE_AUTHOR.name}
-          width={28}
-          height={28}
-          className="h-7 w-7 rounded-full object-cover border border-primary/25 shrink-0"
-        />
+        <span
+          aria-hidden
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground border border-primary/25"
+        >
+          PE
+        </span>
         <span>
           Written by{" "}
           <Link

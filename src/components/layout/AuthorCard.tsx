@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SITE_AUTHOR, SITE_REVIEWER } from "@/lib/author-config";
 import { cn } from "@/lib/utils";
@@ -18,13 +17,12 @@ export function AuthorCard({ variant = "compact", className }: AuthorCardProps) 
         )}
       >
         <div className="flex flex-col sm:flex-row gap-6 items-start">
-          <Image
-            src={SITE_AUTHOR.photo}
-            alt={SITE_AUTHOR.photoAlt}
-            width={120}
-            height={120}
-            className="h-28 w-28 rounded-full object-cover border-2 border-primary/20 shrink-0"
-          />
+          <span
+            aria-hidden
+            className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-primary text-3xl font-bold text-primary-foreground border-2 border-primary/20"
+          >
+            PE
+          </span>
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-primary calculator-font mb-1">
               Written by
@@ -64,13 +62,12 @@ export function AuthorCard({ variant = "compact", className }: AuthorCardProps) 
       )}
       aria-label={`About the author, ${SITE_AUTHOR.name}`}
     >
-      <Image
-        src={SITE_AUTHOR.photo}
-        alt={SITE_AUTHOR.photoAlt}
-        width={64}
-        height={64}
-        className="h-16 w-16 rounded-full object-cover border border-primary/15 shrink-0"
-      />
+      <span
+        aria-hidden
+        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-primary-foreground border border-primary/15"
+      >
+        PE
+      </span>
       <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground calculator-font">
           Written by
