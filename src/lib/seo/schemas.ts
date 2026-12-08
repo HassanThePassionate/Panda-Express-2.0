@@ -372,8 +372,9 @@ export const getBlogPostingSchema = (args: {
     url,
     datePublished,
     ...(dateModified && { dateModified }),
+    // The author is the site team, not a person, so it is an Organization.
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: authorName,
     },
     publisher: blogPublisher,
