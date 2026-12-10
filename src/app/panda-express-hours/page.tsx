@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Find Panda Express hours today, including opening times, closing hours, holiday schedules, drive-thru, delivery, and weekend hours for locations near you.",
     keywords:
-      "panda express hours, panda express hours today, panda express opening times, panda express closing time, panda express holiday hours, panda express drive thru hours, panda express delivery hours, panda express sunday hours",
+      "panda express hours, panda express hours today, panda express opening times, panda express closing time, panda express holiday hours, panda express drive thru hours, panda express delivery hours, panda express sunday hours, is panda express open now, panda express open now",
     canonicalPath: "/panda-express-hours",
     ogImage: `${BASE_URL}/panda-express-hours-guide.webp`,
   });

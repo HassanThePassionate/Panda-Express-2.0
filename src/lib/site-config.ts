@@ -29,7 +29,7 @@ export const PAGE_LAST_UPDATED = {
   menu: "2026-10-04",
   menuItems: "2026-09-21",
   allergenMenu: "2026-10-04",
-  hours: "2026-09-15",
+  hours: "2026-12-10",
   blog: "2026-10-04",
   search: "2026-10-04",
   lowestCalorieGuide: "2026-10-04",
