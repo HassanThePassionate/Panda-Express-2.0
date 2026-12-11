@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -63,7 +64,7 @@ export default function MenuPrices() {
 
         <div className="border-b border-border bg-muted/40">
           <div className="container px-4 py-4 flex justify-center">
-            <AuthorByline date="2026-10-04" />
+            <AuthorByline date="2026-12-11" />
           </div>
         </div>
 
@@ -87,6 +88,14 @@ export default function MenuPrices() {
             </p>
             <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
               In this updated Panda Express menu guide, you can explore current prices, meal sizes, popular dishes, healthier choices, and the best menu combinations to find the right option for your budget and dietary goals.
+            </p>
+            <p className="text-muted-foreground leading-relaxed calculator-font text-base md:text-lg">
+              Prices vary by location. Use our{" "}
+              <Link href="/" className="font-semibold text-primary hover:underline">Panda Express nutrition calculator</Link>{" "}
+              to build your meal, then compare location examples in our{" "}
+              <Link href="/blog/panda-express-menu-with-prices-2026" className="font-semibold text-primary hover:underline">menu with prices guide</Link>{" "}
+              and protein options in our{" "}
+              <Link href="/blog/grilled-teriyaki-chicken-panda-express-calories-protein-and-complete-guide-2026" className="font-semibold text-primary hover:underline">Grilled Teriyaki Chicken guide</Link>.
             </p>
           </div>
 
@@ -181,25 +190,25 @@ export default function MenuPrices() {
                       <td className="p-4 font-bold text-foreground">Bowl</td>
                       <td className="p-4 text-muted-foreground">1 Side + 1 Entree</td>
                       <td className="p-4 text-center font-semibold text-primary">$9.30+</td>
-                      <td className="p-4 text-center text-muted-foreground">280–1,130 Cal</td>
+                      <td className="p-4 text-center text-muted-foreground">115 to 1,170 Cal</td>
                     </tr>
                     <tr className="hover:bg-muted/30 transition-colors bg-muted/20">
                       <td className="p-4 font-bold text-foreground">Plate</td>
                       <td className="p-4 text-muted-foreground">1 Side + 2 Entrees</td>
                       <td className="p-4 text-center font-semibold text-primary">$11.10+</td>
-                      <td className="p-4 text-center text-muted-foreground">430–1,640 Cal</td>
+                      <td className="p-4 text-center text-muted-foreground">150 to 1,730 Cal</td>
                     </tr>
                     <tr className="hover:bg-muted/30 transition-colors">
                       <td className="p-4 font-bold text-foreground">Bigger Plate</td>
                       <td className="p-4 text-muted-foreground">1 Side + 3 Entrees</td>
                       <td className="p-4 text-center font-semibold text-primary">$12.90+</td>
-                      <td className="p-4 text-center text-muted-foreground">580–2,150 Cal</td>
+                      <td className="p-4 text-center text-muted-foreground">185 to 2,290 Cal</td>
                     </tr>
                     <tr className="hover:bg-muted/30 transition-colors bg-muted/20">
                       <td className="p-4 font-bold text-foreground">Panda Cub Meal</td>
                       <td className="p-4 text-muted-foreground">Jr. Side + Jr. Entree + Drink</td>
                       <td className="p-4 text-center font-semibold text-primary">$7.80+</td>
-                      <td className="p-4 text-center text-muted-foreground">300–740 Cal</td>
+                      <td className="p-4 text-center text-muted-foreground">Varies by choice</td>
                     </tr>
                   </tbody>
                 </table>
@@ -274,8 +283,8 @@ export default function MenuPrices() {
                       Panda Express Orange Chicken is the brand’s most popular dish. It features crispy chicken pieces coated in a sweet, tangy, and slightly spicy orange sauce.
                     </p>
                     <div className="flex gap-4 text-xs font-semibold">
-                      <span>Calories: Around 510 Cal</span>
-                      <span className="text-primary">Protein: 18g</span>
+                      <span>Calories: 560 Cal</span>
+                      <span className="text-primary">Protein: 19g</span>
                     </div>
                   </div>
 
@@ -285,8 +294,8 @@ export default function MenuPrices() {
                       Grilled Teriyaki Chicken is a high-protein option made with grilled chicken served with a sweet teriyaki sauce.
                     </p>
                     <div className="flex gap-4 text-xs font-semibold">
-                      <span>Calories: Around 275 Cal</span>
-                      <span className="text-primary">Protein: 33g</span>
+                      <span>Calories: 280 Cal</span>
+                      <span className="text-primary">Protein: 38g</span>
                     </div>
                   </div>
 
@@ -296,8 +305,8 @@ export default function MenuPrices() {
                       Kung Pao Chicken combines chicken, peanuts, vegetables, and a spicy Sichuan-inspired sauce.
                     </p>
                     <div className="flex gap-4 text-xs font-semibold">
-                      <span>Calories: Around 320 Cal</span>
-                      <span className="text-primary">Protein: 17g</span>
+                      <span>Calories: 270 Cal</span>
+                      <span className="text-primary">Protein: 20g</span>
                     </div>
                   </div>
 
@@ -307,7 +316,7 @@ export default function MenuPrices() {
                       Mushroom Chicken includes tender chicken, mushrooms, and zucchini tossed in a light ginger soy sauce.
                     </p>
                     <div className="flex gap-4 text-xs font-semibold">
-                      <span>Calories: Around 220 Cal</span>
+                      <span>Calories: 180 Cal</span>
                       <span className="text-primary">Protein: 13g</span>
                     </div>
                   </div>
@@ -318,8 +327,8 @@ export default function MenuPrices() {
                       A lighter chicken option made with chicken breast, string beans, and onions in a savory sauce.
                     </p>
                     <div className="flex gap-4 text-xs font-semibold">
-                      <span>Calories: Around 210 Cal</span>
-                      <span className="text-primary">Protein: 12g</span>
+                      <span>Calories: 210 Cal</span>
+                      <span className="text-primary">Protein: 15g</span>
                     </div>
                   </div>
                 </div>
@@ -337,7 +346,7 @@ export default function MenuPrices() {
                       Crispy beef strips combined with bell peppers, onions, and a sweet-tangy sauce.
                     </p>
                     <div className="text-xs font-semibold space-y-0.5">
-                      <p>Calories: Around 470 Cal</p>
+                      <p>Calories: 480 Cal</p>
                       <p className="text-primary">Protein: 14g</p>
                     </div>
                   </div>
@@ -348,8 +357,8 @@ export default function MenuPrices() {
                       Tender beef with fresh broccoli in a ginger soy sauce.
                     </p>
                     <div className="text-xs font-semibold space-y-0.5">
-                      <p>Calories: Around 150 Cal</p>
-                      <p className="text-primary">Protein: 9g</p>
+                      <p>Calories: 190 Cal</p>
+                      <p className="text-primary">Protein: 17g</p>
                     </div>
                   </div>
 
@@ -359,8 +368,8 @@ export default function MenuPrices() {
                       Sirloin steak wok-seared with vegetables and black pepper sauce.
                     </p>
                     <div className="text-xs font-semibold space-y-0.5">
-                      <p>Calories: Around 180 Cal</p>
-                      <p className="text-primary">Protein: 19g</p>
+                      <p>Calories: 200 Cal</p>
+                      <p className="text-primary">Protein: 17g</p>
                     </div>
                   </div>
                 </div>
@@ -377,17 +386,17 @@ export default function MenuPrices() {
                     <p className="text-xs text-muted-foreground mb-2">
                       Large tempura-battered shrimp tossed in honey sauce and topped with glazed walnuts.
                     </p>
-                    <p className="text-xs font-semibold">Calories: Around 430 Cal</p>
+                    <p className="text-xs font-semibold">Calories: 340 Cal</p>
                   </div>
 
                   <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
-                    <p className="font-bold text-foreground">Cantonese BBQ Brisket</p>
+                    <p className="font-bold text-foreground">Shanghai Angus Steak</p>
                     <p className="text-xs text-muted-foreground mb-2">
-                      Slow-cooked brisket prepared with a Char Siu-style BBQ sauce.
+                      Premium steak entree served with savory sauce.
                     </p>
                     <div className="flex gap-4 text-xs font-semibold">
-                      <span>Calories: Around 410 Cal</span>
-                      <span className="text-primary">Protein: 44g</span>
+                      <span>Calories: 310 Cal</span>
+                      <span className="text-primary">Protein: 22g</span>
                     </div>
                   </div>
                 </div>
@@ -402,27 +411,27 @@ export default function MenuPrices() {
                   <div className="p-3 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Chow Mein</p>
                     <p className="text-xs text-muted-foreground">Stir-fried noodles with vegetables and savory seasoning.</p>
-                    <p className="text-xs font-semibold mt-1">Calories: Around 600 Cal</p>
+                    <p className="text-xs font-semibold mt-1">Calories: 520 Cal</p>
                   </div>
                   <div className="p-3 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Fried Rice</p>
                     <p className="text-xs text-muted-foreground">Traditional fried rice with vegetables, eggs, and seasonings.</p>
-                    <p className="text-xs font-semibold mt-1">Calories: Around 620 Cal</p>
+                    <p className="text-xs font-semibold mt-1">Calories: 610 Cal</p>
                   </div>
                   <div className="p-3 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">White Steamed Rice</p>
                     <p className="text-xs text-muted-foreground">A simple rice option that pairs well with any entree.</p>
-                    <p className="text-xs font-semibold mt-1">Calories: Around 520 Cal</p>
+                    <p className="text-xs font-semibold mt-1">Calories: 570 Cal</p>
                   </div>
                   <div className="p-3 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Brown Steamed Rice</p>
                     <p className="text-xs text-muted-foreground">A whole-grain rice option with a slightly nutty flavor.</p>
-                    <p className="text-xs font-semibold mt-1">Calories: Around 420 Cal</p>
+                    <p className="text-xs font-semibold mt-1">Calories: 420 Cal</p>
                   </div>
                   <div className="p-3 rounded-xl border border-border/60 bg-muted/20 sm:col-span-2">
                     <p className="font-bold text-foreground text-sm">Super Greens</p>
                     <p className="text-xs text-muted-foreground">A vegetable-based side made with broccoli, kale, and cabbage.</p>
-                    <p className="text-xs font-semibold mt-1 text-green-600">Calories: Around 130 Cal</p>
+                    <p className="text-xs font-semibold mt-1 text-green-600">Calories: 180 Cal</p>
                   </div>
                 </div>
               </div>
@@ -488,16 +497,16 @@ export default function MenuPrices() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {[
-                      { name: "Orange Chicken", desc: "Crispy chicken pieces tossed in a sweet and tangy orange sauce", price: "$5.40+", cal: "510 Cal" },
-                      { name: "Hot Orange Chicken", desc: "Spicy version of Orange Chicken with added chili flavors", price: "$5.40+", cal: "~530 Cal" },
-                      { name: "Grilled Teriyaki Chicken", desc: "Grilled chicken served with teriyaki sauce", price: "$5.40+", cal: "275 Cal" },
-                      { name: "Kung Pao Chicken", desc: "Chicken with peanuts, vegetables, and spicy Sichuan sauce", price: "$5.40+", cal: "320 Cal" },
-                      { name: "Mushroom Chicken", desc: "Chicken, mushrooms, and zucchini in ginger soy sauce", price: "$5.40+", cal: "220 Cal" },
+                      { name: "Orange Chicken", desc: "Crispy chicken pieces tossed in a sweet and tangy orange sauce", price: "$5.40+", cal: "560 Cal" },
+                      { name: "Hot Orange Chicken", desc: "Spicy version of Orange Chicken with added chili flavors", price: "$5.40+", cal: "380 Cal" },
+                      { name: "Grilled Teriyaki Chicken", desc: "Grilled chicken served with teriyaki sauce", price: "$5.40+", cal: "280 Cal" },
+                      { name: "Kung Pao Chicken", desc: "Chicken with peanuts, vegetables, and spicy Sichuan sauce", price: "$5.40+", cal: "270 Cal" },
+                      { name: "Mushroom Chicken", desc: "Chicken, mushrooms, and zucchini in ginger soy sauce", price: "$5.40+", cal: "180 Cal" },
                       { name: "String Bean Chicken Breast", desc: "Chicken breast with string beans and onions", price: "$5.40+", cal: "210 Cal" },
-                      { name: "Honey Sesame Chicken Breast", desc: "Crispy chicken with vegetables and honey sesame sauce", price: "$5.40+", cal: "340 Cal" },
-                      { name: "Black Pepper Chicken", desc: "Chicken with celery, onions, and black pepper sauce", price: "$5.40+", cal: "280 Cal" },
-                      { name: "SweetFire Chicken Breast", desc: "Crispy chicken with sweet chili sauce and vegetables", price: "$5.40+", cal: "380 Cal" },
-                      { name: "Sweet & Sour Chicken", desc: "Crispy chicken breast with peppers, onions, and sauce", price: "$5.40+", cal: "400 Cal" },
+                      { name: "Honey Sesame Chicken Breast", desc: "Crispy chicken with vegetables and honey sesame sauce", price: "$5.40+", cal: "420 Cal" },
+                      { name: "Black Pepper Chicken", desc: "Chicken with celery, onions, and black pepper sauce", price: "$5.40+", cal: "200 Cal" },
+                      { name: "SweetFire Chicken Breast", desc: "Crispy chicken with sweet chili sauce and vegetables", price: "$5.40+", cal: "360 Cal" },
+                      { name: "Sweet & Sour Chicken", desc: "Crispy chicken breast with peppers, onions, and sauce", price: "$5.40+", cal: "300 Cal" },
                     ].map((row, idx) => (
                       <tr key={row.name} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                         <td className="p-3.5 font-bold text-foreground whitespace-nowrap">{row.name}</td>
@@ -527,9 +536,9 @@ export default function MenuPrices() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {[
-                      { name: "Beijing Beef", desc: "Crispy beef with bell peppers, onions, and sweet-tangy sauce", price: "$5.40+", cal: "470 Cal" },
-                      { name: "Broccoli Beef", desc: "Tender beef with broccoli in ginger soy sauce", price: "$5.40+", cal: "150 Cal" },
-                      { name: "Black Pepper Sirloin Steak", desc: "Premium steak with vegetables and black pepper sauce", price: "$6.90+", cal: "180 Cal" },
+                      { name: "Beijing Beef", desc: "Crispy beef with bell peppers, onions, and sweet-tangy sauce", price: "$5.40+", cal: "480 Cal" },
+                      { name: "Broccoli Beef", desc: "Tender beef with broccoli in ginger soy sauce", price: "$5.40+", cal: "190 Cal" },
+                      { name: "Black Pepper Sirloin Steak", desc: "Premium steak with vegetables and black pepper sauce", price: "$6.90+", cal: "200 Cal" },
                     ].map((row, idx) => (
                       <tr key={row.name} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                         <td className="p-3.5 font-bold text-foreground whitespace-nowrap">{row.name}</td>
@@ -562,8 +571,8 @@ export default function MenuPrices() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {[
-                      { name: "Honey Walnut Shrimp", desc: "Tempura-battered shrimp with honey sauce and glazed walnuts", price: "$6.90+", cal: "430 Cal" },
-                      { name: "Cantonese BBQ Brisket", desc: "Slow-cooked brisket with Char Siu-style BBQ sauce", price: "$6.90+", cal: "410 Cal" },
+                      { name: "Honey Walnut Shrimp", desc: "Tempura-battered shrimp with honey sauce and glazed walnuts", price: "$6.90+", cal: "340 Cal" },
+                      { name: "Shanghai Angus Steak", desc: "Premium steak entree with savory sauce", price: "$6.90+", cal: "310 Cal" },
                     ].map((row, idx) => (
                       <tr key={row.name} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                         <td className="p-3.5 font-bold text-foreground whitespace-nowrap">{row.name}</td>
@@ -585,7 +594,7 @@ export default function MenuPrices() {
                 <div className="p-4 rounded-xl border border-border/60 bg-muted/20">
                   <p className="font-bold text-foreground text-sm">Best High-Protein Option</p>
                   <p className="text-primary font-bold text-base mt-1">Grilled Teriyaki Chicken</p>
-                  <p className="text-xs text-muted-foreground">Calories: 275 | Protein: 33g</p>
+                  <p className="text-xs text-muted-foreground">Calories: 460 | Protein: 46g with Super Greens</p>
                   <p className="text-xs text-muted-foreground mt-2">
                     A strong choice for customers looking for a protein-focused meal with fewer calories.
                   </p>
@@ -593,7 +602,7 @@ export default function MenuPrices() {
                 <div className="p-4 rounded-xl border border-border/60 bg-muted/20">
                   <p className="font-bold text-foreground text-sm">Most Popular Panda Express Entree</p>
                   <p className="text-primary font-bold text-base mt-1">Orange Chicken</p>
-                  <p className="text-xs text-muted-foreground">Around 510 Cal | Protein: 18g</p>
+                  <p className="text-xs text-muted-foreground">560 Cal | Protein: 19g</p>
                   <p className="text-xs text-muted-foreground mt-2">
                     Orange Chicken remains one of the most recognized Panda Express menu items because of its crispy texture and signature sweet orange glaze.
                   </p>
@@ -601,7 +610,7 @@ export default function MenuPrices() {
                 <div className="p-4 rounded-xl border border-border/60 bg-muted/20">
                   <p className="font-bold text-foreground text-sm">Lower-Calorie Entree Choice</p>
                   <p className="text-primary font-bold text-base mt-1">Broccoli Beef</p>
-                  <p className="text-xs text-muted-foreground">Calories: Around 150 Cal</p>
+                  <p className="text-xs text-muted-foreground">Calories: 190 Cal</p>
                   <p className="text-xs text-muted-foreground mt-2">
                     A lighter option when paired with vegetables or Super Greens.
                   </p>
@@ -638,11 +647,11 @@ export default function MenuPrices() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {[
-                      { name: "Chow Mein", desc: "Stir-fried noodles with vegetables and savory seasoning", price: "$4.60+", cal: "600 Cal" },
-                      { name: "Fried Rice", desc: "Rice cooked with vegetables, eggs, and seasonings", price: "$4.60+", cal: "620 Cal" },
-                      { name: "White Steamed Rice", desc: "Steamed white rice with a simple flavor", price: "$4.60+", cal: "520 Cal" },
+                      { name: "Chow Mein", desc: "Stir-fried noodles with vegetables and savory seasoning", price: "$4.60+", cal: "520 Cal" },
+                      { name: "Fried Rice", desc: "Rice cooked with vegetables, eggs, and seasonings", price: "$4.60+", cal: "610 Cal" },
+                      { name: "White Steamed Rice", desc: "Steamed white rice with a simple flavor", price: "$4.60+", cal: "570 Cal" },
                       { name: "Brown Steamed Rice", desc: "Whole-grain rice option with a nutty flavor", price: "$4.60+", cal: "420 Cal" },
-                      { name: "Super Greens", desc: "Fresh vegetables including broccoli, kale, and cabbage", price: "$4.60+", cal: "130 Cal" },
+                      { name: "Super Greens", desc: "Fresh vegetables including broccoli, kale, and cabbage", price: "$4.60+", cal: "180 Cal" },
                     ].map((row, idx) => (
                       <tr key={row.name} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                         <td className="p-3.5 font-bold text-foreground whitespace-nowrap">{row.name}</td>
@@ -663,8 +672,8 @@ export default function MenuPrices() {
                   Panda Express Chow Mein is one of the most popular side choices. It features stir-fried noodles mixed with cabbage, celery, and onions for a savory and satisfying addition to any entree.
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
-                  <span>Calories: Around 600 Cal</span>
-                  <span>Protein: 15g</span>
+                  <span>Calories: 520 Cal</span>
+                  <span>Protein: 14g</span>
                   <span className="text-primary">Price: $4.60+</span>
                 </div>
               </div>
@@ -675,8 +684,8 @@ export default function MenuPrices() {
                   Panda Express Fried Rice combines cooked rice with vegetables, eggs, and traditional seasonings. It is a classic side option that pairs well with almost every entree.
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
-                  <span>Calories: Around 620 Cal</span>
-                  <span>Protein: 13g</span>
+                  <span>Calories: 610 Cal</span>
+                  <span>Protein: 15g</span>
                   <span className="text-primary">Price: $4.60+</span>
                 </div>
               </div>
@@ -687,8 +696,8 @@ export default function MenuPrices() {
                   White Steamed Rice is a simple side option that works well for customers who want a mild flavor to balance stronger sauces and spicy entrees.
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
-                  <span>Calories: Around 520 Cal</span>
-                  <span>Protein: 10g</span>
+                  <span>Calories: 570 Cal</span>
+                  <span>Protein: 11g</span>
                   <span className="text-primary">Price: $4.60+</span>
                 </div>
               </div>
@@ -699,7 +708,7 @@ export default function MenuPrices() {
                   Brown Steamed Rice provides a whole-grain alternative to traditional white rice. It has a slightly richer flavor and is often selected by customers looking for a more balanced meal.
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
-                  <span>Calories: Around 420 Cal</span>
+                  <span>Calories: 420 Cal</span>
                   <span>Protein: 9g</span>
                   <span className="text-primary">Price: $4.60+</span>
                 </div>
@@ -711,8 +720,8 @@ export default function MenuPrices() {
                   Super Greens is the lowest-calorie side option on the Panda Express menu. It combines vegetables like broccoli, kale, and cabbage, making it a popular choice for lighter meals.
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
-                  <span className="text-green-600">Calories: Around 130 Cal</span>
-                  <span>Protein: 9g</span>
+                  <span className="text-green-600">Calories: 180 Cal</span>
+                  <span>Protein: 8g</span>
                   <span className="text-primary">Price: $4.60+</span>
                 </div>
               </div>
@@ -724,9 +733,9 @@ export default function MenuPrices() {
               </h3>
               <div className="grid sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl border border-border/60 bg-muted/20">
-                  <p className="font-bold text-foreground text-sm">Best Low-Calorie Side</p>
-                  <p className="text-green-600 font-bold text-base mt-1">Super Greens</p>
-                  <p className="text-xs text-muted-foreground">130 Calories</p>
+                  <p className="font-bold text-foreground text-sm">Lowest Calorie Side</p>
+                  <p className="text-green-600 font-bold text-base mt-1">Mixed Vegetables</p>
+                  <p className="text-xs text-muted-foreground">Mixed Vegetables: 80 Calories | Protein: 4g</p>
                   <p className="text-xs text-muted-foreground mt-2">Great option for lighter meals</p>
                 </div>
                 <div className="p-4 rounded-xl border border-border/60 bg-muted/20">
@@ -777,7 +786,7 @@ export default function MenuPrices() {
                       { name: "Cream Cheese Rangoon (3 pcs)", desc: "Crispy wonton shells filled with cream cheese and savory flavors", price: "$2.10+", cal: "190 Cal" },
                       { name: "Chicken Egg Roll", desc: "Fried egg roll filled with chicken and vegetables", price: "$2.10+", cal: "200 Cal" },
                       { name: "Chicken Potstickers (3 pcs)", desc: "Pan-seared dumplings filled with chicken and vegetables", price: "$2.10+", cal: "160 Cal" },
-                      { name: "Hot & Sour Soup", desc: "Tangy soup with tofu, mushrooms, and vegetables", price: "$2.50+", cal: "120 Cal" },
+                      { name: "Hot & Sour Soup", desc: "Tangy soup with tofu, mushrooms, and vegetables", price: "$2.50+", cal: "140 Cal" },
                     ].map((row, idx) => (
                       <tr key={row.name} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                         <td className="p-3.5 font-bold text-foreground whitespace-nowrap">{row.name}</td>
@@ -799,7 +808,7 @@ export default function MenuPrices() {
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
                   <span>Serving Size: 2 pieces</span>
-                  <span>Calories: Around 240 Cal</span>
+                  <span>Calories: 240 Cal</span>
                   <span className="text-primary">Price: $2.10+</span>
                 </div>
               </div>
@@ -811,7 +820,7 @@ export default function MenuPrices() {
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
                   <span>Serving Size: 3 pieces</span>
-                  <span>Calories: Around 190 Cal</span>
+                  <span>Calories: 190 Cal</span>
                   <span className="text-primary">Price: $2.10+</span>
                 </div>
               </div>
@@ -823,7 +832,7 @@ export default function MenuPrices() {
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
                   <span>Serving Size: 1 piece</span>
-                  <span>Calories: Around 200 Cal</span>
+                  <span>Calories: 200 Cal</span>
                   <span className="text-primary">Price: $2.10+</span>
                 </div>
               </div>
@@ -835,7 +844,7 @@ export default function MenuPrices() {
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
                   <span>Serving Size: 3 pieces</span>
-                  <span>Calories: Around 160 Cal</span>
+                  <span>Calories: 160 Cal</span>
                   <span className="text-primary">Price: $2.10+</span>
                 </div>
               </div>
@@ -846,8 +855,8 @@ export default function MenuPrices() {
                   Hot &amp; Sour Soup is a warm appetizer option made with tofu, mushrooms, and vegetables. It provides a lighter alternative compared with fried appetizers.
                 </p>
                 <div className="flex gap-4 text-xs font-semibold">
-                  <span>Calories: Around 120 Cal</span>
-                  <span>Protein: 7g</span>
+                  <span>Calories: 140 Cal for a cup</span>
+                  <span>Protein: 9g</span>
                   <span className="text-primary">Price: $2.50+</span>
                 </div>
               </div>
@@ -1042,7 +1051,7 @@ export default function MenuPrices() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   This combination is one of the lowest-calorie meal choices available at Panda Express.
                 </p>
-                <p className="text-xs font-semibold text-foreground">Approximate Nutrition: Calories: Around 280 Cal</p>
+                <p className="text-xs font-semibold text-foreground">Nutrition: 370 Cal | Protein: 25g</p>
                 <p className="text-xs text-muted-foreground">
                   This option provides vegetables, protein, and a lighter meal without adding high-calorie sides.
                 </p>
@@ -1054,7 +1063,7 @@ export default function MenuPrices() {
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Grilled Teriyaki Chicken is one of the best protein-focused choices on the Panda Express menu.
                 </p>
-                <p className="text-xs font-semibold text-foreground">Nutrition: Calories: Around 275 Cal | Protein: Around 33g</p>
+                <p className="text-xs font-semibold text-foreground">Entree nutrition: 280 Cal | Protein: 38g. With Super Greens: 460 Cal | Protein: 46g</p>
                 <p className="text-xs text-muted-foreground">
                   Pairing it with Super Greens creates a balanced meal with a strong protein-to-calorie ratio.
                 </p>
@@ -1068,7 +1077,7 @@ export default function MenuPrices() {
               </p>
               <div className="text-xs space-y-1 font-medium text-foreground">
                 <p>• Recommended Combination: Grilled Teriyaki Chicken + Black Pepper Sirloin Steak + Super Greens</p>
-                <p>• Approximate Nutrition: Protein: 50g+ | Calories: Around 600 Cal</p>
+                <p>• Nutrition: Protein: 63g | Calories: 660 Cal</p>
               </div>
             </div>
 
@@ -1109,9 +1118,9 @@ export default function MenuPrices() {
                   Healthiest Panda Express Side Options
                 </h3>
                 <ul className="list-disc pl-5 text-xs sm:text-sm text-muted-foreground space-y-1.5">
-                  <li><strong>Super Greens:</strong> Super Greens is one of the best side choices for customers looking for more vegetables. (Calories: Around 130 Cal)</li>
-                  <li><strong>Brown Steamed Rice:</strong> Brown Steamed Rice provides a whole-grain alternative compared with traditional rice options. (Calories: Around 420 Cal)</li>
-                  <li><strong>White Steamed Rice:</strong> A simple side option that can help balance stronger-flavored entrees. (Calories: Around 520 Cal)</li>
+                  <li><strong>Super Greens:</strong> Super Greens is one of the best side choices for customers looking for more vegetables. (Calories: 180 Cal)</li>
+                  <li><strong>Brown Steamed Rice:</strong> Brown Steamed Rice provides a whole-grain alternative compared with traditional rice options. (Calories: 420 Cal)</li>
+                  <li><strong>White Steamed Rice:</strong> A simple side option that can help balance stronger-flavored entrees. (Calories: 570 Cal)</li>
                 </ul>
               </div>
 
@@ -1130,10 +1139,10 @@ export default function MenuPrices() {
                     </thead>
                     <tbody className="divide-y divide-border/60">
                       {[
-                        { name: "Grilled Teriyaki Chicken", cal: "275 Cal", protein: "33g" },
-                        { name: "Cantonese BBQ Brisket", cal: "410 Cal", protein: "44g" },
-                        { name: "Black Pepper Sirloin Steak", cal: "180 Cal", protein: "19g" },
-                        { name: "Kung Pao Chicken", cal: "320 Cal", protein: "17g" },
+                        { name: "Teriyaki Chicken", cal: "340 Cal", protein: "41g" },
+                        { name: "Grilled Teriyaki Chicken", cal: "280 Cal", protein: "38g" },
+                        { name: "Grilled Asian Chicken", cal: "300 Cal", protein: "36g" },
+                        { name: "Chinese Spare Ribs", cal: "370 Cal", protein: "28g" },
                       ].map((row, idx) => (
                         <tr key={row.name} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                           <td className="p-3.5 font-bold text-foreground">{row.name}</td>
@@ -1196,11 +1205,11 @@ export default function MenuPrices() {
                   </thead>
                   <tbody className="divide-y divide-border/60">
                     {[
-                      { cat: "Chicken Entrees", cal: "210–530 Cal", pro: "12–33g" },
-                      { cat: "Beef Entrees", cal: "150–470 Cal", pro: "9–19g" },
-                      { cat: "Shrimp Entrees", cal: "430 Cal", pro: "13g+" },
-                      { cat: "Sides", cal: "130–620 Cal", pro: "9–15g" },
-                      { cat: "Appetizers", cal: "120–240 Cal", pro: "4–7g" },
+                      { cat: "Chicken Entrees", cal: "180 to 560 Cal", pro: "8 to 41g" },
+                      { cat: "Beef Entrees", cal: "190 to 480 Cal", pro: "14 to 22g" },
+                      { cat: "Seafood Entrees", cal: "190 to 360 Cal", pro: "9 to 17g" },
+                      { cat: "Sides", cal: "80 to 610 Cal", pro: "4 to 15g" },
+                      { cat: "Appetizers", cal: "130 to 240 Cal", pro: "4 to 6g" },
                     ].map((row, idx) => (
                       <tr key={row.cat} className={idx % 2 === 0 ? "bg-background hover:bg-muted/30" : "bg-muted/20 hover:bg-muted/30"}>
                         <td className="p-3.5 font-bold text-foreground">{row.cat}</td>
@@ -1225,17 +1234,17 @@ export default function MenuPrices() {
                   <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Grilled Teriyaki Chicken</p>
                     <p className="text-xs text-muted-foreground mb-2">One of the highest protein standard entrees on the menu.</p>
-                    <p className="text-xs font-semibold">Calories: 275 Cal | Protein: 33g</p>
+                    <p className="text-xs font-semibold">Calories: 280 Cal | Protein: 38g</p>
                   </div>
                   <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
-                    <p className="font-bold text-foreground text-sm">Cantonese BBQ Brisket</p>
-                    <p className="text-xs text-muted-foreground mb-2">A specialty option with one of the highest protein amounts available.</p>
-                    <p className="text-xs font-semibold">Calories: 410 Cal | Protein: 44g</p>
+                    <p className="font-bold text-foreground text-sm">Teriyaki Chicken</p>
+                    <p className="text-xs text-muted-foreground mb-2">The highest protein standard entree in the current site data.</p>
+                    <p className="text-xs font-semibold">Calories: 340 Cal | Protein: 41g</p>
                   </div>
                   <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Black Pepper Sirloin Steak</p>
                     <p className="text-xs text-muted-foreground mb-2">A premium protein option with vegetables and savory sauce.</p>
-                    <p className="text-xs font-semibold">Calories: 180 Cal | Protein: 19g</p>
+                    <p className="text-xs font-semibold">Calories: 200 Cal | Protein: 17g</p>
                   </div>
                 </div>
               </div>
@@ -1250,15 +1259,15 @@ export default function MenuPrices() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Lowest Calorie Side</p>
-                    <p className="text-green-600 font-bold text-sm mt-1">Super Greens</p>
-                    <p className="text-xs text-muted-foreground">Calories: Around 130 Cal | Protein: Around 9g</p>
+                    <p className="text-green-600 font-bold text-sm mt-1">Mixed Vegetables</p>
+                    <p className="text-xs text-muted-foreground">Calories: 80 Cal | Protein: 4g</p>
                   </div>
                   <div className="p-3.5 rounded-xl border border-border/60 bg-muted/20">
                     <p className="font-bold text-foreground text-sm">Lowest Calorie Entree Choices</p>
                     <ul className="text-xs text-muted-foreground space-y-1 mt-1">
-                      <li>• Broccoli Beef: Around 150 Cal</li>
-                      <li>• Mushroom Chicken: Around 220 Cal</li>
-                      <li>• String Bean Chicken Breast: Around 210 Cal</li>
+                      <li>• Mixed Veggies entree: 35 Cal</li>
+                      <li>• Super Greens entree: 45 Cal</li>
+                      <li>• Hot Szechuan Tofu: 140 Cal</li>
                     </ul>
                   </div>
                 </div>
@@ -1282,17 +1291,17 @@ export default function MenuPrices() {
                       <tr>
                         <td className="p-3.5 font-bold text-foreground">Bowl</td>
                         <td className="p-3.5 text-muted-foreground">1 Side + 1 Entree</td>
-                        <td className="p-3.5 text-center font-semibold text-primary">280–1,130 Cal</td>
+                        <td className="p-3.5 text-center font-semibold text-primary">115 to 1,170 Cal</td>
                       </tr>
                       <tr className="bg-muted/20">
                         <td className="p-3.5 font-bold text-foreground">Plate</td>
                         <td className="p-3.5 text-muted-foreground">1 Side + 2 Entrees</td>
-                        <td className="p-3.5 text-center font-semibold text-primary">430–1,640 Cal</td>
+                        <td className="p-3.5 text-center font-semibold text-primary">150 to 1,730 Cal</td>
                       </tr>
                       <tr>
                         <td className="p-3.5 font-bold text-foreground">Bigger Plate</td>
                         <td className="p-3.5 text-muted-foreground">1 Side + 3 Entrees</td>
-                        <td className="p-3.5 text-center font-semibold text-primary">580–2,150 Cal</td>
+                        <td className="p-3.5 text-center font-semibold text-primary">185 to 2,290 Cal</td>
                       </tr>
                     </tbody>
                   </table>

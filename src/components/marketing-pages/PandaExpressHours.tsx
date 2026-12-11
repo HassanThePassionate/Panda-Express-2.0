@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -152,7 +153,7 @@ export default function PandaExpressHours() {
                 Last checked December 10, 2026
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 calculator-font tracking-tight">
-                Panda Express Hours: Opening &amp; Closing Times (2026 Guide)
+                Panda Express Hours Today: Open Now and Closing Times (2026)
               </h1>
               <p className="text-base sm:text-lg text-primary-foreground/90 calculator-font leading-relaxed max-w-3xl mx-auto">
                 Finding the correct Panda Express hours before visiting a restaurant can save time and help you plan your meal better. Most Panda Express locations follow a similar schedule, but opening and closing times may change depending on the store location, mall hours, airport operations, holidays, and local conditions.
@@ -1738,6 +1739,12 @@ export default function PandaExpressHours() {
             </p>
             <p className="text-muted-foreground leading-relaxed calculator-font text-base">
               For the most accurate information, always confirm your local restaurant’s schedule before visiting, especially during weekends, holidays, or special events. Understanding Panda Express opening hours and closing hours allows you to plan your meal around a time that works best for you.
+            </p>
+            <p className="text-muted-foreground leading-relaxed calculator-font text-base">
+              Before you go, build your order with our{" "}
+              <Link href="/" className="font-semibold text-primary hover:underline">Panda Express nutrition calculator</Link>, check{" "}
+              <Link href="/blog/panda-express-menu-with-prices-2026" className="font-semibold text-primary hover:underline">menu prices and calories</Link>, or compare{" "}
+              <Link href="/guides/panda-express-high-protein-meals" className="font-semibold text-primary hover:underline">high protein meals</Link>.
             </p>
           </div>
         </section>

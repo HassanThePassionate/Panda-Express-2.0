@@ -8,9 +8,9 @@ import PandaExpressHours from "@/components/marketing-pages/PandaExpressHours";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Hours: Opening & Closing Times (2026)",
+    title: "Panda Express Hours Today: Open Now and Closing Times (2026)",
     description:
-      "Find Panda Express hours today, including opening times, closing hours, holiday schedules, drive-thru, delivery, and weekend hours for locations near you.",
+      "Check typical Panda Express hours today, opening and closing times, Sunday and holiday schedules, and whether most locations are open now. Local hours vary.",
     keywords:
       "panda express hours, panda express hours today, panda express opening times, panda express closing time, panda express holiday hours, panda express drive thru hours, panda express delivery hours, panda express sunday hours, is panda express open now, panda express open now",
     canonicalPath: "/panda-express-hours",
@@ -26,9 +26,9 @@ const breadcrumbSchema = getBreadcrumbSchema([
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express Hours: Opening & Closing Times (2026 Guide)",
+  name: "Panda Express Hours Today: Open Now and Closing Times (2026)",
   description:
-    "Find Panda Express hours today, including opening times, closing hours, holiday schedules, drive-thru, delivery, and weekend hours for locations near you.",
+    "Check typical Panda Express hours today, opening and closing times, Sunday and holiday schedules, and whether most locations are open now. Local hours vary.",
   url: `${BASE_URL}/panda-express-hours`,
   dateModified: new Date(PAGE_LAST_UPDATED.hours).toISOString(),
   datePublished: "2026-01-01T00:00:00.000Z",

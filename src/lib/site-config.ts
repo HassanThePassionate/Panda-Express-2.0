@@ -26,7 +26,7 @@ export const PAGE_LAST_UPDATED = {
   mealBuilder: "2026-10-04",
   dinnerCalendarPlanner: "2026-10-04",
   cubMealCalculator: "2026-10-04",
-  menu: "2026-10-04",
+  menu: "2026-12-11",
   menuItems: "2026-09-21",
   allergenMenu: "2026-10-04",
   hours: "2026-12-10",

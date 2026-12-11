@@ -9,9 +9,9 @@ const canonicalPath = "/guides/panda-express-high-protein-meals";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express High Protein Meals: Best Options for 2026",
+    title: "Panda Express High Protein Meals: 46g Protein for 460 Calories (2026)",
     description:
-      "Compare Panda Express entrees by protein, calories, and serving size. See high-protein meal combinations, low-carb options, and nutrition figures checked October 7, 2026.",
+      "Get 46g protein for 460 calories at Panda Express. Compare every high protein entree, starting with Grilled Teriyaki Chicken at 38g protein and 280 calories.",
     keywords:
       "Panda Express high protein meals, highest protein Panda Express entree, high protein low calorie Panda Express, Panda Express protein and calories, Panda Express meal combinations",
     canonicalPath,
@@ -101,12 +101,12 @@ export default function HighProteinPandaExpressPage() {
       <GuidePageShell
         variant="high-protein"
         heroBadgeLabel="High Protein Guide"
-        title="Panda Express High Protein Meals: Best Options for 2026"
-        subtitle="Compare protein, calories, and practical meal combinations to find an order that fits your preferences."
+        title="Panda Express High Protein Meals: 46g Protein for 460 Calories (2026)"
+        subtitle="One Bowl can deliver 46g protein for 460 calories. Compare the entrees and meal combinations before you order."
         heroImageSrc="/panda-express-high-protein-meals-2026-guide.png"
         heroImageAlt="High-protein meal options at Panda Express"
         currentPath={canonicalPath}
-        lastUpdated="2026-10-07"
+        lastUpdated="2026-12-11"
       >
         <p className="text-muted-foreground leading-relaxed">
           Choosing a protein-rich meal at Panda Express starts with the entrée, but your side and extra sauces also
@@ -115,7 +115,15 @@ export default function HighProteinPandaExpressPage() {
           <Link href="/meal-builder" className="font-semibold text-primary hover:underline">
             Panda Express meal builder
           </Link>{" "}
-          to compare entrées and sides before ordering.
+          to compare entrées and sides before ordering. For the full nutrition breakdown, read our{" "}
+          <Link href="/blog/grilled-teriyaki-chicken-panda-express-calories-protein-and-complete-guide-2026" className="font-semibold text-primary hover:underline">
+            Grilled Teriyaki Chicken guide
+          </Link>{" "}
+          and compare starting prices in our{" "}
+          <Link href="/blog/panda-express-menu-with-prices-2026" className="font-semibold text-primary hover:underline">
+            Panda Express menu with prices guide
+          </Link>
+          .
         </p>
 
         <div className="rounded-xl border border-border/60 bg-primary/5 p-5">

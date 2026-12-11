@@ -57,7 +57,7 @@ export const GroceryListGenerator: React.FC<GroceryListGeneratorProps> = ({
         // Dynamic fallback ingredient parser for custom dish names
         const lowerDish = day.dishName.toLowerCase();
         let addedCategory: "Produce" | "Protein" | "Dairy" | "Pantry" = "Pantry";
-        let defaultIngName = day.dishName;
+        const defaultIngName = day.dishName;
 
         if (lowerDish.includes("chicken") || lowerDish.includes("beef") || lowerDish.includes("salmon") || lowerDish.includes("shrimp") || lowerDish.includes("turkey") || lowerDish.includes("tofu") || lowerDish.includes("steak")) {
           addedCategory = "Protein";
@@ -188,7 +188,7 @@ export const GroceryListGenerator: React.FC<GroceryListGeneratorProps> = ({
         />
         <Select
           value={newItemCategory}
-          onValueChange={(val: any) => setNewItemCategory(val)}
+          onValueChange={(val) => setNewItemCategory(val as typeof newItemCategory)}
         >
           <SelectTrigger className="w-full sm:w-36 h-9 text-xs">
             <SelectValue placeholder="Category" />
