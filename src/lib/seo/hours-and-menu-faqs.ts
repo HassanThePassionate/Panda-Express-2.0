@@ -145,12 +145,12 @@ export const PANDA_EXPRESS_MENU_PRICES_FAQS: PageFaq[] = [
   {
     question: "7. What is the highest protein item at Panda Express?",
     answer:
-      "Teriyaki Chicken provides 41g of protein per 6 oz serving, while Grilled Teriyaki Chicken delivers 36g of protein per serving (with only 300 calories). Both are leading high-protein entrées on the menu.",
+      "Teriyaki Chicken provides 41g of protein and 340 calories per 6 oz serving. Grilled Teriyaki Chicken provides 38g of protein and 280 calories per 6.1 oz serving.",
   },
   {
     question: "8. How many calories are in Panda Express Orange Chicken?",
     answer:
-      "Panda Express Orange Chicken contains 380 calories per 5.7 oz standard serving (and 260 calories for the kid's Cub Meal portion).",
+      "Panda Express Orange Chicken contains 560 calories and 19g of protein per 6.2 oz standard serving. Hot Orange Chicken is a different entree with 380 calories per 5.7 oz serving.",
   },
   {
     question: "9. Does Panda Express have a family meal?",

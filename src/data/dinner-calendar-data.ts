@@ -51,7 +51,7 @@ export interface StarterTemplate {
 
 // Convert Panda Express items to DinnerDish format
 const pandaDishes: DinnerDish[] = menuItems.map((item: MenuItem) => {
-  let ingredients: Ingredient[] = [];
+  const ingredients: Ingredient[] = [];
   const lowerName = item.name.toLowerCase();
 
   if (lowerName.includes("chicken")) {

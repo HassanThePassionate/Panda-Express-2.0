@@ -25,7 +25,7 @@ export interface FAQ {
 export interface PortableTextBlock {
   _type: string;
   _key: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface Post {

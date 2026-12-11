@@ -8,9 +8,9 @@ import MenuPrices from "@/components/marketing-pages/MenuPrices";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
-    title: "Panda Express Menu: Prices, Calories & Nutrition (2026)",
+    title: "Panda Express Menu Prices 2026: Bowl $9.30+, Plate $11.10+ With Calories",
     description:
-      "Explore the latest Panda Express menu with prices, calories, entrees, sides, family meals, and healthy options. Find your favorite Panda Express dishes.",
+      "Panda Express menu prices for 2026 with current calories. Bowls start at $9.30 and Plates at $11.10, with prices varying by location.",
     keywords:
       "panda express menu, panda express prices 2026, panda express calories, panda express menu prices, panda express bowl price, panda express plate price, panda express nutrition",
     canonicalPath: "/panda-express-menu",
@@ -26,9 +26,9 @@ const breadcrumbSchema = getBreadcrumbSchema([
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Panda Express Menu: Prices, Calories & Nutrition (2026)",
+  name: "Panda Express Menu Prices 2026: Bowl $9.30+, Plate $11.10+ With Calories",
   description:
-    "Explore the latest Panda Express menu with prices, calories, entrees, sides, family meals, and healthy options. Find your favorite Panda Express dishes.",
+    "Panda Express menu prices for 2026 with current calories. Bowls start at $9.30 and Plates at $11.10, with prices varying by location.",
   url: `${BASE_URL}/panda-express-menu`,
   dateModified: new Date(PAGE_LAST_UPDATED.menu).toISOString(),
   datePublished: "2026-01-01T00:00:00.000Z",
@@ -67,7 +67,7 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "280–1130 Cal",
+            calories: "115 to 1170 Cal",
           },
         },
         {
@@ -81,7 +81,7 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "430–1640 Cal",
+            calories: "150 to 1730 Cal",
           },
         },
         {
@@ -95,7 +95,7 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "580–2150 Cal",
+            calories: "185 to 2290 Cal",
           },
         },
         {
@@ -140,8 +140,8 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "275 calories",
-            proteinContent: "33g",
+            calories: "280 calories",
+            proteinContent: "38g",
           },
         },
         {
@@ -155,7 +155,7 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "470 calories",
+            calories: "480 calories",
             proteinContent: "14g",
           },
         },
@@ -170,7 +170,7 @@ const menuSchema = {
           },
           nutrition: {
             "@type": "NutritionInformation",
-            calories: "430 calories",
+            calories: "340 calories",
           },
         },
       ],
