@@ -6,6 +6,7 @@ import { HomeAboveCalculator } from "@/components/home/HomeAboveCalculator";
 import { HomeCalculatorSection } from "@/components/home/HomeCalculatorSection";
 import HomePageClient from "@/components/home/HomePageClient";
 import { HomeBelowCalculator } from "@/components/home/HomeBelowCalculator";
+import { ProofLoomWall } from "@/components/home/ProofLoomWall";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { BASE_URL } from "@/lib/seo/canonical";
 import { getFAQSchema } from "@/lib/seo/schemas";
@@ -54,6 +55,7 @@ export default function HomePage() {
           <div className="container max-w-5xl mx-auto px-4 pb-8">
             <PopularLinks links={LINK_SETS.homepage} />
           </div>
+          <ProofLoomWall />
         </main>
         <Footer />
       </div>
