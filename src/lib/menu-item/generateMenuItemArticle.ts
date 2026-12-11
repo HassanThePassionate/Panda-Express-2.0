@@ -591,6 +591,12 @@ function resourceLinks(item: MenuItem): MenuItemResourceLink[] {
     { href: "/meal-builder", label: "Meal Builder" },
     { href: "/panda-express-menu", label: "Full Menu Nutrition" },
   ];
+  if (item.id === "grilled-teriyaki-chicken") {
+    links.push({
+      href: "/blog/grilled-teriyaki-chicken-panda-express-calories-protein-and-complete-guide-2026",
+      label: "Grilled Teriyaki Chicken Full Guide",
+    });
+  }
   if (item.allergens.length > 0) {
     links.push({ href: "/panda-express-allergen-menu", label: "Allergen Menu" });
   }

@@ -104,6 +104,11 @@ export const PANDA_EXPRESS_HOURS_FAQS: PageFaq[] = [
     answer:
       "Yes, restaurant hours can sometimes change because of temporary closures, staffing issues, weather conditions, or special events. Checking the latest local schedule before visiting is the best option.",
   },
+  {
+    question: "21. Is Panda Express open now?",
+    answer:
+      "Most Panda Express locations are open from around 10:30 AM to 9:30 PM on weekdays, until 10:00 PM on Friday and Saturday, and from 11:00 AM to 9:00 PM on Sunday. Use the open now checker at the top of this page for the typical status at the current time, then confirm with the official Panda Express location finder, because hours vary by location and on holidays.",
+  },
 ];
 
 export const PANDA_EXPRESS_MENU_PRICES_FAQS: PageFaq[] = [

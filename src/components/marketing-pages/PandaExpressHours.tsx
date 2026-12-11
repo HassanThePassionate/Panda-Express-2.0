@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
@@ -21,6 +22,107 @@ import {
   Info,
 } from "lucide-react";
 import { PANDA_EXPRESS_HOURS_FAQS } from "@/lib/seo/hours-and-menu-faqs";
+
+/** Typical Panda Express hours in minutes from midnight, by day of week. */
+const TYPICAL_HOURS: Record<number, { open: number; close: number }> = {
+  0: { open: 11 * 60, close: 21 * 60 },
+  1: { open: 10 * 60 + 30, close: 21 * 60 + 30 },
+  2: { open: 10 * 60 + 30, close: 21 * 60 + 30 },
+  3: { open: 10 * 60 + 30, close: 21 * 60 + 30 },
+  4: { open: 10 * 60 + 30, close: 21 * 60 + 30 },
+  5: { open: 10 * 60 + 30, close: 22 * 60 },
+  6: { open: 10 * 60 + 30, close: 22 * 60 },
+};
+
+function formatTime(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const suffix = h >= 12 ? "PM" : "AM";
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return m === 0 ? `${hour12}:00 ${suffix}` : `${hour12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+function formatWait(totalMinutes: number): string {
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  if (h <= 0) return `${m} minutes`;
+  if (m === 0) return `${h} hour${h === 1 ? "" : "s"}`;
+  return `${h} hour${h === 1 ? "" : "s"} ${m} minutes`;
+}
+
+/** Live "is it open now" check against typical hours for the visitor's local time. */
+function OpenNowChecker() {
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+    const timer = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  if (!now) {
+    return (
+      <p className="text-muted-foreground leading-relaxed calculator-font text-base">
+        Checking the current time…
+      </p>
+    );
+  }
+
+  const day = now.getDay();
+  const today = TYPICAL_HOURS[day];
+  const minutesNow = now.getHours() * 60 + now.getMinutes();
+  const tomorrow = TYPICAL_HOURS[(day + 1) % 7];
+  const dayName = now.toLocaleDateString("en-US", { weekday: "long" });
+  const timeNow = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+  let status: string;
+  let detail: string;
+  let isOpen = false;
+  if (minutesNow < today.open) {
+    status = "Opens later today";
+    detail = `Most locations open today at ${formatTime(today.open)}, in ${formatWait(today.open - minutesNow)}.`;
+  } else if (minutesNow < today.close) {
+    isOpen = true;
+    status = "Open now";
+    detail = `Most locations are open right now and close at ${formatTime(today.close)}, in ${formatWait(today.close - minutesNow)}.`;
+  } else {
+    status = "Closed for today";
+    detail = `Most locations have closed for today and open tomorrow at ${formatTime(tomorrow.open)}.`;
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <span
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold calculator-font ${
+            isOpen ? "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200" : "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+          }`}
+        >
+          <span className={`h-2.5 w-2.5 rounded-full ${isOpen ? "bg-green-600" : "bg-amber-600"}`} aria-hidden />
+          {status}
+        </span>
+        <span className="text-sm text-muted-foreground calculator-font">
+          It is {dayName}, {timeNow} in your local time.
+        </span>
+      </div>
+      <p className="text-muted-foreground leading-relaxed calculator-font text-base">{detail}</p>
+      <p className="text-sm text-muted-foreground leading-relaxed">
+        This check uses typical hours for standalone restaurants. Mall, airport, and university
+        locations may open and close at different times, and holiday hours can differ. For the
+        exact status of a restaurant near you, use the{" "}
+        <a
+          href="https://www.pandaexpress.com/locations"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary font-semibold hover:underline"
+        >
+          official Panda Express location finder
+        </a>
+        .
+      </p>
+    </div>
+  );
+}
 
 export default function PandaExpressHours() {
   return (
@@ -47,7 +149,7 @@ export default function PandaExpressHours() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground/15 backdrop-blur-sm text-sm font-medium mb-6 calculator-font">
                 <Clock className="h-4 w-4" />
-                Last checked September 15, 2026
+                Last checked December 10, 2026
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 calculator-font tracking-tight">
                 Panda Express Hours: Opening &amp; Closing Times (2026 Guide)
@@ -149,6 +251,19 @@ export default function PandaExpressHours() {
             </div>
           </div>
 
+          {/* Is Panda Express Open Now */}
+          <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8 space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <CheckCircle className="h-5 w-5" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground calculator-font">
+                Is Panda Express Open Now?
+              </h2>
+            </div>
+            <OpenNowChecker />
+          </div>
+
           {/* How To Check If Panda Express Is Open Right Now */}
           <div className="bg-card rounded-2xl border border-border/60 shadow-soft p-6 md:p-8 space-y-6">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground calculator-font">
@@ -159,14 +274,20 @@ export default function PandaExpressHours() {
             </p>
             <ul className="grid sm:grid-cols-2 gap-3 text-sm sm:text-base">
               {[
-                { text: "Check the official Panda Express store locator", icon: Navigation },
-                { text: "Use the Panda Express mobile app", icon: Smartphone },
-                { text: "Search your nearest restaurant on Google Maps", icon: MapPin },
-                { text: "Call the restaurant directly for holiday or special hours", icon: Phone },
+                { text: "Check the official Panda Express store locator", icon: Navigation, href: "https://www.pandaexpress.com/locations" },
+                { text: "Use the Panda Express mobile app", icon: Smartphone, href: null },
+                { text: "Search your nearest restaurant on Google Maps", icon: MapPin, href: null },
+                { text: "Call the restaurant directly for holiday or special hours", icon: Phone, href: null },
               ].map((item, i) => (
                 <li key={i} className="flex items-center gap-3 p-3.5 rounded-xl border border-border/60 bg-muted/20">
                   <item.icon className="h-5 w-5 text-primary shrink-0" />
-                  <span className="font-medium text-foreground">{item.text}</span>
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
+                      {item.text}
+                    </a>
+                  ) : (
+                    <span className="font-medium text-foreground">{item.text}</span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -1576,7 +1697,7 @@ export default function PandaExpressHours() {
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4 calculator-font">
                 <HelpCircle className="h-4 w-4" aria-hidden />
-                20 Common Questions Answered
+                21 Common Questions Answered
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground calculator-font">
                 Frequently Asked Questions About Panda Express Hours
