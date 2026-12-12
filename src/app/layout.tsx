@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import { Providers } from "@/components/Providers";
+import Script from "next/script";
 import { defaultMetadata } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -115,26 +116,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <head>
-        {/* Google AdSense */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6381696598176699"
-          crossOrigin="anonymous"
-        />  
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-17FSKKJ5WK"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-17FSKKJ5WK');
-            `,
-          }}
-        />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
         {/* ✅ ADD: Inject all JSON-LD schemas */}
         <script
           type="application/ld+json"
@@ -157,6 +140,22 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${poppins.variable} min-h-screen antialiased font-sans bg-background text-foreground`}>
         <Providers>{children}</Providers>
+        {/* Deferred third parties: AdSense after interactive, GA lazy */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6381696598176699"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-17FSKKJ5WK"
+          strategy="lazyOnload"
+        />
+        <Script id="gtag-init" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-17FSKKJ5WK');`}
+        </Script>
       </body>
     </html>
   );
