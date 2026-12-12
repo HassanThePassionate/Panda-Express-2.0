@@ -18,7 +18,6 @@ import {
   Utensils,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -90,7 +89,7 @@ export const Navbar = () => {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 group shrink-0 min-w-0"
             aria-label="Panda Express Nutrition Calculator home"
           >
             <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
@@ -148,18 +147,18 @@ export const Navbar = () => {
               </svg>
             </div>
             <div className="hidden sm:block">
-              <p className="text-base font-bold text-primary-foreground tracking-tight leading-tight max-w-[11rem] md:max-w-none">
+              <p className="text-sm xl:text-base font-bold text-primary-foreground tracking-tight leading-tight whitespace-nowrap">
                 Panda Express Nutrition Calculator
               </p>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1.5">
+          <nav className="hidden lg:flex flex-nowrap items-center gap-0.5 xl:gap-1.5 shrink-0">
             <Link
               href="/"
               className={cn(
-                "px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                "px-2.5 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap",
                 pathname === "/"
                   ? "bg-primary-foreground/20 text-primary-foreground"
                   : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
@@ -171,26 +170,26 @@ export const Navbar = () => {
             <Link
               href="/panda-express-menu"
               className={cn(
-                "px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                "px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5",
                 pathname.startsWith("/panda-express-menu")
                   ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
                   : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
               )}
             >
-              <Utensils className="h-4 w-4" aria-hidden />
+              <Utensils className="h-4 w-4 shrink-0" aria-hidden />
               Menu
             </Link>
 
             <Link
               href="/panda-express-hours"
               className={cn(
-                "px-3.5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                "px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5",
                 pathname.startsWith("/panda-express-hours")
                   ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
                   : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
               )}
             >
-              <Clock className="h-4 w-4" aria-hidden />
+              <Clock className="h-4 w-4 shrink-0" aria-hidden />
               Hours
             </Link>
 
@@ -202,15 +201,15 @@ export const Navbar = () => {
                   aria-label="Open calculators and tools menu"
                   aria-haspopup="menu"
                   className={cn(
-                    "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                    "px-2.5 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5",
                     isCalculatorActive
                       ? "bg-primary-foreground/20 text-primary-foreground font-semibold"
                       : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
-                  <Calculator className="h-4 w-4" aria-hidden />
+                  <Calculator className="h-4 w-4 shrink-0" aria-hidden />
                   Calculators & Tools
-                  <ChevronDown className="h-4 w-4" aria-hidden />
+                  <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-80 p-2">
@@ -264,14 +263,14 @@ export const Navbar = () => {
                   aria-label="Open nutrition guides menu"
                   aria-haspopup="menu"
                   className={cn(
-                    "px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1",
+                    "px-2.5 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1",
                     pathname.startsWith("/guides")
                       ? "bg-primary-foreground/20 text-primary-foreground"
                       : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
                   )}
                 >
                   Nutrition Guides
-                  <ChevronDown className="h-4 w-4" aria-hidden />
+                  <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 sm:w-72">
@@ -318,7 +317,7 @@ export const Navbar = () => {
             <Link
               href="/blog"
               className={cn(
-                "px-4 py-2 rounded-lg text-sm font-medium transition-all",
+                "px-2.5 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap",
                 pathname.startsWith("/blog")
                   ? "bg-primary-foreground/20 text-primary-foreground"
                   : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
@@ -329,14 +328,14 @@ export const Navbar = () => {
             <Link
               href="/search"
               className={cn(
-                "px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5",
+                "px-2.5 xl:px-3 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap flex items-center gap-1.5",
                 pathname === "/search"
                   ? "bg-primary-foreground/20 text-primary-foreground"
                   : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10",
               )}
               aria-label="Search articles"
             >
-              <Search className="h-4 w-4" aria-hidden />
+              <Search className="h-4 w-4 shrink-0" aria-hidden />
               <span className="sr-only sm:not-sr-only">Search</span>
             </Link>
           </nav>
@@ -348,7 +347,7 @@ export const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="md:hidden text-primary-foreground hover:bg-primary-foreground/10"
+            className="lg:hidden text-primary-foreground hover:bg-primary-foreground/10"
           >
             {isOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
           </Button>
@@ -356,14 +355,8 @@ export const Navbar = () => {
       </div>
 
       {/* Mobile Nav */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-primary border-t border-primary-foreground/10"
-          >
+      {isOpen && (
+          <div className="lg:hidden bg-primary border-t border-primary-foreground/10">
             <nav className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex flex-col gap-1">
               <Link
                 href="/"
@@ -551,9 +544,8 @@ export const Navbar = () => {
                 Search articles
               </Link>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 };
