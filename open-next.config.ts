@@ -1,12 +1,12 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import incrementalCache from "./incremental-cache";
 
 export default {
   ...defineCloudflareConfig({
-    // Serve prerendered/ISR pages from the R2 incremental cache instead of
-    // re-rendering in the Worker on every request. Without this the cache
-    // is a dummy: every visit pays full render time (x-nextjs-cache: MISS).
-    incrementalCache: r2IncrementalCache,
+    // Bucket-free cache: prerendered pages from Workers static assets,
+    // runtime ISR writes in the Cloudflare Cache API. No R2 bucket,
+    // no KV namespace, no keys to configure.
+    incrementalCache: incrementalCache as never,
     // Answer cache hits before the Next server even boots.
     enableCacheInterception: true,
   }),
