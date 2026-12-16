@@ -25,7 +25,9 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: false,
+  // Published content only (queries exclude drafts), so read through
+  // Sanity's CDN edge cache instead of the origin API on every render.
+  useCdn: true,
   token: token || undefined,
   ignoreBrowserTokenWarning: true,
 });
